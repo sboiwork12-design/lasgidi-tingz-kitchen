@@ -1,5 +1,6 @@
 'use strict';
 
+const db = require('../db');
 const { verifyAccessToken } = require('../lib/tokens');
 
 /**
@@ -23,7 +24,11 @@ function requireAuth(req, res, next) {
 
   try {
     const payload = verifyAccessToken(token);
-    req.user = { id: payload.sub, email: payload.email, role: payload.role, provider: payload.provider || 'email' };
+    const user = db.get('SELECT disabled, role FROM users WHERE id = ?', [payload.sub]);
+    if (!user || user.disabled) {
+      return res.status(401).json({ error: 'Account is disabled or does not exist.' });
+    }
+    req.user = { id: payload.sub, email: payload.email, role: user.role, provider: payload.provider || 'email' };
     next();
   } catch (err) {
     return res.status(401).json({ error: 'Token invalid or expired.' });
@@ -38,7 +43,10 @@ function optionalAuth(req, res, next) {
   if (!token) { return next(); }
   try {
     const payload = verifyAccessToken(token);
-    req.user = { id: payload.sub, email: payload.email, role: payload.role, provider: payload.provider || 'email' };
+    const user = db.get('SELECT disabled, role FROM users WHERE id = ?', [payload.sub]);
+    if (user && !user.disabled) {
+      req.user = { id: payload.sub, email: payload.email, role: user.role, provider: payload.provider || 'email' };
+    }
   } catch (_) { /* ignore */ }
   next();
 }
@@ -47,7 +55,7 @@ function optionalAuth(req, res, next) {
  * Middleware: ensure req.user.role is 'admin'
  */
 function requireAdmin(req, res, next) {
-  if (!req.user || req.user.role !== 'admin') {
+  if (!req.user || !['admin', 'manager', 'super_admin'].includes(req.user.role)) {
     return res.status(403).json({ error: 'Forbidden' });
   }
   next();

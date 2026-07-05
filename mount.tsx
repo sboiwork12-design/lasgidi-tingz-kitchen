@@ -4,6 +4,8 @@ import { createRoot } from 'react-dom/client';
 import { TravelCard } from './components/ui/travel-card';
 import { FaqSection } from './components/ui/faq-section';
 import { FocusRail } from './components/ui/focus-rail';
+import { AdminDashboard } from './components/admin-dashboard';
+import { UserDashboard } from './components/user-dashboard';
 
 declare global {
   interface Window {
@@ -134,6 +136,20 @@ const focusRailNode = document.getElementById('focusRailWrap');
 if (focusRailNode) {
   const root = createRoot(focusRailNode);
   root.render(<FocusRail items={focusRailItems} autoPlay={true} />);
+}
+
+// Mount Admin Dashboard
+const adminNode = document.getElementById('admin-root');
+if (adminNode) {
+  const root = createRoot(adminNode);
+  root.render(<AdminDashboard />);
+}
+
+// Mount User Dashboard
+const userNode = document.getElementById('user-root');
+if (userNode) {
+  const root = createRoot(userNode);
+  root.render(<UserDashboard />);
 }
 
 

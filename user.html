@@ -1,4 +1,4 @@
-﻿
+
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
@@ -125,74 +125,27 @@
     }
 
   </style>
+  <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body>
-  <aside>
-    <div class="brand">LTK<span>_</span>USER</div>
-    <nav>
-      <a href="#cart" class="nav-link active" data-target="cart">01 // Active Cart</a>
-      <a href="#orders" class="nav-link" data-target="orders">02 // Order History</a>
-      <a href="index.html" class="nav-link" style="margin-top: 2rem; color: #555;">← Back to Site</a>
-    </nav>
-  </aside>
-
-  <main>
-    <!-- CART SECTION -->
-    <section id="cart" class="section active">
-      <h1>Active_Cart</h1>
-      <div class="table-container">
-        <table>
-          <thead>
-            <tr><th>Item</th><th>Qty</th><th>Subtotal</th><th>Action</th></tr>
-          </thead>
-          <tbody>
-            <tr><td><div class="item-title">Asun Gidi Ribs</div><div style="color:#666; font-size:0.75rem;">Wood-smoked goat meat</div></td><td>x1</td><td>.00</td><td><button class="btn" style="border-color:#ff3300; color:#ff3300;">Remove</button></td></tr>
-            <tr><td><div class="item-title">Sparkling Spring Water</div><div style="color:#666; font-size:0.75rem;">750ml</div></td><td>x2</td><td>.00</td><td><button class="btn" style="border-color:#ff3300; color:#ff3300;">Remove</button></td></tr>
-          </tbody>
-        </table>
-      </div>
-      
-      <div style="margin-top: 2rem; display: flex; justify-content: space-between; align-items: center; border: 1px solid var(--border); padding: 2rem; background: rgba(0,0,0,0.3);">
-        <div>
-          <div style="font-size: 0.8rem; color: #666; text-transform: uppercase;">Total Estimated</div>
-          <div style="font-family: 'Inter', sans-serif; font-size: 2.5rem; font-weight: 900; color: var(--accent);">.00</div>
-        </div>
-        <button class="btn" style="padding: 1rem 3rem; background: var(--accent); color: #000; font-weight: 700;">Checkout_Now</button>
-      </div>
-    </section>
-
-    <!-- ORDERS SECTION -->
-    <section id="orders" class="section">
-      <h1>Order_Archive</h1>
-      <div class="table-container">
-        <table>
-          <thead>
-            <tr><th>Order ID</th><th>Date</th><th>Items</th><th>Total</th><th>Status</th><th>Receipt</th></tr>
-          </thead>
-          <tbody>
-            <tr><td>ORD-009X</td><td>2026-05-12</td><td>Truffle Egusi Risotto</td><td>.00</td><td><span class="status fulfilled">Delivered</span></td><td><button class="btn">Download</button></td></tr>
-            <tr><td>ORD-003Y</td><td>2026-04-08</td><td>Lagos Royal Platter</td><td>.00</td><td><span class="status fulfilled">Delivered</span></td><td><button class="btn">Download</button></td></tr>
-            <tr><td>ORD-001A</td><td>2026-02-14</td><td>Akara Fritters, Hennessy</td><td>.00</td><td><span class="status fulfilled">Delivered</span></td><td><button class="btn">Download</button></td></tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-  </main>
-
   <script>
-    document.querySelectorAll('.nav-link').forEach(link => {
-      link.addEventListener('click', (e) => {
-        if(link.getAttribute('href') === 'index.html') return;
-        e.preventDefault();
-        
-        document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
-        link.classList.add('active');
-        
-        document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
-        document.getElementById(link.dataset.target).classList.add('active');
-      });
-    });
+    // Strict client-side route guard: check if user is logged in
+    (function() {
+      fetch('/auth/session/me', { credentials: 'include' })
+        .then(res => {
+          if (res.status === 401 || res.status === 403) {
+            // Not authenticated, redirect to home page and trigger login modal
+            window.location.href = 'index.html?trigger_login=1';
+          }
+        })
+        .catch(() => {
+          document.body.innerHTML = '<div style="display:flex;align-items:center;justify-content:center;height:100vh;background:#111111;color:#D4A520;font-family:monospace;text-transform:uppercase;letter-spacing:0.1em;font-size:1.5rem;">System Error // Offline</div>';
+        });
+    })();
   </script>
+
+  <div id="user-root"></div>
+  <script src="react-bundle.js"></script>
 </body>
 </html>
 

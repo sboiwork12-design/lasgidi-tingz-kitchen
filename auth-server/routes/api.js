@@ -3,13 +3,13 @@
 const express = require('express');
 const { v4: uuidv4 } = require('uuid');
 const db = require('../db');
-const { requireAuth, requireAdmin } = require('../middleware/auth');
+const { requireAuth, optionalAuth, requireAdmin } = require('../middleware/auth');
 
 const router = express.Router();
 
 // Middleware: Customer or Admin role check
 const requireCustomerOrAdmin = (req, res, next) => {
-  if (req.user.role !== 'customer' && req.user.role !== 'admin') {
+  if (!['customer', 'staff', 'manager', 'admin', 'super_admin'].includes(req.user.role)) {
     return res.status(403).json({ error: 'Forbidden' });
   }
   next();
@@ -22,7 +22,7 @@ const safeTrim = (val) => (val === null || val === undefined) ? '' : String(val)
 router.get('/users', requireAuth, requireAdmin, (req, res) => {
   try {
     const users = db.all(`
-      SELECT id, email, created_at, role,
+      SELECT id, email, first_name, last_name, avatar_url, role, disabled, created_at,
              (SELECT COUNT(*) FROM orders WHERE orders.user_id = users.id) AS orders_count
       FROM users
     `);
@@ -306,6 +306,333 @@ router.post('/orders', requireAuth, requireCustomerOrAdmin, (req, res) => {
   } catch (err) {
     console.error('[POST /api/orders]', err);
     return res.status(500).json({ error: 'Failed to place order.' });
+  }
+});
+
+// ─── RESERVATIONS ─────────────────────────────────────────────────────────────
+
+// GET /api/reservations (Admin-only)
+router.get('/reservations', requireAuth, requireAdmin, (req, res) => {
+  try {
+    const reservations = db.all('SELECT * FROM reservations ORDER BY reservation_time DESC');
+    return res.json(reservations);
+  } catch (err) {
+    console.error('[GET /api/reservations]', err);
+    return res.status(500).json({ error: 'Internal server error.' });
+  }
+});
+
+// GET /api/reservations/me (Customer)
+router.get('/reservations/me', requireAuth, requireCustomerOrAdmin, (req, res) => {
+  try {
+    const reservations = db.all(
+      'SELECT * FROM reservations WHERE user_id = ? ORDER BY reservation_time DESC',
+      [req.user.id]
+    );
+    return res.json(reservations);
+  } catch (err) {
+    console.error('[GET /api/reservations/me]', err);
+    return res.status(500).json({ error: 'Internal server error.' });
+  }
+});
+
+// POST /api/reservations (Public / Optional Auth)
+router.post('/reservations', optionalAuth, (req, res) => {
+  try {
+    const { name, email, phone, reservation_time, guest_count, special_requests } = req.body;
+
+    if (!name || !email || !reservation_time || !guest_count) {
+      return res.status(400).json({ error: 'Name, email, reservation time, and guest count are required.' });
+    }
+    const parsedGuestCount = parseInt(guest_count, 10);
+    if (isNaN(parsedGuestCount) || parsedGuestCount <= 0) {
+      return res.status(400).json({ error: 'Guest count must be a positive integer.' });
+    }
+
+    const id = uuidv4().replace(/-/g, '');
+    const userId = req.user ? req.user.id : null;
+
+    db.run(
+      `INSERT INTO reservations (id, user_id, name, email, phone, reservation_time, guest_count, special_requests)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+      [id, userId, name.trim(), email.toLowerCase().trim(), safeTrim(phone), reservation_time, parsedGuestCount, safeTrim(special_requests)]
+    );
+
+    const created = db.get('SELECT * FROM reservations WHERE id = ?', [id]);
+    return res.status(201).json(created);
+  } catch (err) {
+    console.error('[POST /api/reservations]', err);
+    return res.status(500).json({ error: 'Failed to create reservation.' });
+  }
+});
+
+// PUT /api/reservations/:id (Admin status update)
+router.put('/reservations/:id', requireAuth, requireAdmin, (req, res) => {
+  try {
+    const { status } = req.body;
+    if (!status || !['upcoming', 'completed', 'cancelled'].includes(status)) {
+      return res.status(400).json({ error: 'Invalid status value.' });
+    }
+
+    const existing = db.get('SELECT * FROM reservations WHERE id = ?', [req.params.id]);
+    if (!existing) {
+      return res.status(404).json({ error: 'Reservation not found.' });
+    }
+
+    db.run(
+      `UPDATE reservations SET status = ?, updated_at = datetime('now') WHERE id = ?`,
+      [status, req.params.id]
+    );
+
+    const updated = db.get('SELECT * FROM reservations WHERE id = ?', [req.params.id]);
+    return res.json(updated);
+  } catch (err) {
+    console.error('[PUT /api/reservations/:id]', err);
+    return res.status(500).json({ error: 'Failed to update reservation.' });
+  }
+});
+
+// ─── CONTACT MESSAGES ─────────────────────────────────────────────────────────
+
+// GET /api/messages (Admin-only)
+router.get('/messages', requireAuth, requireAdmin, (req, res) => {
+  try {
+    const messages = db.all('SELECT * FROM messages ORDER BY created_at DESC');
+    return res.json(messages);
+  } catch (err) {
+    console.error('[GET /api/messages]', err);
+    return res.status(500).json({ error: 'Internal server error.' });
+  }
+});
+
+// POST /api/messages (Public)
+router.post('/messages', (req, res) => {
+  try {
+    const { name, email, message } = req.body;
+    if (!name || !email || !message) {
+      return res.status(400).json({ error: 'Name, email, and message are required.' });
+    }
+
+    const id = uuidv4().replace(/-/g, '');
+    db.run(
+      `INSERT INTO messages (id, name, email, message) VALUES (?, ?, ?, ?)`,
+      [id, name.trim(), email.toLowerCase().trim(), message.trim()]
+    );
+
+    const created = db.get('SELECT * FROM messages WHERE id = ?', [id]);
+    return res.status(201).json(created);
+  } catch (err) {
+    console.error('[POST /api/messages]', err);
+    return res.status(500).json({ error: 'Failed to submit message.' });
+  }
+});
+
+// PUT /api/messages/:id (Admin status update)
+router.put('/messages/:id', requireAuth, requireAdmin, (req, res) => {
+  try {
+    const { status } = req.body;
+    if (!status || !['pending', 'read', 'replied'].includes(status)) {
+      return res.status(400).json({ error: 'Invalid status value.' });
+    }
+
+    const existing = db.get('SELECT * FROM messages WHERE id = ?', [req.params.id]);
+    if (!existing) {
+      return res.status(404).json({ error: 'Message not found.' });
+    }
+
+    db.run(
+      `UPDATE messages SET status = ?, updated_at = datetime('now') WHERE id = ?`,
+      [status, req.params.id]
+    );
+
+    const updated = db.get('SELECT * FROM messages WHERE id = ?', [req.params.id]);
+    return res.json(updated);
+  } catch (err) {
+    console.error('[PUT /api/messages/:id]', err);
+    return res.status(500).json({ error: 'Failed to update message.' });
+  }
+});
+
+// ─── USER PROFILE & MANAGEMENT ───────────────────────────────────────────────
+
+// PUT /api/profile (Customer/Admin)
+router.put('/profile', requireAuth, (req, res) => {
+  try {
+    const { firstName, lastName, avatarUrl } = req.body;
+    if (firstName === undefined && lastName === undefined && avatarUrl === undefined) {
+      return res.status(400).json({ error: 'Nothing to update.' });
+    }
+
+    const existing = db.get('SELECT * FROM users WHERE id = ?', [req.user.id]);
+    const finalFirstName = firstName !== undefined ? firstName.trim() : existing.first_name;
+    const finalLastName = lastName !== undefined ? lastName.trim() : existing.last_name;
+    const finalAvatarUrl = avatarUrl !== undefined ? safeTrim(avatarUrl) : existing.avatar_url;
+
+    db.run(
+      `UPDATE users
+       SET first_name = ?, last_name = ?, avatar_url = ?, updated_at = datetime('now')
+       WHERE id = ?`,
+      [finalFirstName, finalLastName, finalAvatarUrl, req.user.id]
+    );
+
+    const updated = db.get('SELECT * FROM users WHERE id = ?', [req.user.id]);
+    return res.json({
+      id: updated.id,
+      email: updated.email,
+      firstName: updated.first_name,
+      lastName: updated.last_name,
+      avatarUrl: updated.avatar_url,
+      role: updated.role
+    });
+  } catch (err) {
+    console.error('[PUT /api/profile]', err);
+    return res.status(500).json({ error: 'Failed to update profile.' });
+  }
+});
+
+// PUT /api/profile/password (Customer/Admin)
+router.put('/profile/password', requireAuth, async (req, res) => {
+  try {
+    const { currentPassword, newPassword } = req.body;
+    if (!currentPassword || !newPassword) {
+      return res.status(400).json({ error: 'Current password and new password are required.' });
+    }
+    if (newPassword.length < 8) {
+      return res.status(400).json({ error: 'New password must be at least 8 characters.' });
+    }
+
+    const user = db.get('SELECT * FROM users WHERE id = ?', [req.user.id]);
+    if (!user || !user.password_hash) {
+      return res.status(400).json({ error: 'Cannot change password for this account type.' });
+    }
+
+    const bcrypt = require('bcryptjs');
+    const valid = await bcrypt.compare(currentPassword, user.password_hash);
+    if (!valid) {
+      return res.status(400).json({ error: 'Incorrect current password.' });
+    }
+
+    const hash = await bcrypt.hash(newPassword, 12);
+    db.run(
+      `UPDATE users SET password_hash = ?, updated_at = datetime('now') WHERE id = ?`,
+      [hash, req.user.id]
+    );
+
+    return res.json({ message: 'Password updated successfully.' });
+  } catch (err) {
+    console.error('[PUT /api/profile/password]', err);
+    return res.status(500).json({ error: 'Failed to change password.' });
+  }
+});
+
+// GET /api/addresses (Customer/Admin)
+router.get('/addresses', requireAuth, (req, res) => {
+  try {
+    const addresses = db.all(
+      'SELECT * FROM addresses WHERE user_id = ? ORDER BY is_default DESC, created_at DESC',
+      [req.user.id]
+    );
+    return res.json(addresses);
+  } catch (err) {
+    console.error('[GET /api/addresses]', err);
+    return res.status(500).json({ error: 'Internal server error.' });
+  }
+});
+
+// POST /api/addresses (Customer/Admin)
+router.post('/addresses', requireAuth, (req, res) => {
+  try {
+    const { addressLine1, addressLine2, city, stateProvince, postalCode, country = 'Canada', isDefault = 0 } = req.body;
+    if (!addressLine1 || !city || !stateProvince || !postalCode) {
+      return res.status(400).json({ error: 'Address line 1, city, state/province, and postal code are required.' });
+    }
+
+    const id = uuidv4().replace(/-/g, '');
+    
+    if (isDefault) {
+      // Clear default status for other addresses
+      db.run('UPDATE addresses SET is_default = 0 WHERE user_id = ?', [req.user.id]);
+    }
+
+    db.run(
+      `INSERT INTO addresses (id, user_id, address_line1, address_line2, city, state_province, postal_code, country, is_default)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      [id, req.user.id, addressLine1.trim(), safeTrim(addressLine2), city.trim(), stateProvince.trim(), postalCode.trim(), country.trim(), isDefault ? 1 : 0]
+    );
+
+    const created = db.get('SELECT * FROM addresses WHERE id = ?', [id]);
+    return res.status(201).json(created);
+  } catch (err) {
+    console.error('[POST /api/addresses]', err);
+    return res.status(500).json({ error: 'Failed to add address.' });
+  }
+});
+
+// PUT /api/users/:id/role (Admin-only)
+router.put('/users/:id/role', requireAuth, requireAdmin, (req, res) => {
+  try {
+    const { role } = req.body;
+    if (!role || !['customer', 'staff', 'manager', 'admin', 'super_admin'].includes(role)) {
+      return res.status(400).json({ error: 'Invalid role.' });
+    }
+
+    const existing = db.get('SELECT * FROM users WHERE id = ?', [req.params.id]);
+    if (!existing) {
+      return res.status(404).json({ error: 'User not found.' });
+    }
+
+    db.run(
+      `UPDATE users SET role = ?, updated_at = datetime('now') WHERE id = ?`,
+      [role, req.params.id]
+    );
+
+    const updated = db.get('SELECT id, email, role FROM users WHERE id = ?', [req.params.id]);
+    return res.json(updated);
+  } catch (err) {
+    console.error('[PUT /api/users/:id/role]', err);
+    return res.status(500).json({ error: 'Failed to update user role.' });
+  }
+});
+
+// PUT /api/users/:id/status (Admin-only: enable/disable)
+router.put('/users/:id/status', requireAuth, requireAdmin, (req, res) => {
+  try {
+    const { disabled } = req.body;
+    if (disabled === undefined || (disabled !== 0 && disabled !== 1)) {
+      return res.status(400).json({ error: 'Invalid disabled status. Must be 0 or 1.' });
+    }
+
+    const existing = db.get('SELECT * FROM users WHERE id = ?', [req.params.id]);
+    if (!existing) {
+      return res.status(404).json({ error: 'User not found.' });
+    }
+
+    db.run(
+      `UPDATE users SET disabled = ?, updated_at = datetime('now') WHERE id = ?`,
+      [disabled, req.params.id]
+    );
+
+    const updated = db.get('SELECT id, email, disabled FROM users WHERE id = ?', [req.params.id]);
+    return res.json(updated);
+  } catch (err) {
+    console.error('[PUT /api/users/:id/status]', err);
+    return res.status(500).json({ error: 'Failed to update user status.' });
+  }
+});
+
+// DELETE /api/users/:id (Admin-only)
+router.delete('/users/:id', requireAuth, requireAdmin, (req, res) => {
+  try {
+    const existing = db.get('SELECT * FROM users WHERE id = ?', [req.params.id]);
+    if (!existing) {
+      return res.status(404).json({ error: 'User not found.' });
+    }
+
+    db.run('DELETE FROM users WHERE id = ?', [req.params.id]);
+    return res.json({ message: 'User deleted successfully.' });
+  } catch (err) {
+    console.error('[DELETE /api/users/:id]', err);
+    return res.status(500).json({ error: 'Failed to delete user.' });
   }
 });
 

@@ -117,6 +117,10 @@ router.post('/login', async (req, res) => {
     const valid = await bcrypt.compare(password, user.password_hash);
     if (!valid) return res.status(401).json({ error: 'Invalid email or password.' });
 
+    if (user.disabled) {
+      return res.status(403).json({ error: 'Your account has been disabled. Please contact support.' });
+    }
+
     if (!user.is_verified) {
       await createAndSendOTP(normalEmail, 'verify_email');
       return res.status(403).json({

@@ -43,6 +43,7 @@ async function init() {
       avatar_url    TEXT,
       is_verified   INTEGER NOT NULL DEFAULT 0,
       role          TEXT NOT NULL DEFAULT 'customer',
+      disabled      INTEGER NOT NULL DEFAULT 0,
       created_at    TEXT NOT NULL DEFAULT (datetime('now')),
       updated_at    TEXT NOT NULL DEFAULT (datetime('now'))
     );
@@ -106,9 +107,52 @@ async function init() {
       created_at TEXT DEFAULT (datetime('now'))
     );
 
+    CREATE TABLE IF NOT EXISTS reservations (
+      id TEXT PRIMARY KEY,
+      user_id TEXT REFERENCES users(id) ON DELETE SET NULL,
+      name TEXT NOT NULL,
+      email TEXT NOT NULL,
+      phone TEXT,
+      reservation_time TEXT NOT NULL,
+      guest_count INTEGER NOT NULL,
+      special_requests TEXT,
+      status TEXT NOT NULL DEFAULT 'upcoming',
+      created_at TEXT DEFAULT (datetime('now')),
+      updated_at TEXT DEFAULT (datetime('now'))
+    );
+
+    CREATE TABLE IF NOT EXISTS addresses (
+      id TEXT PRIMARY KEY,
+      user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      address_line1 TEXT NOT NULL,
+      address_line2 TEXT,
+      city TEXT NOT NULL,
+      state_province TEXT NOT NULL,
+      postal_code TEXT NOT NULL,
+      country TEXT NOT NULL DEFAULT 'Canada',
+      is_default INTEGER NOT NULL DEFAULT 0,
+      created_at TEXT DEFAULT (datetime('now')),
+      updated_at TEXT DEFAULT (datetime('now'))
+    );
+
+    CREATE TABLE IF NOT EXISTS messages (
+      id TEXT PRIMARY KEY,
+      name TEXT NOT NULL,
+      email TEXT NOT NULL,
+      message TEXT NOT NULL,
+      status TEXT NOT NULL DEFAULT 'pending',
+      created_at TEXT DEFAULT (datetime('now')),
+      updated_at TEXT DEFAULT (datetime('now'))
+    );
+
     CREATE INDEX IF NOT EXISTS idx_otp_email    ON otp_codes(email, purpose, used);
     CREATE INDEX IF NOT EXISTS idx_refresh_user ON refresh_tokens(user_id);
   `);
+
+  // Migration: add disabled column to users if missing
+  try {
+    _db.run('ALTER TABLE users ADD COLUMN disabled INTEGER NOT NULL DEFAULT 0;');
+  } catch (_) {}
 
   // Seed default menu items if empty
   const stmt = _db.prepare("SELECT COUNT(*) as count FROM menus");
@@ -142,6 +186,8 @@ async function init() {
 
 // ─── SYNC HELPERS (mirrors better-sqlite3 interface) ─────────────────────────
 
+let inTransaction = false;
+
 /** SELECT → first row or undefined */
 function get(sql, params = []) {
   const stmt = getDb().prepare(sql);
@@ -165,14 +211,26 @@ function all(sql, params = []) {
 function run(sql, params = []) {
   const db = getDb();
   db.run(sql, params);
-  persist();
+  if (!inTransaction) {
+    persist();
+  }
   return { changes: db.getRowsModified() };
 }
 
 /** Raw SQL exec (CREATE TABLE, PRAGMA etc.) */
 function exec(sql) {
-  getDb().run(sql);
-  persist();
+  const db = getDb();
+  const sqlUpper = sql.toUpperCase().trim();
+  if (sqlUpper.startsWith('BEGIN')) {
+    inTransaction = true;
+  }
+  db.run(sql);
+  if (sqlUpper.startsWith('COMMIT') || sqlUpper.startsWith('ROLLBACK')) {
+    inTransaction = false;
+    persist();
+  } else if (!inTransaction) {
+    persist();
+  }
 }
 
 module.exports = { init, get, all, run, exec, persist, getDb };

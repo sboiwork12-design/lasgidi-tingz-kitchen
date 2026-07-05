@@ -139,27 +139,4 @@ router.get('/api/auth/google', (req, res, next) => {
 router.get('/google/callback', handleOAuthCallback('google'));
 router.get('/api/auth/callback/google', handleOAuthCallback('google'));
 
-// ─── APPLE ROUTING ────────────────────────────────────────────────────────────
-// Apple Initiation routes (supports GET, POST, and NextAuth paths)
-const handleAppleInitiation = (req, res, next) => {
-  console.log(`[OAuth] Apple initiation requested.`);
-  const state = Math.random().toString(36).substring(2, 15) + Math.random().toString(36).substring(2, 15);
-  res.cookie('oauth_state_apple', state, {
-    httpOnly: true,
-    sameSite: 'lax',
-    secure: req.secure || req.headers['x-forwarded-proto'] === 'https',
-    maxAge: 300000 // 5 minutes
-  });
-  passport.authenticate('apple', { state: state, session: false })(req, res, next);
-};
-
-router.get('/apple', handleAppleInitiation);
-router.post('/apple', handleAppleInitiation);
-router.get('/api/auth/apple', handleAppleInitiation);
-router.post('/api/auth/apple', handleAppleInitiation);
-
-// Apple Callback routes (Apple redirects back via POST)
-router.post('/apple/callback', handleOAuthCallback('apple'));
-router.post('/api/auth/callback/apple', handleOAuthCallback('apple'));
-
 module.exports = router;
