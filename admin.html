@@ -1,0 +1,273 @@
+﻿
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <title>LTK // ADMIN_TERMINAL</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@400;600;900&display=swap');
+    
+    :root {
+      --bg: #0A0A0A;
+      --fg: #E0E0E0;
+      --accent: #FF3300;
+      --grid: rgba(255, 255, 255, 0.05);
+      --border: #333;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    
+    body {
+      background-color: var(--bg);
+      color: var(--fg);
+      font-family: 'JetBrains Mono', monospace;
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      background-image: 
+        linear-gradient(var(--grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+      background-size: 20px 20px;
+      overflow-x: hidden;
+    }
+
+    /* TYPOGRAPHY */
+    h1 { font-family: 'Inter', sans-serif; font-weight: 900; font-size: 4rem; text-transform: uppercase; letter-spacing: -0.05em; line-height: 1; margin-bottom: 2rem; border-bottom: 2px solid var(--border); padding-bottom: 1rem; }
+    h2 { font-family: 'Inter', sans-serif; font-weight: 900; font-size: 1.5rem; text-transform: uppercase; letter-spacing: -0.02em; margin-bottom: 1rem; color: var(--accent); }
+    
+    /* SIDEBAR */
+    aside {
+      border-right: 1px solid var(--border);
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      background: rgba(10, 10, 10, 0.8);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      height: 100vh;
+    }
+
+    .brand {
+      font-family: 'Inter', sans-serif;
+      font-weight: 900;
+      font-size: 1.5rem;
+      letter-spacing: -0.04em;
+      margin-bottom: 4rem;
+      color: #fff;
+    }
+
+    .brand span { color: var(--accent); }
+
+    .nav-link {
+      display: block;
+      padding: 1rem 0;
+      color: #888;
+      text-decoration: none;
+      text-transform: uppercase;
+      font-size: 0.85rem;
+      font-weight: 700;
+      border-bottom: 1px solid var(--border);
+      transition: color 0.2s, padding-left 0.2s;
+    }
+    .nav-link:hover, .nav-link.active {
+      color: #fff;
+      padding-left: 10px;
+    }
+    .nav-link.active {
+      border-bottom-color: var(--accent);
+    }
+
+    /* MAIN CONTENT */
+    main {
+      padding: 4rem;
+    }
+
+    /* BENTO GRIDS */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+    }
+
+    .bento-card {
+      background: var(--bg);
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .stat-value {
+      font-family: 'Inter', sans-serif;
+      font-weight: 900;
+      font-size: 3.5rem;
+      line-height: 1;
+      margin-top: auto;
+      color: #fff;
+    }
+    .stat-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      color: #666;
+      margin-bottom: 1rem;
+    }
+
+    /* TABLES */
+    .table-container {
+      border: 1px solid var(--border);
+      margin-top: 2rem;
+      overflow-x: auto;
+    }
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    th, td { padding: 1rem; border-bottom: 1px solid var(--border); font-size: 0.85rem; }
+    th { text-transform: uppercase; color: #666; font-weight: normal; }
+    tr:hover td { background: rgba(255, 255, 255, 0.02); }
+    .status { display: inline-block; padding: 0.25rem 0.5rem; border: 1px solid currentColor; font-size: 0.7rem; text-transform: uppercase; }
+    .status.pending { color: #f5a623; }
+    .status.fulfilled { color: #50e3c2; }
+
+    /* FORMS / INPUTS */
+    .btn {
+      display: inline-block;
+      background: transparent;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      padding: 0.75rem 1.5rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+    .btn:hover { background: var(--accent); color: #000; }
+    
+    input {
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--border);
+      color: #fff;
+      font-family: 'JetBrains Mono', monospace;
+      padding: 0.5rem 0;
+      width: 100%;
+      outline: none;
+    }
+    input:focus { border-bottom-color: var(--accent); }
+
+    /* SECTIONS */
+    .section { display: none; animation: glitch-in 0.3s cubic-bezier(0.25, 1, 0.5, 1) both; }
+    .section.active { display: block; }
+
+    @keyframes glitch-in {
+      0% { opacity: 0; transform: translateY(10px) skewX(10deg); filter: blur(4px); }
+      50% { opacity: 0.5; transform: translateY(-5px) skewX(-5deg); filter: blur(2px); }
+      100% { opacity: 1; transform: translateY(0) skewX(0); filter: blur(0); }
+    }
+
+  </style>
+</head>
+<body>
+  <aside>
+    <div class="brand">LTK<span>_</span>ADMIN</div>
+    <nav>
+      <a href="#users" class="nav-link active" data-target="users">01 // Users</a>
+      <a href="#orders" class="nav-link" data-target="orders">02 // Orders</a>
+      <a href="#menu" class="nav-link" data-target="menu">03 // Menu DB</a>
+      <a href="index.html" class="nav-link" style="margin-top: 2rem; color: #555;">← Exit Terminal</a>
+    </nav>
+  </aside>
+
+  <main>
+    <!-- USERS SECTION -->
+    <section id="users" class="section active">
+      <h1>User_Telemetry</h1>
+      <div class="bento-grid">
+        <div class="bento-card">
+          <div class="stat-label">Total Active Users</div>
+          <div class="stat-value">4,092</div>
+        </div>
+        <div class="bento-card">
+          <div class="stat-label">New Registrations (30d)</div>
+          <div class="stat-value" style="color: var(--accent)">845</div>
+        </div>
+      </div>
+      
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr><th>ID</th><th>Email</th><th>Status</th><th>Last Login</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>USR-9901</td><td>emil@kowalski.design</td><td><span class="status fulfilled">Active</span></td><td>2026-06-17 14:22:01</td></tr>
+            <tr><td>USR-9902</td><td>sarah.j@gmail.com</td><td><span class="status fulfilled">Active</span></td><td>2026-06-17 12:04:11</td></tr>
+            <tr><td>USR-9903</td><td>mike_b@yahoo.com</td><td><span class="status pending">Inactive</span></td><td>2026-06-12 09:11:44</td></tr>
+            <tr><td>USR-9904</td><td>alex.williams@tesla.com</td><td><span class="status fulfilled">Active</span></td><td>2026-06-17 15:01:00</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ORDERS SECTION -->
+    <section id="orders" class="section">
+      <h1>Order_Manifest</h1>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr><th>Order ID</th><th>Customer</th><th>Items</th><th>Total</th><th>Status</th><th>Action</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>ORD-701A</td><td>emil@kowalski.design</td><td>Truffle Egusi Risotto x2</td><td>.00</td><td><span class="status pending">Preparing</span></td><td><button class="btn">Mark Ready</button></td></tr>
+            <tr><td>ORD-701B</td><td>sarah.j@gmail.com</td><td>Akara Fritters, Chapman</td><td>.00</td><td><span class="status fulfilled">Delivered</span></td><td><button class="btn" style="opacity:0.3">Archive</button></td></tr>
+            <tr><td>ORD-701C</td><td>alex.williams@tesla.com</td><td>Asun Gidi Ribs</td><td>.00</td><td><span class="status pending">Dispatching</span></td><td><button class="btn">Track</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- MENU SECTION -->
+    <section id="menu" class="section">
+      <h1>Menu_Override</h1>
+      <div class="bento-grid" style="margin-bottom: 2rem;">
+        <div class="bento-card" style="grid-column: 1 / -1;">
+          <h2>Add New Item</h2>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 1.5rem;">
+            <input type="text" placeholder="Item Name (e.g. Suya Tacos)">
+            <input type="text" placeholder="Price (e.g. 24)">
+          </div>
+          <button class="btn" style="align-self: flex-start;">Inject into DB</button>
+        </div>
+      </div>
+      
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr><th>ID</th><th>Name</th><th>Price</th><th>Availability</th><th>Action</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>MNU-01</td><td>Akara & Maple Dipping</td><td>.00</td><td><span class="status fulfilled">Available</span></td><td><button class="btn">Edit</button></td></tr>
+            <tr><td>MNU-02</td><td>Truffle Egusi Risotto</td><td>.00</td><td><span class="status fulfilled">Available</span></td><td><button class="btn">Edit</button></td></tr>
+            <tr><td>MNU-03</td><td>Lagos Royal Platter</td><td>.00</td><td><span class="status pending">Sold Out</span></td><td><button class="btn">Restock</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    document.querySelectorAll('.nav-link').forEach(link => {
+      link.addEventListener('click', (e) => {
+        if(link.getAttribute('href') === 'index.html') return;
+        e.preventDefault();
+        
+        document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+        link.classList.add('active');
+        
+        document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+        document.getElementById(link.dataset.target).classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>
+

@@ -1,0 +1,187 @@
+diff --git a/index.html b/index.html
+index 1234567..89abcde 100644
+--- a/index.html
++++ b/index.html
+@@ -13 +13,10 @@
+   <style>
++    /* ── ACCESSIBILITY & FOCUS VISIBILITY ── */
++    .btn-liquid:focus-visible,
++    button:focus-visible,
++    a:focus-visible,
++    .cart-checkout:focus-visible {
++      outline: 2px solid var(--gold) !important;
++      outline-offset: 3px !important;
++    }
++
+     /* ═══ DESIGN TOKENS ══════════════════════════════ */
+@@ -663,3 +672,3 @@
+     .fi label { display:block; font-size:.6rem; letter-spacing:.1em; text-transform:uppercase; font-weight:700; color:rgba(255,255,255,.45); margin-bottom:4px; }
+-    .fi label { display:block; font-size:.6rem; letter-spacing:.1em; text-transform:uppercase; font-weight:700; color:rgba(255,255,255,.45); margin-bottom:4px; }
++    .fi label { display:block; font-size:.6rem; letter-spacing:.1em; text-transform:uppercase; font-weight:700; color:rgba(255,255,255,.7); margin-bottom:4px; }
+     .fi input,.fi select,.fs select { width:100%; background:none; border:none; outline:none; font-family:'Inter',sans-serif; font-size:.9rem; color:#fff; cursor:none; }
+@@ -668,3 +677,3 @@
+     .fs label { display:block; font-size:.6rem; letter-spacing:.1em; text-transform:uppercase; font-weight:700; color:rgba(255,255,255,.45); margin-bottom:4px; }
+-    .fs label { display:block; font-size:.6rem; letter-spacing:.1em; text-transform:uppercase; font-weight:700; color:rgba(255,255,255,.45); margin-bottom:4px; }
++    .fs label { display:block; font-size:.6rem; letter-spacing:.1em; text-transform:uppercase; font-weight:700; color:rgba(255,255,255,.7); margin-bottom:4px; }
+     .res-btn { width:100%; padding:15px; background:var(--gold); color:#000; border-radius:10px; font-size:.88rem; font-weight:800; letter-spacing:.07em; text-transform:uppercase; margin-top:4px; cursor:none; transition:background .18s,transform .14s var(--ease),box-shadow .2s; }
+@@ -1004,2 +1013,8 @@
+     html[data-theme="light"] .fi label, html[data-theme="light"] .fs label { color: var(--txt-d); }
++    html[data-theme="light"] .fi label, html[data-theme="light"] .fs label { color: rgba(17, 17, 17, 0.7); }
++
++    /* Toast warning styling override */
++    .premium-toast.toast-warning {
++      border-left-color: #EA4335 !important;
++    }
+ 
+@@ -1182,2 +1197,6 @@
+     }
++    .premium-toast-close:hover {
++      opacity: 1 !important;
++    }
++
+     html[data-theme="light"] .premium-toast {
+@@ -1371,3 +1390,3 @@
+       <!-- Cart slide checkout -->
+-      <div class="cart-checkout" id="ccBtn">
++      <div class="cart-checkout" id="ccBtn" tabindex="0" role="button" aria-label="Slide to Checkout">
+         <div class="cc-fill" id="ccFill"></div>
+@@ -1522,5 +1541,5 @@
+       <!-- Right: Become a Lasgidian Form -->
+-      <div class="gform" id="rform">
++      <form class="gform" id="rform" onsubmit="event.preventDefault();">
+         <div style="text-align:center; margin-bottom:8px;"><span style="font-size:1.6rem;">🌍</span></div>
+         <h3 class="gf-h" style="text-align:center; font-size:1.35rem;">Become a Lasgidian</h3>
+         <p class="gf-sub" style="text-align:center; margin-bottom:22px;">Join the inner circle — early access, exclusive drops &amp; Lagos-to-Canada stories delivered to you.</p>
+@@ -1540,4 +1559,5 @@
+           <label for="lg-city">Your City</label>
+-          <select id="lg-city" aria-required="true" aria-invalid="false" style="width:100%; background:none; border:none; outline:none; font-family:'Inter',sans-serif; font-size:.9rem; color:#fff; cursor:none;">
++          <select id="lg-city" required aria-required="true" aria-invalid="false" style="width:100%; background:none; border:none; outline:none; font-family:'Inter',sans-serif; font-size:.9rem; color:#fff; cursor:none;">
++            <option value="" disabled selected hidden>Select your city...</option>
+             <option value="Toronto, ON">Toronto, ON</option>
+@@ -1555,4 +1575,5 @@
+           <label for="lg-vibe">What's your Lasgidi vibe?</label>
+-          <select id="lg-vibe" aria-required="true" aria-invalid="false" style="width:100%; background:none; border:none; outline:none; font-family:'Inter',sans-serif; font-size:.9rem; color:#fff; cursor:none;">
++          <select id="lg-vibe" required aria-required="true" aria-invalid="false" style="width:100%; background:none; border:none; outline:none; font-family:'Inter',sans-serif; font-size:.9rem; color:#fff; cursor:none;">
++            <option value="" disabled selected hidden>Select your vibe...</option>
+             <option value="🔥 I live for the suya &amp; heat">🔥 I live for the suya &amp; heat</option>
+@@ -1565,4 +1586,4 @@
+-        <button class="btn-liquid size-default" id="lgJoinBtn" type="button" aria-label="Join the Movement" aria-live="polite" style="width: 100%; margin-top: 10px; --glassColor: oklch(from var(--gold) l c h / 12%); font-family:'Cinzel',serif; font-size:.9rem; font-weight:800; letter-spacing:.07em; text-transform:uppercase;">
++        <button class="btn-liquid size-default" id="lgJoinBtn" type="submit" aria-label="Join the Movement" style="width: 100%; margin-top: 10px; --glassColor: oklch(from var(--gold) l c h / 12%); font-family:'Cinzel',serif; font-size:.9rem; font-weight:800; letter-spacing:.07em; text-transform:uppercase;">
+           <span class="btn-liquid-lens"></span>
+           <span class="btn-liquid-text" style="color: var(--gold);">Join the Movement 🚀</span>
+        </button>
+-      </div>
++      </form>
+     </div>
+@@ -2032,3 +2053,3 @@
+     const lgJoinBtn = document.getElementById('lgJoinBtn');
+-    if (lgJoinBtn) {
++    const rform = document.getElementById('rform');
++    if (rform && lgJoinBtn) {
+       const lgBtnText = lgJoinBtn.querySelector('.btn-liquid-text') || lgJoinBtn;
+@@ -2056,9 +2077,2 @@
+ 
+-      // Keyboard accessibility for Space and Enter key triggers
+-      lgJoinBtn.addEventListener('keydown', (e) => {
+-        if (e.key === 'Enter' || e.key === ' ') {
+-          e.preventDefault();
+-          lgJoinBtn.click();
+-        }
+-      });
+-
+-      lgJoinBtn.addEventListener('click', async () => {
++      rform.addEventListener('submit', async (e) => {
++        e.preventDefault();
+@@ -2181,2 +2195,3 @@
+       });
++      
+     }
+@@ -2185,27 +2200,43 @@
+     function showToast(title, message, isWarning = false) {
+-      let toastContainer = document.getElementById('toast-container');
++      let toastContainer = document.getElementById('premium-toast-container');
+       if (!toastContainer) {
+         toastContainer = document.createElement('div');
+-        toastContainer.id = 'toast-container';
++        toastContainer.id = 'premium-toast-container';
++        toastContainer.className = 'premium-toast-container';
+         document.body.appendChild(toastContainer);
+       }
+ 
+       const toast = document.createElement('div');
+-      toast.className = 'toast-card' + (isWarning ? ' toast-warning' : '');
+-      toast.setAttribute('role', 'alert');
+-      toast.setAttribute('aria-live', 'assertive');
++      toast.className = 'premium-toast' + (isWarning ? ' toast-warning' : '');
++      toast.setAttribute('role', 'status');
++      toast.setAttribute('aria-live', 'polite');
+ 
+       const titleEl = document.createElement('div');
+-      titleEl.className = 'toast-title';
++      titleEl.className = 'premium-toast-title';
+       titleEl.textContent = title;
+ 
+       const msgEl = document.createElement('div');
+-      msgEl.className = 'toast-msg';
++      msgEl.className = 'premium-toast-message';
+       msgEl.textContent = message;
+ 
++      // Interactive close button for accessibility dismissibility
++      const closeBtn = document.createElement('button');
++      closeBtn.className = 'premium-toast-close';
++      closeBtn.setAttribute('aria-label', 'Close notification');
++      closeBtn.innerHTML = '✕';
++      closeBtn.style.cssText = 'position:absolute;top:12px;right:12px;background:none;border:none;color:inherit;font-size:0.8rem;cursor:pointer;opacity:0.6;transition:opacity 0.2s;';
++      closeBtn.addEventListener('click', () => {
++        toast.classList.remove('show');
++        setTimeout(() => toast.remove(), 400);
++      });
++
++      toast.appendChild(closeBtn);
+       toast.appendChild(titleEl);
+       toast.appendChild(msgEl);
+       toastContainer.appendChild(toast);
+ 
+       toast.offsetHeight;
+       toast.classList.add('show');
+ 
+       setTimeout(() => {
+-        toast.classList.remove('show');
+-        setTimeout(() => {
+-          if (toast.parentNode) {
+-            toast.parentNode.removeChild(toast);
+-          }
+-        }, 400);
+-      }, 4000);
++        if (toast.parentNode) {
++          toast.classList.remove('show');
++          setTimeout(() => {
++            if (toast.parentNode) {
++              toast.parentNode.removeChild(toast);
++            }
++          }, 400);
++        }
++      }, 5000);
+     }
+@@ -2230,2 +2261,3 @@
+     const slideBtn = document.getElementById('slideBtn');
++    if (slideBtn) {
+     const slideFill = document.getElementById('slideFill');
+@@ -2321,2 +2353,3 @@
+     });
++    }
+ 
+@@ -2404,2 +2437,13 @@
+     /* ── CHECKOUT SLIDER ── */
++    // Keyboard trigger accessibility for custom element ccBtn
++    ccBtn.addEventListener('keydown', e => {
++      if (e.key === 'Enter' || e.key === ' ') {
++        e.preventDefault();
++        if (!isUserAuthenticated()) {
++          openAuthModal(() => performCheckout());
++        } else {
++          performCheckout();
++        }
++      }
++    });
+     const ccBtn = document.getElementById('ccBtn');

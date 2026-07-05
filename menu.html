@@ -1,0 +1,4511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Menu — Lasgidi Tingz Kitchen</title>
+  <meta name="description" content="Explore the premium digital menu of Lasgidi Tingz Kitchen. Chef's recommendations, grills, and WhatsApp ordering."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Playfair+Display:ital,wght@0,700;0,900;1,700;1,900&family=Unbounded:wght@400;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <style>
+    /* ═══ DESIGN TOKENS ══════════════════════════════ */
+    :root {
+      --gold:   #D4A520; --gold-lt: #F5E060; --gold-dk: #8B6500;
+      --terra:  #C85A32; --ease: cubic-bezier(0.23,1,0.32,1);
+      /* theme-aware */
+      --bg:     #090B09; --bg2: #0d110e; --bg3: #07090a; --bg4: #080b08;
+      --txt:    #ffffff; --txt-m: rgba(255,255,255,.68); --txt-d: rgba(255,255,255,.38);
+      --bdr:    rgba(255,255,255,.08); --card: rgba(255,255,255,.04);
+      --nav-bg: rgba(9,11,9,.82); --glass: rgba(255,255,255,.07);
+      --glass-bdr: rgba(255,255,255,.13);
+    }
+    html[data-theme="light"] {
+      --bg: #F7F3EC; --bg2: #F0EBE2; --bg3: #E9E3D9; --bg4: #EDE7DD;
+      --txt: #111111; --txt-m: rgba(17,17,17,.7); --txt-d: rgba(17,17,17,.4);
+      --bdr: rgba(0,0,0,.09); --card: rgba(0,0,0,.035);
+      --nav-bg: rgba(247,243,236,.88); --glass: rgba(0,0,0,.04);
+      --glass-bdr: rgba(0,0,0,.11);
+    }
+
+    header.brand-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 52px;
+      pointer-events: all;
+      background: transparent;
+      backdrop-filter: blur(0px);
+      -webkit-backdrop-filter: blur(0px);
+      border-bottom: 1px solid transparent;
+      transition: background 0.3s, backdrop-filter 0.3s, border-color 0.3s, padding 0.3s;
+    }
+    header.brand-header.scrolled {
+      background: rgba(9, 11, 9, 0.75);
+      backdrop-filter: blur(20px) saturate(160%);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    html[data-theme="light"] header.brand-header.scrolled {
+      background: rgba(247, 243, 236, 0.8);
+      border-bottom-color: rgba(0, 0, 0, 0.05);
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      pointer-events: all;
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 0.3s var(--ease), transform 0.3s var(--ease);
+    }
+    .nav-logo-badge { width:44px; height:44px; flex-shrink:0; border-radius: 50%; object-fit: contain; }
+    .nav-brand { font-family:'Cinzel',serif; font-size:.92rem; font-weight:700; letter-spacing:.08em; color:#fff; line-height:1.2; text-align: left; }
+    .nav-brand span { color:var(--gold); }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--txt); overflow-x: hidden; cursor: none; transition: background .4s, color .4s; }
+    a { text-decoration: none; color: inherit; }
+    button { cursor: none; border: none; background: none; font-family: inherit; }
+
+    /* ── Cursor ── */
+    #cdot { 
+      position: fixed; 
+      pointer-events: none; 
+      z-index: 9999; 
+      transform: translate(-50%,-50%); 
+      width: 24px; 
+      height: 24px; 
+      background: url('logo.png') no-repeat center;
+      background-size: contain;
+      border-radius: 50%;
+      transition: width .15s, height .15s; 
+    }
+    #cring { 
+      position: fixed; 
+      border-radius: 50%; 
+      pointer-events: none; 
+      z-index: 9998; 
+      transform: translate(-50%,-50%); 
+      width: 48px; 
+      height: 48px; 
+      border: 1.5px solid rgba(212,165,32,.35); 
+      transition: width .28s var(--ease), height .28s var(--ease); 
+    }
+    body.hl #cdot  { width: 32px; height: 32px; }
+    body.hl #cring { width: 60px; height: 60px; border-color: rgba(212,165,32,.7); }
+
+    /* ── Progress ── */
+    #prog{position:fixed; top:0; left:0; height:2px; z-index:10000; background:linear-gradient(90deg,var(--gold),var(--terra)); width:0%; transition:width .08s;}
+
+    /* ── BRAND HEADER ── */
+    .header-right { display:flex; align-items:center; gap:18px; pointer-events:all; }
+
+    /* ═══ PREMIUM THEME TOGGLE ══════════════════════ */
+    .tt {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 3px;
+      background: var(--glass);
+      backdrop-filter: blur(24px) saturate(160%);
+      -webkit-backdrop-filter: blur(24px) saturate(160%);
+      border: 1px solid var(--glass-bdr);
+      border-radius: 14px;
+      box-shadow: 0 8px 32px rgba(0,0,0,.22), inset 0 1px 0 rgba(255,255,255,.06);
+      overflow: visible;
+    }
+    .tt-btn {
+      position: relative;
+      z-index: 1;
+      width: 34px;
+      height: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 10px;
+      color: var(--txt-d);
+      cursor: none;
+      transition: color .25s cubic-bezier(0.34,1.56,0.64,1), transform .2s cubic-bezier(0.34,1.56,0.64,1);
+    }
+    .tt-btn:hover { color: var(--txt-m); transform: scale(1.08); }
+    .tt-btn.on { color: var(--txt); }
+    .tt-btn.on svg { filter: drop-shadow(0 0 4px rgba(212,165,32,.6)); }
+    .tt-btn svg {
+      width: 15px;
+      height: 15px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      transition: transform .3s cubic-bezier(0.34,1.56,0.64,1);
+    }
+    .tt-btn.on svg { transform: scale(1.12); }
+    .tt-pill {
+      position: absolute;
+      top: 3px;
+      height: 34px;
+      width: 34px;
+      background: linear-gradient(135deg, rgba(212,165,32,.18) 0%, var(--glass) 100%);
+      border: 1px solid rgba(212,165,32,.28);
+      border-radius: 10px;
+      backdrop-filter: blur(12px);
+      transition: left .38s cubic-bezier(0.34,1.56,0.64,1);
+      z-index: 0;
+      box-shadow: 0 2px 12px rgba(212,165,32,.12), inset 0 1px 0 rgba(255,255,255,.08);
+    }
+    .tt-particles {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 10;
+      overflow: visible;
+    }
+    .tt-particle {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--gold);
+      pointer-events: none;
+      opacity: 0;
+    }
+    @keyframes tt-burst {
+      0%   { transform: translate(0,0) scale(1); opacity: 1; }
+      100% { transform: translate(var(--px), var(--py)) scale(0); opacity: 0; }
+    }
+
+
+    /* ── FLOATING 3D MENUBAR ── */
+    .floating-menubar {
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1000;
+      padding: 8px;
+      border-radius: 20px;
+      background: rgba(9, 11, 9, 0.76);
+      backdrop-filter: blur(20px) saturate(160%);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.06);
+      display: flex;
+      align-items: center;
+      transition: transform 0.4s var(--ease), opacity 0.4s var(--ease), top 0.4s var(--ease), bottom 0.4s var(--ease);
+    }
+    html[data-theme="light"] .floating-menubar {
+      background: rgba(247, 243, 236, 0.82);
+      border-color: rgba(0, 0, 0, 0.08);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.15), inset 0 1px 0 rgba(255,255,255,0.6);
+    }
+    .menubar-glow {
+      position: absolute;
+      inset: -6px;
+      background: radial-gradient(circle, rgba(212,165,32,0.2) 0%, transparent 70%);
+      border-radius: 26px;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 0;
+      transition: opacity 0.5s ease;
+    }
+    .floating-menubar:hover .menubar-glow { opacity: 1; }
+
+    @media (min-width: 768px) {
+      .floating-menubar { top: 24px; bottom: auto; }
+      header.brand-header { padding: 20px 52px; }
+    }
+    @media (max-width: 767px) {
+      .floating-menubar { bottom: calc(24px + env(safe-area-inset-bottom, 0px)); top: auto; width: 92%; max-width: 440px; }
+      header.brand-header { padding: calc(16px + env(safe-area-inset-top, 0px)) calc(24px + env(safe-area-inset-right, 0px)) 16px calc(24px + env(safe-area-inset-left, 0px)); }
+      .cart-drawer { padding: calc(24px + env(safe-area-inset-top, 0px)) calc(24px + env(safe-area-inset-right, 0px)) calc(24px + env(safe-area-inset-bottom, 0px)) calc(24px + env(safe-area-inset-left, 0px)); }
+    }
+
+    .menubar-list { display: flex; align-items: center; gap: 6px; list-style: none; margin: 0; padding: 0; width: 100%; justify-content: space-around; z-index: 1; }
+    .menubar-item { position: relative; }
+    .menubar-btn { display: block; width: 100%; text-align: center; }
+    /* ── MENU CLOCHE ICON STYLE ── */
+    .menu-cloche-icon {
+      width: 22px;
+      height: 22px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      overflow: visible;
+    }
+    .menu-cloche-card {
+      stroke: currentColor;
+      fill: var(--menu-cloche-fill, transparent);
+      stroke-width: 1.8;
+      transition: fill 0.3s;
+    }
+    html[data-theme="light"] {
+      --menu-cloche-fill: #fff;
+    }
+    :root:not([data-theme="light"]),
+    html:not([data-theme="light"]) {
+      --menu-cloche-fill: #000;
+    }
+    
+    .menu-cube {
+      position: relative;
+      width: 105px;
+      height: 38px;
+      transform-style: preserve-3d;
+      transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    @media (max-width: 600px) {
+      .menu-cube { width: 66px; height: 34px; }
+    }
+    .menubar-item:hover .menu-cube { transform: rotateX(-90deg); }
+    .cube-face {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border-radius: 12px;
+      backface-visibility: hidden;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      transition: background 0.3s;
+    }
+    @media (max-width: 600px) {
+      .cube-face { font-size: 0.62rem; gap: 3px; }
+      .cube-face span:last-child { display: none; }
+    }
+    .cube-face svg { width: 15px; height: 15px; stroke-width: 2; fill: none; stroke: currentColor; }
+    
+    .cube-face.front {
+      background: transparent;
+      color: var(--txt-m);
+      transform: rotateX(0deg) translateZ(19px);
+    }
+    @media (max-width: 600px) {
+      .cube-face.front { transform: rotateX(0deg) translateZ(17px); }
+    }
+    .cube-face.back {
+      background: rgba(212, 165, 32, 0.12);
+      color: var(--gold);
+      transform: rotateX(90deg) translateZ(19px);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.06);
+    }
+    @media (max-width: 600px) {
+      .cube-face.back { transform: rotateX(90deg) translateZ(17px); }
+    }
+    .menubar-btn.active .cube-face.front { color: var(--gold); font-weight: 700; }
+    .cube-glow {
+      position: absolute;
+      inset: -4px;
+      border-radius: 12px;
+      opacity: 0;
+      transform: scale(0.8);
+      z-index: -1;
+      transition: opacity 0.4s, transform 0.4s var(--ease);
+      pointer-events: none;
+    }
+    .menubar-item:hover .cube-glow, .menubar-btn.active ~ .cube-glow {
+      opacity: 0.35;
+      transform: scale(1.1);
+    }
+    .count-badge {
+      position: absolute;
+      top: -3px;
+      right: -3px;
+      background: var(--gold);
+      color: #000;
+      border-radius: 50%;
+      width: 15px;
+      height: 15px;
+      font-size: 0.58rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.35);
+    }
+
+    /* ── LUXURY COVER PAGE / HERO ── */
+    .menu-cover {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      background: linear-gradient(to bottom, rgba(9, 11, 9, 0.7), var(--bg)), url('https://images.unsplash.com/photo-1514933651103-005eec06c04b?w=1920&q=80') no-repeat center;
+      background-size: cover;
+      padding: 24px;
+      overflow: hidden;
+    }
+    html[data-theme="light"] .menu-cover {
+      background: linear-gradient(to bottom, rgba(247, 243, 236, 0.7), var(--bg)), url('https://images.unsplash.com/photo-1514933651103-005eec06c04b?w=1920&q=80') no-repeat center;
+      background-size: cover;
+    }
+    .cover-badge {
+      width: 120px;
+      height: 120px;
+      margin-bottom: 24px;
+      border-radius: 50%;
+      animation: float-badge 6s ease-in-out infinite;
+    }
+    @keyframes float-badge {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(2deg); }
+    }
+    .cover-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2.4rem, 6vw, 4.8rem);
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      color: #fff;
+      line-height: 1.1;
+      text-shadow: 0 4px 20px rgba(0,0,0,0.6);
+      margin-bottom: 16px;
+    }
+    html[data-theme="light"] .cover-title { color: #111; text-shadow: none; }
+    .cover-title span { color: var(--gold); }
+    .cover-sub {
+      font-size: clamp(0.85rem, 1.8vw, 1.15rem);
+      font-weight: 300;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 40px;
+    }
+    .cover-desc {
+      max-width: 540px;
+      font-size: 0.95rem;
+      line-height: 1.8;
+      color: rgba(255, 255, 255, 0.75);
+      margin-bottom: 48px;
+    }
+    html[data-theme="light"] .cover-desc { color: rgba(17, 17, 17, 0.75); }
+    .scroll-down-btn {
+      padding: 14px 36px;
+      border: 1.5px solid var(--gold);
+      border-radius: 100px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--gold);
+      transition: all 0.3s;
+      background: rgba(212,165,32,0.06);
+    }
+    .scroll-down-btn:hover {
+      background: var(--gold);
+      color: #000;
+      box-shadow: 0 10px 30px rgba(212, 165, 32, 0.3);
+      transform: translateY(-2px);
+    }
+
+    /* ── DEDICATED CART DRAWER TAB SYSTEM ── */
+    .cart-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      z-index: 1199;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+    }
+    .cart-overlay.open { opacity: 1; pointer-events: all; }
+
+    .cart-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 440px;
+      max-width: 100%;
+      z-index: 1200;
+      background: rgba(9, 11, 9, 0.95);
+      backdrop-filter: blur(28px) saturate(160%);
+      -webkit-backdrop-filter: blur(28px) saturate(160%);
+      border-left: 1px solid rgba(212,165,32,0.2);
+      box-shadow: -10px 0 40px rgba(0,0,0,0.6);
+      transform: translateX(100%);
+      transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+      display: flex;
+      flex-direction: column;
+      padding: 40px;
+    }
+    html[data-theme="light"] .cart-drawer {
+      background: rgba(247, 243, 236, 0.97);
+      border-left-color: rgba(0,0,0,0.1);
+    }
+    .cart-drawer.open { transform: translateX(0); }
+    .cart-drawer-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 32px; }
+    .cart-drawer-title { font-family: 'Cinzel', serif; font-size: 1.4rem; font-weight: 700; color: var(--txt); letter-spacing: 0.05em; }
+    .cart-drawer-close { width: 36px; height: 36px; border-radius: 50%; border: 1.5px solid var(--bdr); display: flex; align-items: center; justify-content: center; color: var(--txt-m); transition: all 0.2s; }
+    .cart-drawer-close:hover { border-color: var(--gold); color: var(--gold); }
+    
+    .cart-drawer-list { flex: 1; overflow-y: auto; margin-bottom: 24px; padding-right: 10px; }
+    .cart-drawer-list::-webkit-scrollbar { width: 4px; }
+    .cart-drawer-list::-webkit-scrollbar-thumb { background: rgba(212,165,32,0.3); border-radius: 4px; }
+    .cart-drawer-item { display: flex; align-items: center; justify-content: space-between; padding: 18px 0; border-bottom: 1px solid var(--bdr); gap: 16px; }
+    .cart-item-info { flex: 1; }
+    .cart-item-name { font-family: 'Cinzel', serif; font-size: 0.85rem; font-weight: 700; color: var(--txt); margin-bottom: 4px; }
+    .cart-item-price { font-size: 0.85rem; color: var(--gold); font-weight: 600; }
+    .cart-item-remove { font-size: 0.72rem; color: var(--txt-d); cursor: none; transition: color 0.2s; }
+    .cart-item-remove:hover { color: #ff4d4d; }
+
+    .cart-drawer-footer { border-top: 1.5px solid rgba(212,165,32,0.2); padding-top: 24px; }
+    .cart-drawer-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+    .cart-drawer-label { font-size: 0.82rem; font-weight: 600; color: var(--txt-m); text-transform: uppercase; letter-spacing: 0.05em; }
+    .cart-drawer-value { font-family: 'Unbounded', sans-serif; font-size: 1.1rem; font-weight: 800; color: var(--txt); }
+    
+    .cart-drawer .cart-checkout {
+      position: relative;
+      width: 100%;
+      margin: 10px auto 0 auto;
+      padding: 16px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--gold) 0%, var(--terra) 100%);
+      color: #000;
+      font-family: 'Unbounded', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border: none;
+      cursor: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 20px rgba(212,165,32,0.3);
+      transition: all 0.3s cubic-bezier(0.34,1.56,0.64,1);
+      overflow: hidden;
+    }
+    .cart-drawer .cart-checkout:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(212,165,32,0.45);
+    }
+    .cart-drawer .cart-checkout:active {
+      transform: scale(0.98);
+    }
+    .cart-drawer .cart-checkout:disabled {
+      opacity: 0.5;
+      pointer-events: none;
+    }
+    .cc-btn-content {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.3s ease;
+    }
+    .cart-checkout.completed .cc-btn-content {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .cc-status-wrap {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 3;
+      transition: opacity 0.3s;
+      color: #000;
+    }
+    .cart-checkout.completed .cc-status-wrap {
+      opacity: 1;
+    }
+    .cart-checkout.loading .status-spinner {
+      display: block;
+    }
+    .cart-checkout.success {
+      background: #22c55e !important;
+      box-shadow: 0 4px 20px rgba(34,197,94,0.3) !important;
+      border-color: #22c55e !important;
+    }
+    .cart-checkout.success .status-check {
+      display: block;
+      color: #fff;
+    }
+
+    /* ── FLYING CLONE ANIMATION STYLE ── */
+    .flying-clone {
+      box-shadow: 0 10px 30px rgba(212,165,32,0.5);
+      border: 1.5px solid var(--gold);
+    }
+
+    /* ── AIRBNB-STYLE STICKY NAVIGATION BAR ── */
+    .sticky-menu-nav {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      background: transparent !important;
+      border-bottom: none !important;
+      padding: 24px 52px 10px;
+      transition: opacity 0.35s ease, background 0.4s, border-color 0.4s;
+      pointer-events: none;
+    }
+    @media (min-width: 768px) {
+      .sticky-menu-nav { top: 86px; }
+    }
+    @media (max-width: 767px) {
+      .sticky-menu-nav { padding: 16px 20px 8px; }
+    }
+
+    /* Airbnb-style Search Bar */
+    .search-container {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 24px;
+    }
+    .airbnb-search {
+      display: flex;
+      align-items: center;
+      width: 100%;
+      max-width: 480px;
+      height: 48px;
+      background: rgba(9, 11, 9, 0.85) !important;
+      backdrop-filter: blur(20px) saturate(160%);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
+      border: 1.5px solid var(--bdr);
+      border-radius: 100px;
+      padding: 4px 8px 4px 24px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.06);
+      transition: border-color 0.3s, box-shadow 0.3s, transform 0.2s;
+      pointer-events: auto;
+    }
+    html[data-theme="light"] .airbnb-search {
+      background: rgba(247, 243, 236, 0.88) !important;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08), inset 0 1px 0 rgba(255,255,255,0.8);
+    }
+    .airbnb-search:focus-within {
+      border-color: var(--gold);
+      box-shadow: 0 6px 20px rgba(212, 165, 32, 0.25);
+      transform: scale(1.02);
+    }
+    .search-input {
+      flex: 1;
+      background: none;
+      border: none;
+      outline: none;
+      font-family: inherit;
+      font-size: 0.88rem;
+      color: var(--txt);
+      cursor: none;
+    }
+    .search-input::placeholder { color: var(--txt-d); }
+    .search-icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #000;
+      box-shadow: 0 4px 10px rgba(212, 165, 32, 0.3);
+    }
+    .search-icon-btn svg { width: 16px; height: 16px; stroke-width: 2.5; }
+
+    /* Categories Horizontal Scroll */
+    .categories-container {
+      position: relative;
+      display: flex;
+      align-items: center;
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+    .categories-scroll {
+      display: flex;
+      gap: 32px;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      width: 100%;
+      padding-bottom: 8px;
+      scroll-snap-type: x mandatory;
+      scroll-padding: 0 16px;
+    }
+    .categories-scroll::-webkit-scrollbar { display: none; }
+    
+    .ftab {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 0 12px;
+      color: var(--txt-d);
+      border-bottom: 2px solid transparent;
+      transition: color 0.3s, border-color 0.3s;
+      white-space: nowrap;
+      min-width: 70px;
+      scroll-snap-align: center;
+    }
+    .ftab svg {
+      width: 22px;
+      height: 22px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+      transition: transform 0.2s;
+    }
+    .ftab span { font-size: 0.68rem; font-weight: 500; letter-spacing: 0.04em; }
+    .ftab:hover { color: var(--txt-m); }
+    .ftab:hover svg { transform: translateY(-2px); }
+    .ftab.on { color: var(--gold); border-bottom-color: var(--gold); }
+
+    /* Drinks subfilters */
+    .subfilter-wrap {
+      display: none;
+      justify-content: center;
+      gap: 8px;
+      max-width: 100%;
+      overflow-x: auto;
+      margin: 12px auto 0;
+      padding: 4px;
+      scroll-snap-type: x mandatory;
+      scroll-padding: 0 12px;
+    }
+    .subfilter-wrap::-webkit-scrollbar { display: none; }
+    .subtab {
+      padding: 6px 14px;
+      border-radius: 100px;
+      font-size: 0.68rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--txt-m);
+      background: var(--glass);
+      border: 1px solid var(--bdr);
+      transition: all 0.2s;
+      white-space: nowrap;
+      scroll-snap-align: center;
+    }
+    .subtab:hover { border-color: rgba(212,165,32,0.4); color: var(--txt); }
+    .subtab.on { background: var(--gold); color: #000; border-color: var(--gold); }
+
+    /* ═══ SCROLL-REACTIVE SIDEBAR SYSTEM ════════ */
+    .menu-sidebar {
+      position: fixed;
+      right: 24px;
+      left: auto;
+      top: 50%;
+      transform: translateY(-50%) translateX(100px);
+      z-index: 850;
+      background: rgba(9, 11, 9, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--bdr);
+      border-radius: 100px;
+      padding: 20px 8px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s var(--ease), transform 0.4s var(--ease);
+    }
+    html[data-theme="light"] .menu-sidebar {
+      background: rgba(247, 243, 236, 0.9);
+      border-color: rgba(0,0,0,0.1);
+    }
+    .menu-sidebar.show {
+      opacity: 1;
+      pointer-events: all;
+      transform: translateY(-50%) translateX(0);
+    }
+    .sidebar-list { display: flex; flex-direction: column; gap: 14px; list-style: none; align-items: center; margin: 0; padding: 0; }
+    .sidebar-tab {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--txt-d);
+      background: transparent;
+      transition: color 0.2s, background 0.2s, transform 0.2s;
+    }
+    .sidebar-tab svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; }
+    .sidebar-tab:hover { color: var(--txt); background: rgba(255,255,255,0.06); transform: scale(1.1); }
+    .sidebar-tab.on { color: #000; background: var(--gold); box-shadow: 0 4px 12px rgba(212,165,32,0.4); }
+    
+    /* Search button on sidebar */
+    #sidebarSearchBtn { color: var(--gold); border: 1px solid rgba(212,165,32,0.35); }
+    #sidebarSearchBtn:hover { background: rgba(212,165,32,0.1); }
+
+    /* Hide sidebar on screens smaller than tablet */
+    @media (max-width: 900px) {
+      .menu-sidebar.show { display: none; }
+      .sticky-menu-nav { opacity: 1 !important; pointer-events: all !important; }
+    }
+
+    /* ── DISH GRID & SECTIONS ── */
+    .menu-section { padding-top: 40px; padding-bottom: 100px; }
+    @media (max-width: 767px) { .menu-section { padding-top: 20px; padding-bottom: 80px; } }
+    
+    .section-header { margin-bottom: 28px; display: flex; align-items: center; justify-content: space-between; border-left: 3.5px solid var(--gold); padding-left: 14px; }
+    .section-title { font-family: 'Cinzel', serif; font-size: 1.6rem; font-weight: 700; letter-spacing: 0.05em; color: var(--txt); }
+    .section-count { font-size: 0.75rem; color: var(--txt-d); text-transform: uppercase; letter-spacing: 0.08em; }
+
+/* =========================================================
+   AIRBNB-STYLE MENU GRID
+========================================================= */
+
+.dish-grid {
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px 24px;
+  align-items: stretch;
+}
+
+/* Tablet */
+@media (max-width: 1100px) {
+  .dish-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .dish-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .section-header {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 16px !important;
+    border-left: none !important;
+    border-bottom: 2px solid var(--gold) !important;
+    padding-left: 0 !important;
+    padding-bottom: 12px !important;
+  }
+  .section-title {
+    font-size: 1.3rem !important;
+    text-align: center !important;
+  }
+  .search-container {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  .section-count {
+    text-align: center !important;
+  }
+}
+
+.menu-container {
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding-inline: 32px;
+}
+
+@media (max-width: 768px) {
+  .menu-container {
+    padding-inline: 16px;
+  }
+}
+
+/* =========================================================
+   CARD
+========================================================= */
+
+.dcard {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--card);
+  border-radius: 18px;
+  border: 1px solid rgba(255,255,255,.08);
+  box-shadow: 0 4px 24px rgba(0,0,0,.08);
+  transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease;
+  padding: 0;
+  cursor: pointer;
+}
+
+/* Light Theme */
+html[data-theme="light"] .dcard {
+  background: rgba(0,0,0,.02);
+  border-color: rgba(0,0,0,.05);
+  box-shadow: 0 12px 30px rgba(0,0,0,.04);
+}
+
+/* Hover */
+.dcard:hover {
+  transform: translateY(-6px);
+  border-color: rgba(212,165,32,.35);
+  box-shadow: 0 18px 48px rgba(0,0,0,.16);
+}
+
+/* =========================================================
+   IMAGE SECTION
+========================================================= */
+
+.dcard-img {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+}
+
+.dcard-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform .8s ease;
+}
+
+.dcard:hover .dcard-img img {
+  transform: scale(1.06);
+}
+
+/* =========================================================
+   BADGES
+========================================================= */
+
+.badge-container {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  z-index: 2;
+}
+
+.dcard-badge {
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(0,0,0,.7);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(212,165,32,.25);
+  color: var(--gold);
+  font-size: .65rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+/* =========================================================
+   BODY
+========================================================= */
+
+.dcard-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 16px;
+}
+
+/* =========================================================
+   HEADER ROW
+========================================================= */
+
+.dcard-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.dcard-name {
+  flex: 1;
+  margin: 0;
+  font-family: "Cinzel", serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--txt);
+}
+
+.dcard-price {
+  flex-shrink: 0;
+  font-family: "Unbounded", sans-serif;
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--gold);
+}
+
+/* =========================================================
+   DESCRIPTION
+========================================================= */
+
+.dcard-desc {
+  margin: 0 0 16px;
+  color: var(--txt-d);
+  font-size: .85rem;
+  line-height: 1.55;
+}
+
+/* =========================================================
+   META ROW
+========================================================= */
+
+.card-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.dcard-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.dtag {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(212,165,32,.08);
+  border: 1px solid rgba(212,165,32,.15);
+  color: var(--gold);
+  font-size: .65rem;
+  font-weight: 700;
+}
+
+/* =========================================================
+   STATUS
+========================================================= */
+
+.availability {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: .65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+}
+
+.status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+.status-available { color: #22c55e; }
+.status-available .status-dot { background: #22c55e; }
+
+.status-limited { color: #f97316; }
+.status-limited .status-dot { background: #f97316; }
+
+.status-soldout { color: #94a3b8; }
+.status-soldout .status-dot { background: #94a3b8; }
+
+/* =========================================================
+   HORIZONTAL SCROLL ROW & GROUPING
+========================================================= */
+
+.dish-grid {
+  display: block !important;
+}
+
+.menu-group {
+  margin-bottom: 48px;
+  position: relative;
+}
+.group-header {
+  margin-bottom: 20px;
+  padding-left: 4px;
+  text-align: left;
+}
+.group-title {
+  font-family: 'Cinzel', serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--gold);
+  margin-bottom: 6px;
+  text-transform: uppercase;
+}
+.group-desc {
+  font-size: 0.88rem;
+  color: rgba(255, 255, 255, 0.6);
+  line-height: 1.45;
+}
+html[data-theme="light"] .group-desc {
+  color: rgba(0, 0, 0, 0.6);
+}
+.horizontal-scroll-row {
+  display: flex;
+  gap: 24px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  padding: 10px 4px 24px 4px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(212, 165, 32, 0.35) transparent;
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x mandatory;
+  scroll-padding: 0 4px;
+}
+.horizontal-scroll-row::-webkit-scrollbar {
+  height: 6px;
+}
+.horizontal-scroll-row::-webkit-scrollbar-track {
+  background: transparent;
+}
+.horizontal-scroll-row::-webkit-scrollbar-thumb {
+  background: rgba(212, 165, 32, 0.35);
+  border-radius: 100px;
+}
+.horizontal-scroll-row::-webkit-scrollbar-thumb:hover {
+  background: rgba(212, 165, 32, 0.6);
+}
+.horizontal-scroll-row .dcard {
+  flex: 0 0 320px;
+  max-width: 320px;
+  scroll-snap-align: start;
+}
+@media (max-width: 480px) {
+  .horizontal-scroll-row .dcard {
+    flex: 0 0 280px;
+    max-width: 280px;
+    scroll-snap-align: start;
+  }
+}
+/* Prevent pointer events parent scrolling during slider dragging */
+.add-slide {
+  touch-action: none;
+}
+
+/* =========================================================
+   BUTTON SECTION
+========================================================= */
+
+.react-slide-button {
+  margin-top: auto;
+  padding-top: 12px;
+}
+
+/* =========================================================
+   SOLD OUT
+========================================================= */
+
+.dcard.sold-out { opacity: .55; }
+.dcard.sold-out:hover { transform: none; }
+.dcard.sold-out .dcard-img img { filter: grayscale(1); }
+
+    /* ── Confirmation Modal ── */
+    .modal-overlay { position:fixed; inset:0; background:rgba(0,0,0,0.85); backdrop-filter:blur(16px); z-index:2000; display:flex; align-items:center; justify-content:center; opacity:0; pointer-events:none; transition:opacity 0.4s; }
+    .modal-overlay.show { opacity:1; pointer-events:all; }
+    .modal { background:#0e140e; border:1.5px solid rgba(212,165,32,0.3); border-radius:28px; padding:50px 40px; max-width:480px; width:90%; text-align:center; box-shadow:0 30px 80px rgba(0,0,0,0.6); }
+    .modal-icon { font-size:3.5rem; margin-bottom:20px; animation:pulse-y 2s ease infinite; }
+    @keyframes pulse-y { 0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)} }
+    .modal-h { font-family:'Cinzel',serif; font-size:1.5rem; font-weight:700; color:#fff; margin-bottom:12px; }
+    .modal-p { font-size:0.88rem; line-height:1.65; color:rgba(255,255,255,0.6); margin-bottom:28px; }
+    .modal-close { padding:14px 36px; background:var(--gold); color:#000; border-radius:100px; font-size:0.8rem; font-weight:800; letter-spacing:0.08em; text-transform:uppercase; transition:background 0.18s; display:inline-block; }
+    .modal-close:hover { background:var(--gold-lt); }
+
+    .empty-search-state { grid-column: 1 / -1; text-align: center; padding: 60px 20px; font-size: 0.9rem; color: var(--txt-d); }
+
+    /* ═══ FOOTER ═════════════════════════════════ */
+    footer { background:#060806; border-top:1px solid rgba(212,165,32,0.1); padding:40px 52px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px; margin-bottom:60px; }
+    html[data-theme="light"] footer { background:#ede7dd; border-top-color: rgba(0,0,0,0.08); }
+    @media (max-width: 767px) { footer { margin-bottom: 90px; } }
+    .f-brand { display:flex; align-items:center; gap:10px; }
+    .f-brand-name { font-family:'Cinzel',serif; font-size:.95rem; font-weight:700; color:var(--txt); }
+    .f-brand-name span { color:var(--gold); }
+    .f-links { display:flex; gap:28px; }
+    .f-links a { font-size:.75rem; color:var(--txt-m); transition:color .2s; }
+    .f-links a:hover { color:var(--gold); }
+    .f-copy { font-size:.7rem; color:var(--txt-d); }
+
+    /* Sticky nav overrides since categories slider is removed */
+    .sticky-menu-nav {
+      padding: 16px 52px !important;
+    }
+    @media (max-width: 767px) {
+      .sticky-menu-nav { padding: 14px 20px !important; }
+    }
+    .search-container {
+      margin-bottom: 0 !important;
+    }
+
+    /* ── NAV INLINE SEARCH PILL ── */
+    .nav-search-pill {
+      display: flex;
+      align-items: center;
+      width: 0;
+      overflow: hidden;
+      opacity: 0;
+      height: 38px;
+      background: var(--glass);
+      border: 1px solid var(--glass-bdr);
+      border-radius: 100px;
+      padding: 0;
+      gap: 0;
+      transition:
+        width 0.5s cubic-bezier(0.23,1,0.32,1),
+        opacity 0.35s cubic-bezier(0.23,1,0.32,1),
+        padding 0.4s cubic-bezier(0.23,1,0.32,1);
+      transform-origin: right center;
+      pointer-events: none;
+    }
+    .nav-search-pill.open {
+      width: 220px;
+      opacity: 1;
+      padding: 0 10px 0 16px;
+      pointer-events: all;
+    }
+    @media (max-width: 600px) {
+      .nav-search-pill.open { width: 140px; }
+    }
+    .nav-search-pill input {
+      flex: 1;
+      background: none;
+      border: none;
+      outline: none;
+      font-family: inherit;
+      font-size: 0.78rem;
+      color: var(--txt);
+      cursor: none;
+      min-width: 0;
+    }
+    .nav-search-pill input::placeholder { color: var(--txt-d); }
+    .nav-search-pill .nsp-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: #000;
+      opacity: 0;
+      transition: opacity 0.25s 0.2s;
+    }
+    .nav-search-pill.open .nsp-icon { opacity: 1; }
+    .nav-search-pill .nsp-icon svg { width: 12px; height: 12px; stroke-width: 3; }
+
+    /* Float the page search bar so we can ghost it away */
+    .search-container { transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.23,1,0.32,1); }
+    .search-container.absorbed {
+      opacity: 0;
+      transform: translateY(-14px) scale(0.92);
+      pointer-events: none;
+    }
+
+    /* ═══ AUTH WIDGET ═══════════════════════════════ */
+    .auth-widget { display: flex; align-items: center; }
+    .auth-btn {
+      padding: 8px 18px;
+      border: 1px solid rgba(212,165,32,0.35);
+      background: var(--glass);
+      color: var(--txt);
+      font-size: 0.75rem;
+      font-weight: 700;
+      border-radius: 100px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      cursor: none;
+      transition: all 0.25s var(--ease);
+    }
+    .auth-btn:hover {
+      border-color: var(--gold);
+      background: rgba(212,165,32,0.14);
+      color: var(--gold);
+      transform: translateY(-1px);
+    }
+    .auth-profile { position: relative; display: flex; align-items: center; gap: 8px; }
+    .auth-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), var(--terra));
+      color: #000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.95rem;
+      border: 1.5px solid rgba(212,165,32,0.3);
+      cursor: none;
+      transition: transform 0.25s var(--ease);
+    }
+    .auth-avatar:hover { transform: scale(1.05); }
+    .auth-dropdown {
+      position: absolute;
+      top: 46px;
+      right: 0;
+      background: var(--bg2);
+      border: 1px solid var(--bdr);
+      border-radius: 14px;
+      padding: 6px 0;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+      display: none;
+      z-index: 1010;
+      width: 150px;
+      animation: fadeIn 0.25s var(--ease);
+    }
+    .auth-dropdown.show { display: block; }
+    .auth-drop-item {
+      padding: 10px 16px;
+      font-size: 0.75rem;
+      color: var(--txt-m);
+      width: 100%;
+      text-align: left;
+      cursor: none;
+      background: none;
+      border: none;
+      font-family: inherit;
+      display: block;
+      transition: background 0.2s, color 0.2s;
+    }
+    .auth-drop-item:hover {
+      background: var(--glass);
+      color: var(--txt);
+    }
+    .auth-drop-item.signout { color: #ff4d4d; border-top: 1px solid var(--bdr); }
+    .auth-drop-item.signout:hover { background: rgba(255,77,77,0.1); }
+
+    /* ═══ AUTH MODAL OVERLAY ═══════════════════════ */
+    .auth-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.75);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      z-index: 2100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s var(--ease);
+    }
+    .auth-overlay.show { opacity: 1; pointer-events: all; }
+    .auth-modal {
+      background: var(--bg2);
+      border: 1.5px solid rgba(212,165,32,0.25);
+      border-radius: 24px;
+      padding: 40px;
+      width: 90%;
+      max-width: 400px;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.6);
+      position: relative;
+    }
+    .auth-close {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--bdr);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--txt-d);
+      transition: all 0.2s;
+    }
+    .auth-close:hover { border-color: var(--gold); color: var(--gold); }
+    .auth-tabs { display: flex; border-bottom: 1px solid var(--bdr); margin-bottom: 24px; }
+    .auth-tab {
+      flex: 1;
+      padding: 10px;
+      text-align: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--txt-d);
+      border-bottom: 2.5px solid transparent;
+      transition: all 0.25s;
+    }
+    .auth-tab.active { color: var(--gold); border-bottom-color: var(--gold); }
+    .auth-form { display: none; flex-direction: column; gap: 16px; }
+    .auth-form.active { display: flex; }
+    .auth-field { display: flex; flex-direction: column; gap: 6px; }
+    .auth-field label { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--txt-m); }
+    .auth-field input {
+      padding: 12px 16px;
+      border-radius: 10px;
+      border: 1.5px solid var(--bdr);
+      background: var(--glass);
+      color: var(--txt);
+      font-family: inherit;
+      font-size: 0.88rem;
+      outline: none;
+      cursor: none;
+      transition: border-color 0.25s;
+    }
+    .auth-field input:focus { border-color: var(--gold); }
+    .auth-submit-btn {
+      margin-top: 8px;
+      padding: 14px;
+      background: var(--gold);
+      color: #000;
+      font-weight: 800;
+      font-size: 0.82rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border-radius: 10px;
+      cursor: none;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .auth-submit-btn:hover { background: var(--gold-lt); }
+    .auth-submit-btn:active { transform: scale(0.98); }
+
+    /* Social Login & Verification styling */
+    .social-btns { display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px; }
+    .social-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 12px;
+      border: 1.5px solid var(--bdr);
+      background: var(--glass);
+      color: var(--txt);
+      font-size: 0.8rem;
+      font-weight: 600;
+      border-radius: 12px;
+      cursor: none;
+      transition: background 0.2s, border-color 0.2s, transform 0.15s;
+    }
+    .social-btn:hover {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: rgba(212,165,32,0.4);
+    }
+    .social-btn:active { transform: scale(0.98); }
+    .social-btn svg { width: 16px; height: 16px; fill: currentColor; }
+    
+    .auth-divider {
+      display: flex;
+      align-items: center;
+      text-align: center;
+      color: var(--txt-d);
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin: 16px 0;
+    }
+    .auth-divider::before, .auth-divider::after {
+      content: '';
+      flex: 1;
+      border-bottom: 1px solid var(--bdr);
+    }
+    .auth-divider:not(:empty)::before { margin-right: 12px; }
+    .auth-divider:not(:empty)::after { margin-left: 12px; }
+
+    /* Verification view style */
+    .verification-view { display: none; flex-direction: column; align-items: center; text-align: center; animation: fadeIn 0.3s ease; }
+    .verification-view.active { display: flex; }
+    .otp-desc { font-size: 0.82rem; color: var(--txt-m); line-height: 1.5; margin-bottom: 24px; }
+    .otp-inputs { display: flex; gap: 8px; justify-content: center; margin-bottom: 24px; }
+    .otp-box {
+      width: 44px;
+      height: 52px;
+      border-radius: 10px;
+      border: 1.5px solid var(--bdr);
+      background: var(--glass);
+      color: var(--txt);
+      font-family: 'Unbounded', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      text-align: center;
+      outline: none;
+      cursor: none;
+      transition: border-color 0.25s, box-shadow 0.25s;
+    }
+    .otp-box:focus { border-color: var(--gold); box-shadow: 0 0 10px rgba(212, 165, 32, 0.2); }
+    .resend-text { font-size: 0.75rem; color: var(--txt-d); margin-top: 12px; }
+    .resend-link { color: var(--gold); text-decoration: underline; font-weight: 600; cursor: none; }
+    .resend-link.disabled { color: var(--txt-d); text-decoration: none; cursor: not-allowed; }
+
+    /* ═══ QUANTITY SELECTOR MODAL — REDESIGNED ═════════════════ */
+
+    .qty-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.80);
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      z-index: 2050;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.42s cubic-bezier(0.23,1,0.32,1);
+    }
+    .qty-overlay.show { opacity: 1; pointer-events: all; }
+
+    .qty-modal {
+      position: relative;
+      background: var(--bg2);
+      border: 1px solid rgba(212,165,32,0.22);
+      border-radius: 28px;
+      width: 90%;
+      max-width: 440px;
+      box-shadow: 0 40px 100px rgba(0,0,0,0.75), inset 0 1px 0 rgba(255,255,255,0.05);
+      overflow: hidden;
+      transform: translateY(20px) scale(0.96);
+      transition: transform 0.45s cubic-bezier(0.23,1,0.32,1), opacity 0.4s ease;
+      opacity: 0;
+    }
+    .qty-overlay.show .qty-modal {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+
+    /* Image hero section of the modal */
+    .qty-modal-img-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: var(--bg3);
+    }
+    .qty-modal-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.6s ease;
+    }
+    .qty-modal-img-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(9,11,9,0.90) 0%, transparent 55%);
+    }
+    .qty-modal-img-price {
+      position: absolute;
+      bottom: 16px;
+      right: 16px;
+      font-family: 'Unbounded', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: var(--gold);
+      text-shadow: 0 2px 8px rgba(0,0,0,0.6);
+    }
+    .qty-modal-img-title {
+      position: absolute;
+      bottom: 16px;
+      left: 16px;
+      right: 120px;
+      font-family: 'Cinzel', serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.3;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.7);
+    }
+    .qty-modal-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: rgba(0,0,0,0.6);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,0.8);
+      font-size: 0.85rem;
+      cursor: none;
+      transition: all 0.2s;
+      z-index: 2;
+    }
+    .qty-modal-close:hover { background: rgba(255,77,77,0.25); border-color: rgba(255,77,77,0.4); color: #ff6b6b; }
+
+    /* Body of the modal */
+    .qty-modal-body {
+      padding: 24px 28px 28px;
+    }
+    .qty-desc {
+      font-size: 0.82rem;
+      color: var(--txt-d);
+      line-height: 1.55;
+      margin-bottom: 24px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* Quantity stepper */
+    .qty-stepper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--bdr);
+      border-radius: 14px;
+      padding: 6px 8px;
+      margin-bottom: 20px;
+    }
+    .qty-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      border: 1.5px solid var(--bdr);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--txt);
+      font-size: 1.15rem;
+      font-weight: 700;
+      background: var(--glass);
+      transition: all 0.2s cubic-bezier(0.34,1.56,0.64,1);
+      cursor: none;
+      flex-shrink: 0;
+    }
+    .qty-btn:hover { border-color: var(--gold); color: var(--gold); background: rgba(212,165,32,0.08); transform: scale(1.08); }
+    .qty-btn:active { transform: scale(0.95); }
+    .qty-btn:disabled { opacity: 0.35; transform: none; cursor: not-allowed; }
+    .qty-stepper-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+    .qty-number {
+      font-family: 'Unbounded', sans-serif;
+      font-size: 1.6rem;
+      font-weight: 900;
+      color: var(--txt);
+      min-width: 48px;
+      text-align: center;
+      line-height: 1;
+      transition: transform 0.18s cubic-bezier(0.34,1.56,0.64,1);
+    }
+    .qty-number.pop { transform: scale(1.22); }
+    .qty-unit-label {
+      font-size: 0.6rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--txt-d);
+    }
+
+    /* Summary row */
+    .qty-summary-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid var(--bdr);
+      padding-top: 18px;
+      margin-bottom: 20px;
+    }
+    .qty-total-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--txt-d);
+      letter-spacing: 0.06em;
+    }
+    .qty-total-val {
+      font-family: 'Unbounded', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: var(--gold);
+      transition: transform 0.2s cubic-bezier(0.34,1.56,0.64,1);
+    }
+    .qty-total-val.pop { transform: scale(1.12); color: var(--gold-lt); }
+
+    /* Action buttons */
+    .qty-actions { display: flex; gap: 10px; }
+    .qty-action-btn {
+      flex: 1;
+      padding: 13px 16px;
+      border-radius: 12px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: none;
+      transition: all 0.22s cubic-bezier(0.34,1.56,0.64,1);
+      font-family: inherit;
+    }
+    .qty-action-btn:active { transform: scale(0.97); }
+    .qty-action-btn.cancel {
+      border: 1.5px solid var(--bdr);
+      color: var(--txt-m);
+      background: transparent;
+    }
+    .qty-action-btn.cancel:hover { border-color: rgba(255,77,77,0.5); color: #ff6b6b; background: rgba(255,77,77,0.06); }
+    .qty-action-btn.confirm {
+      background: linear-gradient(135deg, var(--gold) 0%, var(--terra) 100%);
+      color: #000;
+      border: none;
+      box-shadow: 0 4px 16px rgba(212,165,32,0.3);
+    }
+    .qty-action-btn.confirm:hover { box-shadow: 0 8px 28px rgba(212,165,32,0.45); transform: translateY(-1px) scale(1.01); }
+    .qty-action-btn.confirm.confirming {
+      background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+      box-shadow: 0 4px 16px rgba(34,197,94,0.35);
+      pointer-events: none;
+    }
+
+    /* Gold particle burst on confirm */
+    @keyframes qty-particle-burst {
+      0%   { transform: translate(0,0) scale(1); opacity: 1; }
+      100% { transform: translate(var(--px), var(--py)) scale(0); opacity: 0; }
+    }
+    .qty-particle {
+      position: fixed;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      animation: qty-particle-burst 0.6s cubic-bezier(0.22,1,0.36,1) forwards;
+    }
+
+    /* Flying clone override — use GSAP instead of CSS transition */
+    .flying-clone {
+      box-shadow: 0 12px 40px rgba(212,165,32,0.5);
+      border: 2px solid var(--gold);
+      pointer-events: none;
+      will-change: transform;
+    }
+
+    /* Preloader Overlay */
+    #preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      background: #090b09;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.6s var(--ease);
+      pointer-events: all;
+      animation: cssPreloaderFadeOut 3.6s forwards;
+    }
+    #preloader-logo-wrap {
+      position: relative;
+      transform-origin: center;
+    }
+    #preloader-logo {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: contain;
+      filter: drop-shadow(0 0 20px rgba(212,165,32,0.45));
+    }
+    @keyframes cssPreloaderFadeOut {
+      0% { opacity: 1; pointer-events: all; visibility: visible; }
+      80% { opacity: 1; pointer-events: all; visibility: visible; }
+      100% { opacity: 0; pointer-events: none; visibility: hidden; }
+    }
+  
+    /* SVG Filter styling */
+    .liquid-glass-svg {
+      position: absolute;
+      width: 0;
+      height: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    /* Base Liquid Glass Button Style */
+    .btn-liquid {
+      position: relative;
+      isolation: isolate;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border-radius: 9999px;
+      cursor: pointer;
+      transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+      font-family: inherit;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      text-decoration: none;
+      border: none;
+      background: transparent;
+      color: oklch(from var(--txt) l c h / 95%);
+      --glass-reflex-light: 1;
+      --glass-reflex-dark: 1;
+      outline: none;
+      width: auto;
+      box-sizing: border-box;
+    }
+
+    /* Sizes */
+    .btn-liquid.size-default {
+      padding: 13px 26px;
+      font-size: 0.95rem;
+    }
+    .btn-liquid.size-sm {
+      padding: 8px 18px;
+      font-size: 0.82rem;
+    }
+    .btn-liquid.size-lg {
+      padding: 16px 36px;
+      font-size: 1.1rem;
+    }
+    .btn-liquid.size-icon {
+      width: 40px;
+      height: 40px;
+      padding: 0;
+      border-radius: 50%;
+    }
+
+    /* Background Lens layer */
+    .btn-liquid-lens {
+      position: absolute;
+      inset: 0;
+      z-index: -10;
+      border-radius: inherit;
+      pointer-events: none;
+      background-color: var(--glassColor, oklch(from var(--txt) l c h / 6%));
+      backdrop-filter: blur(8px) url(#liquid-glass-filter) saturate(150%);
+      -webkit-backdrop-filter: blur(8px) saturate(150%);
+      
+      box-shadow: 
+        inset 0 0 0 1px color-mix(in srgb, white calc(var(--glass-reflex-light) * 10%), transparent),
+        inset 1.8px 3px 0px -2px color-mix(in srgb, white calc(var(--glass-reflex-light) * 90%), transparent), 
+        inset -2px -2px 0px -2px color-mix(in srgb, white calc(var(--glass-reflex-light) * 80%), transparent), 
+        inset -3px -8px 1px -6px color-mix(in srgb, white calc(var(--glass-reflex-light) * 60%), transparent), 
+        inset -0.3px -1px 4px 0px color-mix(in srgb, black calc(var(--glass-reflex-dark) * 12%), transparent), 
+        inset -1.5px 2.5px 0px -2px color-mix(in srgb, black calc(var(--glass-reflex-dark) * 20%), transparent), 
+        inset 0px 3px 4px -2px color-mix(in srgb, black calc(var(--glass-reflex-dark) * 20%), transparent), 
+        inset 2px -6.5px 1px -4px color-mix(in srgb, black calc(var(--glass-reflex-dark) * 10%), transparent), 
+        0px 1px 5px 0px color-mix(in srgb, black calc(var(--glass-reflex-dark) * 10%), transparent), 
+        0px 6px 16px 0px color-mix(in srgb, black calc(var(--glass-reflex-dark) * 8%), transparent);
+      
+      transition: background-color 400ms cubic-bezier(1, 0, 0.4, 1), box-shadow 400ms cubic-bezier(1, 0, 0.4, 1);
+    }
+
+    html[data-theme="light"] .btn-liquid-lens {
+      background-color: var(--glassColor, oklch(from var(--bg) l c h / 12%));
+      box-shadow: 
+        inset 0 0 0 1px rgba(0, 0, 0, 0.08),
+        inset 1.8px 3px 0px -2px rgba(255, 255, 255, 0.6), 
+        inset -2px -2px 0px -2px rgba(0, 0, 0, 0.04), 
+        inset -0.3px -1px 4px 0px rgba(0, 0, 0, 0.06), 
+        0px 1px 4px 0px rgba(0, 0, 0, 0.05), 
+        0px 4px 12px 0px rgba(0, 0, 0, 0.04);
+    }
+
+    .btn-liquid-text {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: inherit;
+      user-select: none;
+      text-shadow: 0 1px 2px oklch(from var(--bg) l c h / 35%);
+      transition: color 400ms cubic-bezier(1, 0, 0.4, 1);
+    }
+
+    html[data-theme="light"] .btn-liquid-text {
+      text-shadow: 0 1px 1px rgba(255, 255, 255, 0.5);
+    }
+
+    /* Interactions */
+    .btn-liquid:not(:disabled):hover {
+      transform: scale(1.03);
+    }
+    .btn-liquid:not(:disabled):active {
+      transform: scale(0.96);
+    }
+    .btn-liquid:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* ═══ DISCLAIMERS SECTION STYLE ════════════════ */
+    .disclaimers-section {
+      padding: 90px 24px;
+      background: var(--bg2);
+      border-top: 1px solid var(--bdr);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      z-index: 10;
+      transition: background 0.4s;
+    }
+    .disclaimers-container {
+      width: 100%;
+      max-width: 1200px;
+    }
+    .disclaimers-title-row {
+      margin-bottom: 50px;
+      text-align: center;
+    }
+    .disclaimers-title {
+      font-family: 'Cinzel', serif;
+      font-size: 2.2rem;
+      letter-spacing: 0.1em;
+      color: var(--txt);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .disclaimers-title span {
+      color: var(--gold);
+    }
+    .disclaimers-subtitle {
+      font-size: 0.9rem;
+      color: var(--txt-m);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      opacity: 0.8;
+    }
+
+    .disclaimers-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .disc-item {
+      background: var(--glass);
+      border: 1px solid var(--glass-bdr);
+      border-radius: 16px;
+      padding: 24px;
+      transition: transform 0.3s var(--ease), border-color 0.3s var(--ease), box-shadow 0.3s var(--ease);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+      display: flex;
+      flex-direction: column;
+    }
+    .disc-item:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+      border-color: rgba(212, 165, 32, 0.25);
+    }
+
+    .disc-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      text-align: left;
+      border: none;
+      background: none;
+      padding: 0;
+      cursor: default;
+      pointer-events: none;
+    }
+
+    .disc-icon-title {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .disc-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      background: rgba(212, 165, 32, 0.1);
+      border-radius: 10px;
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .disc-icon svg {
+      width: 20px;
+      height: 20px;
+      stroke: currentColor;
+      stroke-width: 1.5;
+      fill: none;
+    }
+
+    .disc-title {
+      font-family: 'Cinzel', serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: var(--txt);
+    }
+
+    .disc-chevron {
+      display: none;
+    }
+
+    .disc-content {
+      margin-top: 14px;
+      font-size: 0.88rem;
+      line-height: 1.6;
+      color: var(--txt-m);
+    }
+
+    /* Responsive Rules */
+    @media (max-width: 1024px) {
+      .disclaimers-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 767px) {
+      .disclaimers-section {
+        padding: 60px 16px;
+      }
+      .disclaimers-title {
+        font-size: 1.6rem;
+      }
+      .disclaimers-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+      .disc-item {
+        padding: 16px;
+        cursor: pointer;
+        transition: border-color 0.3s, background 0.3s;
+      }
+      .disc-header {
+        cursor: pointer;
+        pointer-events: auto;
+      }
+      .disc-chevron {
+        display: flex;
+        align-items: center;
+        color: var(--txt-d);
+        transition: transform 0.3s var(--ease);
+      }
+      .disc-chevron svg {
+        width: 18px;
+        height: 18px;
+        stroke: currentColor;
+        stroke-width: 2;
+        fill: none;
+      }
+      .disc-content {
+        margin-top: 0;
+        max-height: 0;
+        opacity: 0;
+        overflow: hidden;
+        transition: max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s var(--ease), margin-top 0.3s var(--ease);
+      }
+      
+      /* Active states for mobile accordion */
+      .disc-item.active .disc-content {
+        margin-top: 12px;
+        max-height: 500px;
+        opacity: 1;
+      }
+      .disc-item.active .disc-chevron {
+        transform: rotate(180deg);
+        color: var(--gold);
+      }
+      .disc-item.active {
+        border-color: rgba(212, 165, 32, 0.3);
+        background: rgba(212, 165, 32, 0.03);
+      }
+    }
+
+</style>
+</head>
+<body>
+
+  <!-- SVG Filter for Liquid Glass Button -->
+  <svg class="liquid-glass-svg" style="position: absolute; width: 0; height: 0; overflow: hidden; pointer-events: none;" aria-hidden="true">
+    <filter id="liquid-glass-filter" primitiveUnits="objectBoundingBox">
+      <feImage result="map" width="100%" height="100%" x="0" y="0" href="data:image/webp;base64,UklGRq4vAABXRUJQVlA4WAoAAAAQAAAA5wEAhwAAQUxQSOYWAAABHAVpGzCrf9t7EiJCYdIGTDpvURGm9n7K+YS32rZ1W8q0LSSEBCQgAQlIwEGGA3CQOAAHSEDCJSEk4KDvUmL31vrYkSX3ufgXEb4gSbKt2LatxlqIgNBBzbM3ikHVkvUvq7btKpaOBCQgIRIiAQeNg46DwgE4oB1QDuKgS0IcXBykXieHkwdjX/4iAhZtK3ErSBYGEelp+4aM/5/+z14+//jLlz/++s/Xr4//kl9C8Ns8DaajU+lPX/74+viv/eWxOXsO+eHL3/88/ut/2b0zref99evjX8NLmNt1fP7178e/jJcw9k3G//XP49/Iy2qaa7328Xkk9ZnWx0VUj3bcyCY4Pi7C6reeEagEohnRCbQQwFmUp9ggYQj8MChjTSI0Ck7G/bh6P5ykNU9yP+10G8I2UAwXeQ96DQwNjqyPu/c4tK+5CtGOK0oM7AH5f767lHpotXVYYI66B+HjMhHj43C5wok3YDH4/vZFZRkB7rNnEfC39WS2Q3K78y525wFNTPf5f+/fN9YI1YyDvjuzV5rQtsfn1Ez1ka3PkeGxOZ6IODxDJqCLpF7vdb9Z3s/ufLr6jf/55zbW3LodwwVVg7Lmao+p3eGcqDFDGuuKnlBZAPSbnkYtTX+mZl2y57Gq85F3tDv7m7/yzpjXHoVA3YUObsHz80W3IUK1E8yRqggxTMzD4If2230ys7RDxWrLu9o9GdSWNwNRI2yMIg+HkTVT3BOZER49XLBMdljemLFMjw8VwZ8OdBti4lWdt7c7dzaSc5yILtztsTMT1GFGn/tysM23nF3xbOsnh/eQGKkxhWGEalljCvWZ+LDE+9t97uqEfb08rdYwZGhheLzG2SJzKS77OIAVgPDjf9jHt6c+0mjinS/v13iz9RV3vsPdmbNG1E+nD6s83jBrBEnlBiTojuJogGJNtzxtsIoD2CFuXYipzhGWHhWqCBSqd7l7GMrnuHzH6910FO+XYwgcDxoFRJNk2GUcpQ6I/GhLmqisuBS6uSFpfAz3Yb9Yatyed7r781ZYfr3+3FfXs1MykSbVcg4GiOKX19SZ9xFRwhG+UZGiROjsXhePVu12fCZTJ3CJ4Z3uXnyxz28RutHa5yCKG6jgfTBPuA9jHL7YdlAa2trNEr7BLANd3qNYcWZqnkvlDe8+F5Q/9k8jCFk17ObrIf0O/5U/iDnqcqA70mURr8FUN5pmQEzDcxuWvOPd1+KrbO4fd0vXK5OTtYEy5C2TA5L4ok6Y31WHR9ZR9lQr6IjwruSd775W6NVa2zz1fir2k1GWnT573Eu3mfMjIikYZkM4MDCnTWbmLrpK/Hs0KD5C8rZ3n0tnw0j76WuU8P1YBIjsvcESbnOQMY+gGC/sd/gG+hKKtDijJHhrcSj/GHa/FZ8oGLXeLx1IW+cgU8pqD0PzMzU3oG5lQ/ZaDPDMYq+aAPSEmHN+JiVI0pokofpzpzx3UaXU/Wv9e7W2WqgZBhF3h+M2x24v/z2lY9jO49HlZ0Dscq5u3y/GgnF5wsp1vC/0x6/6xU0mFqB9T/T8G16e1ZOn+1QpUf9eG6YdZojb+1sXGqenj7f2eUuD0rL/68/gYg2Wd4e2Wd1r7w2tB2g3gC74/Z9wH9hV0T/C0E96y/t4NptxU+hW/yF5wE4sSDWbK9n8x52qOn51Brs/42hGgq2QyQeH3b4K/tP+tXUbeZtV7l7f7Zg/XQGexwO3C/aA257nO4g24vB5v789+9yv7u3+8z7H3K/u7f7zPsqwD/D7lY9m5O9UqK5qH/23/1O4d3V9+k5qg29sK/a/hP839/07d3tV/W/A9/Bvc/tP/Zf1f+t+z+y/zX8sPlT1gPgC/pP8//tX4EfZD5Qv/H8Yf3f/37/F9gf5kPZ9/wPZc82v7h/z/aA/pH+k/0XsQ/tX61f/c+2P4p/7P/v+wF++fqB+AD9tP/V9gD9gP3t//f2yP/B6c307/kH6U/i76t/aE4Iet/5g/I7yGZtfo1k/6M0+L2B/g79M8mXlJ++zV/tP8K5NfHk5N+UHzgPqK+RHyk+XHznPNF+Tnyw+SHpTfSD9BHznPk28pXlB9gDx345eFHyI+UPzA+tZ8pvlI+uD5MepV5OPK15ePLp5hPkk5JnlB8in2dOQD5BPlF8uPkY8jnyheUHyg+RD2QvIF9jHkt5kPkD8sXkJ9cPkX8vPk98qXlx84PlX9YfxR+mnyK/Qf4q8tXmF5NPNZ+jPxG+lPkp+g/w5/dfxF8QPyF/ZfwK8TPxR84vxS80vxo8sHkl5MvKl5cfND0wPmR+MvlZ8ovwQe4J5qflH9MfjF9UvzW+sLwSeunwkfND8ivwkefD0UvKj5UfTj5Qe/Z7cPx/4C98j7X/p8nL6U4Z5kR/h/Bv0p9X//14Q/Pz6H/kX72/C591/8991/uC/+z3B/vT7eP/B8Hn29/pD/+ekH9AP+B+QP7V+1d/1fqH/tv69/F/9V+ufyG/jP4P/C/47+5fwS+tD5l/k58D/w++y/uP+2Xux//jshfP37J/+vsa/M37W/6n+s9oR91P3j//HqAfuD91/x6/sO49wNfev1m/7XoU9uH/2/7/bBf/r6UvV8//XpLfvN///vF/5PqF+yL6wfs9+5j66fta+3z7kPpj+zT7WPuh+vn6Z/sr+2T7j/rZ+wv7UPvS+vT68frm+sL7MfpH+xT7Rvr/+vf6zfqD+sP6V/rw+sj7G/rT+sD6wvrP+uP6u/qS+sX6TPq5+pP6vPp3+rb6q/qt+rH6qvqd+p/6efpv+m36avpj+mX6YvpZ+mb6YPpV+lL6T/pK+kr6SvpJ+kr6SvpJ+kr6SvpJ+kr6SvpJ+kr6SvpJ+kr6SvpJ+kr6SvpJ+k36SvpS+lb6WPpl+mz6cfpr+mj6avpj+mT6Yfph+mD6Xfpc+lr6WvpY+ln6Vvpa+lf6VvpW+lf6VfpU+lT6UvpS+k76T/pO+kn6SPpI+kn6R/pH+kb6R/pG+kX6RPpE+kb6RPpD+kL6QvpA+j76Pfo9+j36Pfo8+jz6O/o7+jr6Ofo5+jn6OPo3+jf6N/o2+jb6Nfo1+jX6NPo0+jP6Mvow+i/6L/ov+i76Lfotei16LXoqeip6KXoqeiV6JHomdiV2JHYjdiN2InYidiJ1InUhdeR94X3gfeB8303fTd9N30zfS99L30vfS99K30neSt5K3kndSN1H3UbdRt1F3UXdRd1D3UPdQd1B3UHcQtxB2z/cPt083TzaO9o62jnaONo42TjYONg42DjWNdY11TSkAAAA" />
+      <feGaussianBlur in="SourceGraphic" stdDeviation="0.01" result="blur" />
+      <feDisplacementMap in="blur" in2="map" scale="0.5" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+  </svg>
+
+  <!-- Animating Preloader Overlay -->
+  <div id="preloader">
+    <div id="preloader-logo-wrap">
+      <img id="preloader-logo" src="logo.png" alt="Lasgidi Logo"/>
+    </div>
+  </div>
+  <div id="cdot"></div>
+  <div id="cring"></div>
+  <div id="prog"></div>
+
+  <!-- ── FLOATING 3D MENUBAR ── -->
+  <div class="floating-menubar" id="floatingNav">
+    <div class="menubar-glow"></div>
+    <ul class="menubar-list">
+      <li class="menubar-item" id="navSearchItem" style="display:flex; align-items:center; overflow:hidden;">
+        <!-- Inline search pill that morphs into the floating nav -->
+        <div class="nav-search-pill" id="navSearchPill">
+          <input type="text" id="navSearchInput" placeholder="Search dishes..." autocomplete="off"/>
+          <button class="nsp-icon" aria-label="Search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </button>
+        </div>
+      </li>
+      <li class="menubar-item">
+        <a href="index.html#hero" class="menubar-btn">
+          <div class="menu-cube">
+            <div class="cube-face front">
+              <svg viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+              <span>Home</span>
+            </div>
+            <div class="cube-face back">
+              <svg viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+              <span>Home</span>
+            </div>
+          </div>
+          <div class="cube-glow" style="background: radial-gradient(circle, rgba(255,154,158,0.45) 0%, transparent 70%);"></div>
+        </a>
+      </li>
+      <li class="menubar-item">
+        <a href="index.html#about" class="menubar-btn">
+          <div class="menu-cube">
+            <div class="cube-face front">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+              <span>Our Story</span>
+            </div>
+            <div class="cube-face back">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+              <span>Our Story</span>
+            </div>
+          </div>
+          <div class="cube-glow" style="background: radial-gradient(circle, rgba(161,196,253,0.45) 0%, transparent 70%);"></div>
+        </a>
+      </li>
+      <li class="menubar-item">
+        <a href="menu.html" class="menubar-btn active">
+          <div class="menu-cube">
+            <div class="cube-face front">
+              <svg class="menu-cloche-icon" viewBox="0 0 24 24"><rect class="menu-cloche-card" x="3" y="2" width="18" height="20" rx="3.5"/><path d="M7 11.5a5 5 0 0 1 10 0" stroke-linecap="round" stroke-width="1.8"/><line x1="6" y1="12.5" x2="18" y2="12.5" stroke-linecap="round" stroke-width="1.8"/><circle cx="12" cy="5.5" r="1" stroke-width="1.8"/><text x="12" y="16.5" font-family="'Inter', sans-serif" font-size="3.2" font-weight="900" text-anchor="middle" style="fill: currentColor; stroke: none; letter-spacing: 0.05em;">MENU</text><line x1="9" y1="19.5" x2="15" y2="19.5" stroke-linecap="round" stroke-width="1.8"/></svg>
+              <span>Menu</span>
+            </div>
+            <div class="cube-face back">
+              <svg class="menu-cloche-icon" viewBox="0 0 24 24"><rect class="menu-cloche-card" x="3" y="2" width="18" height="20" rx="3.5"/><path d="M7 11.5a5 5 0 0 1 10 0" stroke-linecap="round" stroke-width="1.8"/><line x1="6" y1="12.5" x2="18" y2="12.5" stroke-linecap="round" stroke-width="1.8"/><circle cx="12" cy="5.5" r="1" stroke-width="1.8"/><text x="12" y="16.5" font-family="'Inter', sans-serif" font-size="3.2" font-weight="900" text-anchor="middle" style="fill: currentColor; stroke: none; letter-spacing: 0.05em;">MENU</text><line x1="9" y1="19.5" x2="15" y2="19.5" stroke-linecap="round" stroke-width="1.8"/></svg>
+              <span>Menu</span>
+            </div>
+          </div>
+          <div class="cube-glow" style="background: radial-gradient(circle, rgba(246,211,101,0.45) 0%, transparent 70%);"></div>
+        </a>
+      </li>
+      <li class="menubar-item">
+        <a href="index.html#experience" class="menubar-btn">
+          <div class="menu-cube">
+            <div class="cube-face front">
+              <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              <span>Reserve</span>
+            </div>
+            <div class="cube-face back">
+              <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              <span>Reserve</span>
+            </div>
+          </div>
+          <div class="cube-glow" style="background: radial-gradient(circle, rgba(132,250,176,0.45) 0%, transparent 70%);"></div>
+        </a>
+      </li>
+
+      <li class="menubar-item">
+        <a href="#" class="menubar-btn" id="navCartBtn">
+          <div class="menu-cube">
+            <div class="cube-face front">
+              <svg viewBox="0 0 24 24" style="stroke-width:2.2;"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+              <span id="cartCountBadge" class="count-badge">0</span>
+            </div>
+            <div class="cube-face back">
+              <svg viewBox="0 0 24 24" style="stroke-width:2.2;"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+              <span>Cart</span>
+            </div>
+          </div>
+          <div class="cube-glow" style="background: radial-gradient(circle, rgba(132,250,176,0.45) 0%, transparent 70%);"></div>
+        </a>
+      </li>
+    </ul>
+  </div>
+
+
+
+  <!-- ── BRAND HEADER ── -->
+  <header class="brand-header">
+    <a href="index.html" class="nav-logo">
+      <div class="nav-brand">LASGIDI<br><span>TINZ KITCHEN</span></div>
+      <img src="logo.png" alt="Lasgidi Tingz Kitchen" class="nav-logo-badge"/>
+    </a>
+    <div class="header-right">
+      <!-- User Auth Widget -->
+      <div id="authWidget" class="auth-widget"></div>
+      <!-- Glass Theme Toggle: Dark / Light / System -->
+      <div class="tt" id="themeToggle" role="radiogroup" aria-label="Color theme">
+        <div class="tt-particles" id="ttParticles"></div>
+        <div class="tt-pill" id="ttPill"></div>
+        <button class="tt-btn on" data-th="dark" aria-label="Dark mode" title="Dark"><svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
+        <button class="tt-btn" data-th="light" aria-label="Light mode" title="Light"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg></button>
+        <button class="tt-btn" data-th="system" aria-label="System" title="System"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ── LUXURY MENU COVER PAGE ── -->
+  <section class="menu-cover">
+    <img src="logo.png" alt="Lasgidi Tingz Kitchen logo" class="cover-badge"/>
+    <h1 class="cover-title">THE DIGITAL <span>MENU</span></h1>
+    <p class="cover-sub">Lasgidi Tingz Kitchen</p>
+    <p class="cover-desc">An elegant culinary journey bridging the bold heritage of Lagos street grills with local Canadian seasonal terroir. Curated for nightlife, young professionals, and football fans.</p>
+    <button class="scroll-down-btn" onclick="document.getElementById('menuNav').scrollIntoView({behavior:'smooth'})">Explore Menu ↓</button>
+  </section>
+
+  <!-- ── SCROLL-REACTIVE SIDEBAR SYSTEM ── -->
+  <div class="menu-sidebar" id="menuSidebar">
+    <ul class="sidebar-list">
+      <li>
+        <button class="sidebar-tab" id="sidebarSearchBtn" title="Search Items">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </button>
+      </li>
+      <li>
+        <button class="sidebar-tab on" data-filter="all" title="All Items">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        </button>
+      </li>
+      <li>
+        <button class="sidebar-tab" data-filter="specials" title="Lasgidi Specials">
+          <svg viewBox="0 0 24 24"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275Z"/></svg>
+        </button>
+      </li>
+      <li>
+        <button class="sidebar-tab" data-filter="takeaway" title="Catering &amp; Party Trays">
+          <svg viewBox="0 0 24 24"><path d="M22 10v6M2 10v6M2 10l10-5 10 5M2 16l10 5 10-5"/></svg>
+        </button>
+      </li>
+    </ul>
+  </div>
+
+  <!-- ── AIRBNB-STYLE NAVIGATION & FILTERS ── -->
+  <nav class="sticky-menu-nav" id="menuNav">
+    <div class="categories-container">
+      <div class="categories-scroll">
+        <button class="ftab on" data-filter="all">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <span>All Items</span>
+        </button>
+        <button class="ftab" data-filter="specials">
+          <svg viewBox="0 0 24 24"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275Z"/></svg>
+          <span>Specials</span>
+        </button>
+        <button class="ftab" data-filter="takeaway">
+          <svg viewBox="0 0 24 24"><path d="M22 10v6M2 10v6M2 10l10-5 10 5M2 16l10 5 10-5"/></svg>
+          <span>Catering</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Drinks Subcategory Filter wrapper (Hidden for JS compatibility) -->
+    <div class="subfilter-wrap" id="subfilterWrap" style="display: none !important;">
+      <button class="subtab on" data-sub="all">All Drinks</button>
+      <button class="subtab" data-sub="beer">Beer</button>
+      <button class="subtab" data-sub="soft">Soft Drinks</button>
+      <button class="subtab" data-sub="water">Water</button>
+      <button class="subtab" data-sub="energy">Energy Drinks</button>
+      <button class="subtab" data-sub="cocktails">Cocktails</button>
+      <button class="subtab" data-sub="spirits">Spirits</button>
+    </div>
+  </nav>
+
+  <!-- DISH CARDS GRID -->
+  <section class="menu-section" id="menuMain">
+    <div class="menu-container">
+      <div class="section-header">
+        <h2 class="section-title" id="secTitle" style="flex: 1;">All Culinary Offerings</h2>
+        <!-- Centered Search Bar -->
+        <div class="search-container" style="flex: 2; margin: 0; padding: 0;">
+          <div class="airbnb-search" style="margin: 0 auto;">
+            <input type="text" id="menuSearch" class="search-input" placeholder="Search specials, catering trays, zobo..."/>
+            <button class="search-icon-btn" aria-label="Search">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            </button>
+          </div>
+        </div>
+        <span class="section-count" id="secCount" style="flex: 1; text-align: right;">11 Items Available</span>
+      </div>
+
+      <div class="dish-grid" id="dishGrid">
+
+        <!-- =========================================================
+           LASGIDI SPECIALS
+        ========================================================= -->
+        <div class="menu-group" id="groupSpecials">
+          <div class="group-header">
+            <h3 class="group-title">🍝 LASGIDI SPECIALS</h3>
+            <p class="group-desc">Our signature Lagos-inspired meals, freshly prepared to order.</p>
+          </div>
+          <div class="horizontal-scroll-row">
+            <!-- Asun Spaghetti -->
+            <div class="dcard" data-cat="specials">
+              <div class="dcard-img">
+                <img src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=700&q=80" alt="Asun Spaghetti" class="dcard-img-el"/>
+                <div class="badge-container"><span class="dcard-badge">🍝 Lasgidi Specials</span></div>
+              </div>
+              <div class="dcard-body">
+                <div class="dcard-head">
+                  <h3 class="dcard-name">Asun Spaghetti</h3>
+                  <div class="dcard-price">$25</div>
+                </div>
+                <p class="dcard-desc">Smoky, spicy spaghetti tossed with our signature Asun and rich Lagos-style pepper sauce. Served in a 1 Litre Bowl.</p>
+                <div class="card-meta-row">
+                  <div class="dcard-tags"><span class="dtag">Spicy</span><span class="dtag">Bestseller</span></div>
+                  <div class="availability status-available"><span class="status-dot"></span>Available</div>
+                </div>
+                <div class="add-slide" data-name="Asun Spaghetti" data-price="25">
+                  <div class="as-fill"></div>
+                  <div class="as-handle"><svg width="14" height="14" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></div>
+                  <span class="as-lbl">Slide to Add</span>
+                  <div class="as-status-wrap">
+                    <svg class="status-spinner animate-spin" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="12" y1="2" x2="12" y2="6"/><line x1="12" y1="18" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="7.76" y2="7.76"/><line x1="16.24" y1="16.24" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="6" y2="12"/><line x1="18" y1="12" x2="22" y2="12"/><line x1="4.93" y1="19.07" x2="7.76" y2="16.24"/><line x1="16.24" y1="7.76" x2="19.07" y2="4.93"/></svg>
+                    <svg class="status-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Asun Pasta -->
+            <div class="dcard" data-cat="specials">
+              <div class="dcard-img">
+                <img src="asun-pasta.jpg" alt="Asun Pasta" class="dcard-img-el" style="object-fit: cover; object-position: center;"/>
+                <div class="badge-container"><span class="dcard-badge">🍝 Lasgidi Specials</span></div>
+              </div>
+              <div class="dcard-body">
+                <div class="dcard-head">
+                  <h3 class="dcard-name">Asun Pasta</h3>
+                  <div class="dcard-price">$25</div>
+                </div>
+                <p class="dcard-desc">Rich penne pasta tossed in our fiery house-made Asun sauce with sautéed bell peppers and slow-roasted goat meat. Served in a 1 Litre Bowl.</p>
+                <div class="card-meta-row">
+                  <div class="dcard-tags"><span class="dtag">Fiery Spicy</span></div>
+                  <div class="availability status-available"><span class="status-dot"></span>Available</div>
+                </div>
+                <div class="add-slide" data-name="Asun Pasta" data-price="25">
+                  <div class="as-fill"></div>
+                  <div class="as-handle"><svg width="14" height="14" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></div>
+                  <span class="as-lbl">Slide to Add</span>
+                  <div class="as-status-wrap">
+                    <svg class="status-spinner animate-spin" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="12" y1="2" x2="12" y2="6"/><line x1="12" y1="18" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="7.76" y2="7.76"/><line x1="16.24" y1="16.24" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="6" y2="12"/><line x1="18" y1="12" x2="22" y2="12"/><line x1="4.93" y1="19.07" x2="7.76" y2="16.24"/><line x1="16.24" y1="7.76" x2="19.07" y2="4.93"/></svg>
+                    <svg class="status-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Concoction Rice -->
+            <div class="dcard" data-cat="specials">
+              <div class="dcard-img">
+                <img src="concoction-rice.jpg" alt="Concoction Rice" class="dcard-img-el" style="object-fit: cover; object-position: center;"/>
+                <div class="badge-container"><span class="dcard-badge">🍝 Lasgidi Specials</span></div>
+              </div>
+              <div class="dcard-body">
+                <div class="dcard-head">
+                  <h3 class="dcard-name">Concoction Rice</h3>
+                  <div class="dcard-price">$25</div>
+                </div>
+                <p class="dcard-desc">Traditional Lagos village-style rice cooked with palm oil, locust beans (iru), dried fish, and local spices. Served in a 1 Litre Bowl.</p>
+                <div class="card-meta-row">
+                  <div class="dcard-tags"><span class="dtag">Traditional</span></div>
+                  <div class="availability status-available"><span class="status-dot"></span>Available</div>
+                </div>
+                <div class="add-slide" data-name="Concoction Rice" data-price="25">
+                  <div class="as-fill"></div>
+                  <div class="as-handle"><svg width="14" height="14" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></div>
+                  <span class="as-lbl">Slide to Add</span>
+                  <div class="as-status-wrap">
+                    <svg class="status-spinner animate-spin" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="12" y1="2" x2="12" y2="6"/><line x1="12" y1="18" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="7.76" y2="7.76"/><line x1="16.24" y1="16.24" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="6" y2="12"/><line x1="18" y1="12" x2="22" y2="12"/><line x1="4.93" y1="19.07" x2="7.76" y2="16.24"/><line x1="16.24" y1="7.76" x2="19.07" y2="4.93"/></svg>
+                    <svg class="status-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- =========================================================
+           CATERING & PARTY TRAYS
+        ========================================================= -->
+        <div class="menu-group" id="groupCatering">
+          <div class="group-header">
+            <h3 class="group-title">🎉 CATERING & PARTY TRAYS</h3>
+            <p class="group-desc">Perfect for birthdays, events, family gatherings and celebrations.</p>
+          </div>
+          <div class="horizontal-scroll-row">
+            <!-- Asun Tray Small -->
+            <div class="dcard" data-cat="takeaway">
+              <div class="dcard-img">
+                <img src="asun-tray-small.jpg" alt="Asun Tray - Small" class="dcard-img-el" style="object-fit: cover; object-position: center;"/>
+                <div class="badge-container"><span class="dcard-badge">🎉 Catering Tray</span></div>
+              </div>
+              <div class="dcard-body">
+                <div class="dcard-head">
+                  <h3 class="dcard-name">Asun Tray - Small</h3>
+                  <div class="dcard-price">$100</div>
+                </div>
+                <p class="dcard-desc">Slow-roasted spicy goat meat tray, perfect for small gatherings. Serves 4-6 people.</p>
+                <div class="card-meta-row">
+                  <div class="dcard-tags"><span class="dtag">Spicy</span><span class="dtag">Catering</span></div>
+                  <div class="availability status-available"><span class="status-dot"></span>Available</div>
+                </div>
+                <div class="add-slide" data-name="Asun Tray - Small" data-price="100">
+                  <div class="as-fill"></div>
+                  <div class="as-handle"><svg width="14" height="14" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></div>
+                  <span class="as-lbl">Slide to Add</span>
+                  <div class="as-status-wrap">
+                    <svg class="status-spinner animate-spin" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="12" y1="2" x2="12" y2="6"/><line x1="12" y1="18" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="7.76" y2="7.76"/><line x1="16.24" y1="16.24" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="6" y2="12"/><line x1="18" y1="12" x2="22" y2="12"/><line x1="4.93" y1="19.07" x2="7.76" y2="16.24"/><line x1="16.24" y1="7.76" x2="19.07" y2="4.93"/></svg>
+                    <svg class="status-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Asun Tray Large -->
+            <div class="dcard" data-cat="takeaway">
+              <div class="dcard-img">
+                <img src="asun.png" alt="Asun Tray - Large" class="dcard-img-el"/>
+                <div class="badge-container"><span class="dcard-badge">🎉 Catering Tray</span></div>
+              </div>
+              <div class="dcard-body">
+                <div class="dcard-head">
+                  <h3 class="dcard-name">Asun Tray - Large</h3>
+                  <div class="dcard-price">$150</div>
+                </div>
+                <p class="dcard-desc">Double portion of our legendary chopped Asun goat meat with spicy pepper base. Serves 8-10 people.</p>
+                <div class="card-meta-row">
+                  <div class="dcard-tags"><span class="dtag">Spicy</span><span class="dtag">Catering</span></div>
+                  <div class="availability status-available"><span class="status-dot"></span>Available</div>
+                </div>
+                <div class="add-slide" data-name="Asun Tray - Large" data-price="150">
+                  <div class="as-fill"></div>
+                  <div class="as-handle"><svg width="14" height="14" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></div>
+                  <span class="as-lbl">Slide to Add</span>
+                  <div class="as-status-wrap">
+                    <svg class="status-spinner animate-spin" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="12" y1="2" x2="12" y2="6"/><line x1="12" y1="18" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="7.76" y2="7.76"/><line x1="16.24" y1="16.24" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="6" y2="12"/><line x1="18" y1="12" x2="22" y2="12"/><line x1="4.93" y1="19.07" x2="7.76" y2="16.24"/><line x1="16.24" y1="7.76" x2="19.07" y2="4.93"/></svg>
+                    <svg class="status-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Asun Tray Party -->
+            <div class="dcard" data-cat="takeaway">
+              <div class="dcard-img">
+                <img src="asun-party-tray.png" alt="Asun Tray - Party" class="dcard-img-el" style="object-fit: cover; object-position: center;"/>
+                <div class="badge-container"><span class="dcard-badge">🎉 Party Tray</span></div>
+              </div>
+              <div class="dcard-body">
+                <div class="dcard-head">
+                  <h3 class="dcard-name">Asun Tray - Party</h3>
+                  <div class="dcard-price">$200</div>
+                </div>
+                <p class="dcard-desc">Mega catering tray of authentic, smoke-infused peppered goat meat. Serves 15+ people.</p>
+                <div class="card-meta-row">
+                  <div class="dcard-tags"><span class="dtag">Feasts</span><span class="dtag">Catering</span></div>
+                  <div class="availability status-available"><span class="status-dot"></span>Available</div>
+                </div>
+                <div class="add-slide" data-name="Asun Tray - Party" data-price="200">
+                  <div class="as-fill"></div>
+                  <div class="as-handle"><svg width="14" height="14" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></div>
+                  <span class="as-lbl">Slide to Add</span>
+                  <div class="as-status-wrap">
+                    <svg class="status-spinner animate-spin" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="12" y1="2" x2="12" y2="6"/><line x1="12" y1="18" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="7.76" y2="7.76"/><line x1="16.24" y1="16.24" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="6" y2="12"/><line x1="18" y1="12" x2="22" y2="12"/><line x1="4.93" y1="19.07" x2="7.76" y2="16.24"/><line x1="16.24" y1="7.76" x2="19.07" y2="4.93"/></svg>
+                    <svg class="status-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Fried Yam & Sauce -->
+            <div class="dcard" data-cat="takeaway">
+              <div class="dcard-img">
+                <img src="fried-yam-sauce.jpg" alt="Fried Yam &amp; Sauce" class="dcard-img-el" style="object-fit: cover; object-position: center;"/>
+                <div class="badge-container"><span class="dcard-badge">🎉 Catering Tray</span></div>
+              </div>
+              <div class="dcard-body">
+                <div class="dcard-head">
+                  <h3 class="dcard-name">Fried Yam &amp; Sauce</h3>
+                  <div class="dcard-price">$150</div>
+                </div>
+                <p class="dcard-desc">Golden crispy fried yam slices served with our rich, spicy bell pepper and tomato stew. Serves 6-8 people.</p>
+                <div class="card-meta-row">
+                  <div class="dcard-tags"><span class="dtag">Crowd Fave</span><span class="dtag">Catering</span></div>
+                  <div class="availability status-available"><span class="status-dot"></span>Available</div>
+                </div>
+                <div class="add-slide" data-name="Fried Yam &amp; Sauce" data-price="150">
+                  <div class="as-fill"></div>
+                  <div class="as-handle"><svg width="14" height="14" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></div>
+                  <span class="as-lbl">Slide to Add</span>
+                  <div class="as-status-wrap">
+                    <svg class="status-spinner animate-spin" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="12" y1="2" x2="12" y2="6"/><line x1="12" y1="18" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="7.76" y2="7.76"/><line x1="16.24" y1="16.24" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="6" y2="12"/><line x1="18" y1="12" x2="22" y2="12"/><line x1="4.93" y1="19.07" x2="7.76" y2="16.24"/><line x1="16.24" y1="7.76" x2="19.07" y2="4.93"/></svg>
+                    <svg class="status-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- =========================================================
+           PREMIUM ZOBO COLLECTION
+        ========================================================= -->
+        <div class="menu-group" id="groupZobo">
+          <div class="group-header">
+            <h3 class="group-title">🥤 PREMIUM ZOBO COLLECTION</h3>
+            <p class="group-desc">Refreshing handcrafted Nigerian hibiscus drinks.</p>
+          </div>
+          <div class="horizontal-scroll-row">
+            <!-- Refreshed Zobo - 2L -->
+            <div class="dcard" data-cat="takeaway">
+              <div class="dcard-img">
+                <img src="refreshed-zobo-2l.jpg" alt="Refreshed Zobo - 2L" class="dcard-img-el" style="object-fit: cover; object-position: center;"/>
+                <div class="badge-container"><span class="dcard-badge">🥤 Premium Zobo</span></div>
+              </div>
+              <div class="dcard-body">
+                <div class="dcard-head">
+                  <h3 class="dcard-name">Refreshed Zobo - 2L</h3>
+                  <div class="dcard-price">$20</div>
+                </div>
+                <p class="dcard-desc">Chilled, premium hibiscus flower brew infused with pineapple, ginger, and cloves. Served in a 2 Litres container.</p>
+                <div class="card-meta-row">
+                  <div class="dcard-tags"><span class="dtag">Organic</span><span class="dtag">Drinks</span></div>
+                  <div class="availability status-available"><span class="status-dot"></span>Available</div>
+                </div>
+                <div class="add-slide" data-name="Refreshed Zobo - 2L" data-price="20">
+                  <div class="as-fill"></div>
+                  <div class="as-handle"><svg width="14" height="14" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></div>
+                  <span class="as-lbl">Slide to Add</span>
+                  <div class="as-status-wrap">
+                    <svg class="status-spinner animate-spin" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="12" y1="2" x2="12" y2="6"/><line x1="12" y1="18" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="7.76" y2="7.76"/><line x1="16.24" y1="16.24" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="6" y2="12"/><line x1="18" y1="12" x2="22" y2="12"/><line x1="4.93" y1="19.07" x2="7.76" y2="16.24"/><line x1="16.24" y1="7.76" x2="19.07" y2="4.93"/></svg>
+                    <svg class="status-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Refreshed Zobo - 4L -->
+            <div class="dcard" data-cat="takeaway">
+              <div class="dcard-img">
+                <img src="refreshed-zobo-4l.jpg" alt="Refreshed Zobo - 4L" class="dcard-img-el" style="object-fit: cover; object-position: center;"/>
+                <div class="badge-container"><span class="dcard-badge">🥤 Premium Zobo</span></div>
+              </div>
+              <div class="dcard-body">
+                <div class="dcard-head">
+                  <h3 class="dcard-name">Refreshed Zobo - 4L</h3>
+                  <div class="dcard-price">$40</div>
+                </div>
+                <p class="dcard-desc">Family-sized container of our signature hibiscus mocktail refresher. Served in a 4 Litres container.</p>
+                <div class="card-meta-row">
+                  <div class="dcard-tags"><span class="dtag">Refresher</span><span class="dtag">Drinks</span></div>
+                  <div class="availability status-available"><span class="status-dot"></span>Available</div>
+                </div>
+                <div class="add-slide" data-name="Refreshed Zobo - 4L" data-price="40">
+                  <div class="as-fill"></div>
+                  <div class="as-handle"><svg width="14" height="14" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></div>
+                  <span class="as-lbl">Slide to Add</span>
+                  <div class="as-status-wrap">
+                    <svg class="status-spinner animate-spin" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="12" y1="2" x2="12" y2="6"/><line x1="12" y1="18" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="7.76" y2="7.76"/><line x1="16.24" y1="16.24" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="6" y2="12"/><line x1="18" y1="12" x2="22" y2="12"/><line x1="4.93" y1="19.07" x2="7.76" y2="16.24"/><line x1="16.24" y1="7.76" x2="19.07" y2="4.93"/></svg>
+                    <svg class="status-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tropical Zobo - 2L -->
+            <div class="dcard" data-cat="takeaway">
+              <div class="dcard-img">
+                <img src="tropical-zobo-2l.jpg" alt="Tropical Zobo - 2L" class="dcard-img-el" style="object-fit: cover; object-position: center;"/>
+                <div class="badge-container"><span class="dcard-badge">🥤 Premium Zobo</span></div>
+              </div>
+              <div class="dcard-body">
+                <div class="dcard-head">
+                  <h3 class="dcard-name">Tropical Zobo - 2L</h3>
+                  <div class="dcard-price">$25</div>
+                </div>
+                <p class="dcard-desc">Hibiscus infusion elevated with tropical passionfruit, mango nectar, and fresh citrus slices. Served in a 2 Litres container.</p>
+                <div class="card-meta-row">
+                  <div class="dcard-tags"><span class="dtag">Exotic</span><span class="dtag">Drinks</span></div>
+                  <div class="availability status-available"><span class="status-dot"></span>Available</div>
+                </div>
+                <div class="add-slide" data-name="Tropical Zobo - 2L" data-price="25">
+                  <div class="as-fill"></div>
+                  <div class="as-handle"><svg width="14" height="14" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></div>
+                  <span class="as-lbl">Slide to Add</span>
+                  <div class="as-status-wrap">
+                    <svg class="status-spinner animate-spin" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="12" y1="2" x2="12" y2="6"/><line x1="12" y1="18" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="7.76" y2="7.76"/><line x1="16.24" y1="16.24" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="6" y2="12"/><line x1="18" y1="12" x2="22" y2="12"/><line x1="4.93" y1="19.07" x2="7.76" y2="16.24"/><line x1="16.24" y1="7.76" x2="19.07" y2="4.93"/></svg>
+                    <svg class="status-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tropical Zobo - 4L -->
+            <div class="dcard" data-cat="takeaway">
+              <div class="dcard-img">
+                <img src="tropical-zobo-4l.jpg" alt="Tropical Zobo - 4L" class="dcard-img-el" style="object-fit: cover; object-position: center;"/>
+                <div class="badge-container"><span class="dcard-badge">🥤 Premium Zobo</span></div>
+              </div>
+              <div class="dcard-body">
+                <div class="dcard-head">
+                  <h3 class="dcard-name">Tropical Zobo - 4L</h3>
+                  <div class="dcard-price">$50</div>
+                </div>
+                <p class="dcard-desc">Large sharing jar of our exotic tropical hibiscus blend. Served in a 4 Litres container.</p>
+                <div class="card-meta-row">
+                  <div class="dcard-tags"><span class="dtag">Exotic</span><span class="dtag">Drinks</span></div>
+                  <div class="availability status-available"><span class="status-dot"></span>Available</div>
+                </div>
+                <div class="add-slide" data-name="Tropical Zobo - 4L" data-price="50">
+                  <div class="as-fill"></div>
+                  <div class="as-handle"><svg width="14" height="14" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></div>
+                  <span class="as-lbl">Slide to Add</span>
+                  <div class="as-status-wrap">
+                    <svg class="status-spinner animate-spin" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="12" y1="2" x2="12" y2="6"/><line x1="12" y1="18" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="7.76" y2="7.76"/><line x1="16.24" y1="16.24" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="6" y2="12"/><line x1="18" y1="12" x2="22" y2="12"/><line x1="4.93" y1="19.07" x2="7.76" y2="16.24"/><line x1="16.24" y1="7.76" x2="19.07" y2="4.93"/></svg>
+                    <svg class="status-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div><!-- /menu-container -->
+  </section>
+
+  <!-- ══ DISCLAIMERS & CUSTOMER INFORMATION ═════════ -->
+  <section class="disclaimers-section">
+    <div class="disclaimers-container">
+      <div class="disclaimers-title-row">
+        <h2 class="disclaimers-title">Disclaimers & <span>Dietary Info</span></h2>
+        <div class="disclaimers-subtitle">Important customer notice & kitchen guidelines</div>
+      </div>
+      
+      <div class="disclaimers-grid">
+        
+        <!-- 1. Food Photography Notice -->
+        <div class="disc-item">
+          <button class="disc-header" aria-expanded="false">
+            <span class="disc-icon-title">
+              <span class="disc-icon">
+                <svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+              </span>
+              <span class="disc-title">Food Photography</span>
+            </span>
+            <span class="disc-chevron">
+              <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+            </span>
+          </button>
+          <div class="disc-content">
+            <strong>Food Photography Notice:</strong> Product images displayed throughout this menu are for illustration and reference purposes only. Actual presentation, portion size, packaging, garnishes, colors, and appearance may vary depending on preparation methods, ingredient availability, and seasonal variations.
+          </div>
+        </div>
+
+        <!-- 2. Allergy Disclaimer -->
+        <div class="disc-item">
+          <button class="disc-header" aria-expanded="false">
+            <span class="disc-icon-title">
+              <span class="disc-icon">
+                <svg viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              </span>
+              <span class="disc-title">Allergen Information</span>
+            </span>
+            <span class="disc-chevron">
+              <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+            </span>
+          </button>
+          <div class="disc-content">
+            <strong>Allergen Information:</strong> Our kitchen prepares foods containing common allergens including, but not limited to, peanuts, tree nuts, milk, eggs, wheat (gluten), soy, fish, shellfish, sesame, and mustard. Although we follow careful food handling practices, we cannot guarantee that any menu item is completely free from allergens due to shared preparation areas, equipment, and utensils. Customers with severe food allergies should contact us before placing an order.
+          </div>
+        </div>
+
+        <!-- 3. Dietary Disclaimer -->
+        <div class="disc-item">
+          <button class="disc-header" aria-expanded="false">
+            <span class="disc-icon-title">
+              <span class="disc-icon">
+                <svg viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 3.5 1 9.8a7 7 0 0 1-9 8.2Z"/><path d="M19 2C13.8 8.1 11 11 11 20"/></svg>
+              </span>
+              <span class="disc-title">Dietary Information</span>
+            </span>
+            <span class="disc-chevron">
+              <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+            </span>
+          </button>
+          <div class="disc-content">
+            <strong>Dietary Information:</strong> Menu labels such as Vegetarian, Vegan, Halal-Friendly, Gluten-Friendly, Dairy-Free, Nut-Free, or Spicy are intended as general guidance only. Ingredients and preparation methods may change without notice. Customers with dietary restrictions, religious dietary requirements, or food sensitivities should contact us to confirm ingredient suitability before ordering.
+          </div>
+        </div>
+
+        <!-- 4. Spice Level Notice -->
+        <div class="disc-item">
+          <button class="disc-header" aria-expanded="false">
+            <span class="disc-icon-title">
+              <span class="disc-icon">
+                <svg viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+              </span>
+              <span class="disc-title">Spice Levels</span>
+            </span>
+            <span class="disc-chevron">
+              <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+            </span>
+          </button>
+          <div class="disc-content">
+            <strong>Spice Levels:</strong> Nigerian cuisine is traditionally rich in herbs, spices, and peppers. Actual spice intensity may vary slightly between preparations. Where available, customers may request Mild, Medium, Hot, or Authentic Lagos Spice levels.
+          </div>
+        </div>
+
+        <!-- 5. Availability Notice -->
+        <div class="disc-item">
+          <button class="disc-header" aria-expanded="false">
+            <span class="disc-icon-title">
+              <span class="disc-icon">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </span>
+              <span class="disc-title">Availability</span>
+            </span>
+            <span class="disc-chevron">
+              <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+            </span>
+          </button>
+          <div class="disc-content">
+            <strong>Availability:</strong> Some menu items may occasionally be unavailable due to ingredient sourcing, seasonal availability, or high demand. We reserve the right to substitute ingredients with suitable alternatives while maintaining the quality and authenticity of the dish.
+          </div>
+        </div>
+
+        <!-- 6. Fresh Preparation Notice -->
+        <div class="disc-item">
+          <button class="disc-header" aria-expanded="false">
+            <span class="disc-icon-title">
+              <span class="disc-icon">
+                <svg viewBox="0 0 24 24"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+              </span>
+              <span class="disc-title">Prepared Fresh</span>
+            </span>
+            <span class="disc-chevron">
+              <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+            </span>
+          </button>
+          <div class="disc-content">
+            <strong>Prepared Fresh:</strong> Every meal is freshly prepared to order. Preparation and delivery times may vary depending on order complexity, kitchen volume, traffic conditions, and peak business hours.
+          </div>
+        </div>
+
+        <!-- 7. Pricing Disclaimer -->
+        <div class="disc-item">
+          <button class="disc-header" aria-expanded="false">
+            <span class="disc-icon-title">
+              <span class="disc-icon">
+                <svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+              </span>
+              <span class="disc-title">Pricing</span>
+            </span>
+            <span class="disc-chevron">
+              <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+            </span>
+          </button>
+          <div class="disc-content">
+            <strong>Pricing:</strong> All prices are displayed in Canadian Dollars (CAD) and are subject to change without prior notice. Applicable taxes, delivery fees, and service charges, where applicable, will be calculated during checkout.
+          </div>
+        </div>
+
+        <!-- 8. Delivery Disclaimer -->
+        <div class="disc-item">
+          <button class="disc-header" aria-expanded="false">
+            <span class="disc-icon-title">
+              <span class="disc-icon">
+                <svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+              </span>
+              <span class="disc-title">Delivery Areas</span>
+            </span>
+            <span class="disc-chevron">
+              <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+            </span>
+          </button>
+          <div class="disc-content">
+            <strong>Delivery Areas:</strong> Delivery service is available within Hamilton, Burlington, Oakville, Mississauga, Brantford, Ancaster, Stoney Creek, and selected surrounding communities. Delivery availability and estimated arrival times may vary due to weather, distance, traffic, or operational demand.
+          </div>
+        </div>
+
+        <!-- 9. Food Safety Notice -->
+        <div class="disc-item">
+          <button class="disc-header" aria-expanded="false">
+            <span class="disc-icon-title">
+              <span class="disc-icon">
+                <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 11 11 13 15 9"/></svg>
+              </span>
+              <span class="disc-title">Food Safety</span>
+            </span>
+            <span class="disc-chevron">
+              <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+            </span>
+          </button>
+          <div class="disc-content">
+            <strong>Food Safety:</strong> For the best dining experience, consume hot food promptly upon delivery or pickup. Refrigerate leftovers immediately and reheat thoroughly before consumption. We recommend consuming all freshly prepared meals within the same day unless otherwise specified.
+          </div>
+        </div>
+
+        <!-- 10. Customer Responsibility -->
+        <div class="disc-item">
+          <button class="disc-header" aria-expanded="false">
+            <span class="disc-icon-title">
+              <span class="disc-icon">
+                <svg viewBox="0 0 24 24"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/><polyline points="9 14 11 16 15 12"/></svg>
+              </span>
+              <span class="disc-title">Customer Responsibility</span>
+            </span>
+            <span class="disc-chevron">
+              <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+            </span>
+          </button>
+          <div class="disc-content">
+            <strong>Customer Responsibility:</strong> Customers are responsible for reviewing ingredient information and notifying us of any allergies or dietary requirements before confirming their order. Lasgidi Tingz Kitchen cannot accept responsibility for allergic reactions when dietary information has not been communicated in advance.
+          </div>
+        </div>
+
+        <!-- 11. Contact Notice -->
+        <div class="disc-item">
+          <button class="disc-header" aria-expanded="false">
+            <span class="disc-icon-title">
+              <span class="disc-icon">
+                <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              </span>
+              <span class="disc-title">Questions?</span>
+            </span>
+            <span class="disc-chevron">
+              <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+            </span>
+          </button>
+          <div class="disc-content">
+            <strong>Questions or Special Requests?</strong> If you have food allergies, dietary concerns, catering inquiries, or special preparation requests, please contact Lasgidi Tingz Kitchen before placing your order. We are committed to providing the best possible dining experience and will do our best to accommodate your needs whenever possible.
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ FOOTER ════════════════════════════════════ -->
+  <footer>
+    <div class="f-brand">
+      <img src="logo.png" alt="Lasgidi Tingz Kitchen logo" style="width: 36px; height: 36px; border-radius: 50%; object-fit: contain;"/>
+      <div class="f-brand-name">LASGIDI TINGZ <span>KITCHEN</span></div>
+    </div>
+    <div class="f-links">
+      <a href="index.html#about">Our Story</a>
+      <a href="menu.html">Full Menu</a>
+      <a href="mailto:hello@lasgidi.ca">Contact</a>
+    </div>
+    <p class="f-copy">© 2026 Lasgidi Tingz Kitchen · Toronto, Canada</p>
+  </footer>
+
+  <!-- ── DEDICATED CART DRAWER TAB ── -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <div class="cart-drawer" id="cartDrawer">
+    <div class="cart-drawer-header">
+      <h2 class="cart-drawer-title">Shopping Cart</h2>
+      <button class="cart-drawer-close" id="cartCloseBtn" aria-label="Close cart">✕</button>
+    </div>
+    <div class="cart-drawer-list" id="cartDrawerList">
+      <div id="cart-drawer-empty" style="color:var(--txt-d); text-align:center; padding: 40px 0;">No culinary items added yet.</div>
+    </div>
+    <div class="cart-drawer-footer">
+      <div class="cart-drawer-row">
+        <span class="cart-drawer-label">Total Amount:</span>
+        <span class="cart-drawer-value" id="cartDrawerTotal">$0 CAD</span>
+      </div>
+      <!-- Drawer Checkout Button -->
+      <button class="cart-checkout" id="ccBtn" style="display: none;">
+        <span class="cc-btn-content">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="margin-right:8px; vertical-align: middle;">
+            <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+          </svg>
+          <span class="cc-lbl-text">Proceed to Order Feasts</span>
+        </span>
+        <div class="cc-status-wrap">
+          <svg class="status-spinner animate-spin" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="12" y1="2" x2="12" y2="6"/><line x1="12" y1="18" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="7.76" y2="7.76"/><line x1="16.24" y1="16.24" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="6" y2="12"/><line x1="18" y1="12" x2="22" y2="12"/><line x1="4.93" y1="19.07" x2="7.76" y2="16.24"/><line x1="16.24" y1="7.76" x2="19.07" y2="4.93"/></svg>
+          <svg class="status-check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+      </button>
+    </div>
+    </div>
+  </div>
+
+  <!-- ── Confirmation Modal ── -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+      <div class="modal-icon">🍛</div>
+      <h2 class="modal-h">Order Placed!</h2>
+      <p class="modal-p">We have opened your WhatsApp with your order summary details. Your Lasgidi feast will be ready in <strong>35–50 minutes</strong>.</p>
+      <a class="modal-close" id="modalClose" href="index.html">Back to Home</a>
+    </div>
+  </div>
+
+  <!-- ══ SIMULATED USER AUTH MODAL OVERLAY ══ -->
+  <div class="auth-overlay" id="authOverlay">
+    <div class="auth-modal">
+      <button class="auth-close" id="authCloseBtn">&times;</button>
+      
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="tabSigninBtn">Sign In</button>
+        <button class="auth-tab" id="tabSignupBtn">Sign Up</button>
+      </div>
+      
+      <!-- Sign In Form -->
+      <form class="auth-form active" id="signinForm" onsubmit="event.preventDefault();">
+        <div class="social-btns">
+          <button type="button" class="social-btn google-btn">
+            <svg viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z" fill="#EA4335"/></svg>
+            <span>Continue with Google</span>
+          </button>
+          <button type="button" class="social-btn apple-btn">
+            <svg viewBox="0 0 24 24"><path d="M17.05 20.28c-.98.95-2.05.88-3.08.4-1.09-.5-2.08-.48-3.24 0-1.44.62-2.2.44-3.06-.4C3.89 16.38 3.22 10.45 6.72 6.95c1.75-1.75 3.73-1.6 4.98-1.06.94.4 1.76.38 2.56 0 1.9-.93 4.14-1.2 5.64.44-3.8 2.22-3.15 7.42.44 8.94-1.07 2.67-2.24 4.06-3.29 5.01zm-3.59-15.93c1-.99 1.34-2.45.69-3.35-.91-.07-2.35.61-2.95 1.61-.75 1.25-.43 2.7.46 3.14.8.4 1.3-.06 1.8-.4z" fill="currentColor"/></svg>
+            <span>Continue with Apple</span>
+          </button>
+        </div>
+        <button type="button" class="social-btn guest-btn" style="margin-top: 10px; margin-bottom: 12px; width: 100%; border: 1px solid var(--bdr); background: rgba(212,165,32,0.06); color: #D4A520; border-radius: 8px; padding: 12px; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;">Continue as Guest</button>
+        <div class="auth-divider">or use email</div>
+        <div class="auth-field">
+          <label for="signin-email">Email Address</label>
+          <input type="email" id="signin-email" placeholder="e.g. tunde@gmail.com" required/>
+        </div>
+        <div class="auth-field">
+          <label for="signin-password">Password</label>
+          <input type="password" id="signin-password" placeholder="••••••••" required/>
+        </div>
+        <button type="submit" class="btn-liquid size-default" id="signinSubmit" style="width: 100%;">
+         <span class="btn-liquid-lens"></span>
+         <span class="btn-liquid-text">Continue with Email</span>
+       </button>
+      </form>
+      
+      <!-- Sign Up Form -->
+      <form class="auth-form" id="signupForm" onsubmit="event.preventDefault();">
+        <div class="social-btns">
+          <button type="button" class="social-btn google-btn signup-google">
+            <svg viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z" fill="#EA4335"/></svg>
+            <span>Sign up with Google</span>
+          </button>
+          <button type="button" class="social-btn apple-btn signup-apple">
+            <svg viewBox="0 0 24 24"><path d="M17.05 20.28c-.98.95-2.05.88-3.08.4-1.09-.5-2.08-.48-3.24 0-1.44.62-2.2.44-3.06-.4C3.89 16.38 3.22 10.45 6.72 6.95c1.75-1.75 3.73-1.6 4.98-1.06.94.4 1.76.38 2.56 0 1.9-.93 4.14-1.2 5.64.44-3.8 2.22-3.15 7.42.44 8.94-1.07 2.67-2.24 4.06-3.29 5.01zm-3.59-15.93c1-.99 1.34-2.45.69-3.35-.91-.07-2.35.61-2.95 1.61-.75 1.25-.43 2.7.46 3.14.8.4 1.3-.06 1.8-.4z" fill="currentColor"/></svg>
+            <span>Sign up with Apple</span>
+          </button>
+        </div>
+        <button type="button" class="social-btn guest-btn" style="margin-top: 10px; margin-bottom: 12px; width: 100%; border: 1px solid var(--bdr); background: rgba(212,165,32,0.06); color: #D4A520; border-radius: 8px; padding: 12px; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;">Continue as Guest</button>
+        <div class="auth-divider">or use email</div>
+        <div class="auth-field">
+          <label for="signup-email">Email Address</label>
+          <input type="email" id="signup-email" placeholder="e.g. tunde@gmail.com" required/>
+        </div>
+        <div class="auth-field">
+          <label for="signup-password">Password</label>
+          <input type="password" id="signup-password" placeholder="••••••••" required/>
+        </div>
+        <button type="submit" class="btn-liquid size-default" id="signupSubmit" style="width: 100%;">
+         <span class="btn-liquid-lens"></span>
+         <span class="btn-liquid-text">Create Account</span>
+       </button>
+      </form>
+
+      <!-- Verification Code View -->
+      <div class="verification-view" id="verificationView">
+        <h3 style="font-family: 'Cinzel', serif; font-size: 1.25rem; font-weight: 700; color: var(--txt); margin-bottom: 8px;">Enter Verification Code</h3>
+        <p class="otp-desc" id="otpDesc">We've sent a 6-digit verification code to <strong id="otpEmail">your email</strong>.<br><span style="font-size: 0.72rem; color: var(--gold); opacity: 0.85; font-weight: normal;">Demo code: <strong id="demoCodeBox">123456</strong></span></p>
+        
+        <div class="otp-inputs">
+          <input type="text" maxlength="1" class="otp-box" data-index="0" />
+          <input type="text" maxlength="1" class="otp-box" data-index="1" />
+          <input type="text" maxlength="1" class="otp-box" data-index="2" />
+          <input type="text" maxlength="1" class="otp-box" data-index="3" />
+          <input type="text" maxlength="1" class="otp-box" data-index="4" />
+          <input type="text" maxlength="1" class="otp-box" data-index="5" />
+        </div>
+        
+        <button type="button" class="btn-liquid size-default" id="otpSubmitBtn" style="width: 100%;">
+         <span class="btn-liquid-lens"></span>
+         <span class="btn-liquid-text">Verify &amp; Continue</span>
+       </button>
+        
+        <p class="resend-text">Didn't receive the code? <span class="resend-link disabled" id="resendBtn">Resend Code (30s)</span></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ QUANTITY SELECTOR MODAL OVERLAY — REDESIGNED ══ -->
+  <div class="qty-overlay" id="qtyOverlay">
+    <div class="qty-modal" id="qtyModalCard">
+
+      <!-- Product Image Hero -->
+      <div class="qty-modal-img-wrap">
+        <img id="qtyModalImg" src="" alt="" loading="lazy"/>
+        <div class="qty-modal-img-overlay"></div>
+        <div class="qty-modal-img-title" id="qtyItemName">Item Name</div>
+        <div class="qty-modal-img-price" id="qtyModalPrice">$0</div>
+        <button class="qty-modal-close" id="qtyCancelBtn" aria-label="Close">✕</button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="qty-modal-body">
+        <p class="qty-desc" id="qtyItemDesc">Item Description</p>
+
+        <!-- Quantity Stepper -->
+        <div class="qty-stepper">
+          <button class="qty-btn" id="qtyMinusBtn" aria-label="Decrease quantity">−</button>
+          <div class="qty-stepper-center">
+            <span class="qty-number" id="qtyCount">1</span>
+            <span class="qty-unit-label">qty</span>
+          </div>
+          <button class="qty-btn" id="qtyPlusBtn" aria-label="Increase quantity">+</button>
+        </div>
+
+        <!-- Total summary -->
+        <div class="qty-summary-row">
+          <span class="qty-total-label">Order Total</span>
+          <span class="qty-total-val" id="qtyTotalVal">$0 CAD</span>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="qty-actions">
+          <button class="qty-action-btn cancel" id="qtyRealCancelBtn">Cancel</button>
+          <button class="qty-action-btn confirm" id="qtyConfirmBtn">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+
+  <script>
+    // Fallback stub if GSAP CDN fails to load
+    if (typeof gsap === 'undefined') {
+      console.warn("GSAP CDN failed to load. Initializing fallback stubs.");
+      window.gsap = {
+        to: function(target, vars) {
+          if (vars && vars.onComplete) {
+            setTimeout(vars.onComplete, 50);
+          }
+          return { kill: function() {} };
+        },
+        from: function(target, vars) {
+          return { kill: function() {} };
+        },
+        fromTo: function(target, fromVars, toVars) {
+          if (toVars && toVars.onComplete) {
+            setTimeout(toVars.onComplete, 50);
+          }
+          return { kill: function() {} };
+        },
+        timeline: function() {
+          var t = {
+            to: function() { return t; },
+            from: function() { return t; },
+            fromTo: function() { return t; }
+          };
+          return t;
+        },
+        registerPlugin: function() {}
+      };
+      window.ScrollTrigger = { create: function() {} };
+    }
+
+    // Preloader Spinning/Pulsing Animation
+    const preloaderLogo = document.getElementById('preloader-logo-wrap');
+    let preloaderAnim = null;
+    if (preloaderLogo && typeof gsap !== 'undefined') {
+      preloaderAnim = gsap.to(preloaderLogo, {
+        scale: 1.15,
+        rotation: 360,
+        duration: 2.2,
+        ease: 'sine.inOut',
+        repeat: -1,
+        yoyo: true
+      });
+    }
+
+    /* ── MOUSE CURSOR LOGO POINTER ── */
+    const cdot=document.getElementById('cdot'),cring=document.getElementById('cring');
+    let mx=0,my=0,rx=0,ry=0;
+    document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cdot.style.left=mx+'px';cdot.style.top=my+'px';});
+    (function loop(){rx+=(mx-rx)*.1;ry+=(my-ry)*.1;cring.style.left=rx+'px';cring.style.top=ry+'px';requestAnimationFrame(loop);})();
+    document.querySelectorAll('a,button,.add-slide,.dcard,#navCartBtn').forEach(el=>{
+      el.addEventListener('mouseenter',()=>document.body.classList.add('hl'));
+      el.addEventListener('mouseleave',()=>document.body.classList.remove('hl'));
+    });
+
+    /* ── THEME TOGGLE (Premium — Spring + Particles) ── */
+    const themeToggleWrap = document.getElementById('themeToggle');
+    const ttPill = document.getElementById('ttPill');
+    const ttParticles = document.getElementById('ttParticles');
+    const ttBtns = [...themeToggleWrap.querySelectorAll('.tt-btn')];
+
+    function positionPill(btn) {
+      ttPill.style.top    = btn.offsetTop    + 'px';
+      ttPill.style.left   = btn.offsetLeft   + 'px';
+      ttPill.style.width  = btn.offsetWidth  + 'px';
+      ttPill.style.height = btn.offsetHeight + 'px';
+    }
+
+    function burstParticles(btn) {
+      if (!ttParticles) return;
+      const rect     = btn.getBoundingClientRect();
+      const wrapRect = themeToggleWrap.getBoundingClientRect();
+      const cx = rect.left - wrapRect.left + rect.width  / 2;
+      const cy = rect.top  - wrapRect.top  + rect.height / 2;
+      const count = 8;
+      for (let i = 0; i < count; i++) {
+        const p = document.createElement('div');
+        p.className = 'tt-particle';
+        const angle = (i / count) * Math.PI * 2;
+        const dist  = 16 + Math.random() * 14;
+        p.style.left = cx + 'px';
+        p.style.top  = cy + 'px';
+        p.style.setProperty('--px', (Math.cos(angle) * dist) + 'px');
+        p.style.setProperty('--py', (Math.sin(angle) * dist) + 'px');
+        p.style.background = i % 2 === 0 ? 'var(--gold)' : 'var(--terra)';
+        p.style.animation  = `tt-burst ${0.42 + Math.random() * 0.18}s cubic-bezier(0.22,1,0.36,1) forwards`;
+        ttParticles.appendChild(p);
+        setTimeout(() => p.remove(), 700);
+      }
+    }
+
+    function applyTheme(t, burst) {
+      const html = document.documentElement;
+      if (t === 'system') {
+        const dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (dark) {
+          html.removeAttribute('data-theme');
+        } else {
+          html.setAttribute('data-theme', 'light');
+        }
+      } else if (t === 'light') {
+        html.setAttribute('data-theme', 'light');
+      } else {
+        html.removeAttribute('data-theme');
+      }
+      localStorage.setItem('ltk-theme', t);
+      ttBtns.forEach(b => b.classList.toggle('on', b.dataset.th === t));
+      const active = themeToggleWrap.querySelector(`.tt-btn[data-th="${t}"]`);
+      if (active) {
+        positionPill(active);
+        if (burst) burstParticles(active);
+      }
+      const isDarkNow = !html.hasAttribute('data-theme') || html.getAttribute('data-theme') !== 'light';
+      if (window.updateGlobeTheme) window.updateGlobeTheme(isDarkNow);
+    }
+
+    ttBtns.forEach(b => b.addEventListener('click', () => {
+      if (navigator.vibrate) navigator.vibrate([80, 40, 80]);
+      applyTheme(b.dataset.th, true);
+    }));
+    
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{
+      if(localStorage.getItem('ltk-theme')==='system') applyTheme('system');
+    });
+
+    // Cross-tab synchronization
+    window.addEventListener('storage', (e) => {
+      if (e.key === 'ltk-theme') {
+        applyTheme(e.newValue, false);
+      }
+    });
+
+    // Initialize pill position robustly after layout paint
+    function initThemePill() {
+      const saved = localStorage.getItem('ltk-theme') || 'dark';
+      applyTheme(saved);
+    }
+    // Wait for fonts/layout before positioning pill
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(initThemePill);
+    } else {
+      requestAnimationFrame(initThemePill);
+    }
+
+    /* ── SCROLL PROGRESS ── */
+    const prog=document.getElementById('prog');
+    const brandHeader=document.querySelector('header.brand-header');
+    window.addEventListener('scroll',()=>{
+      const pct=window.scrollY/(document.documentElement.scrollHeight-innerHeight);
+      prog.style.width=(pct*100)+'%';
+
+      const currentScrollY=window.scrollY;
+      if(currentScrollY>10){
+        brandHeader.classList.add('scrolled');
+      }else{
+        brandHeader.classList.remove('scrolled');
+      }
+    },{passive:true});
+
+
+    /* ── SCROLL-REACTIVE SIDEBAR & MORPH NAVIGATION ── */
+    const menuNav = document.getElementById('menuNav');
+    const menuSidebar = document.getElementById('menuSidebar');
+    const sidebarTabs = [...document.querySelectorAll('.sidebar-tab')];
+    const mainTabs = [...document.querySelectorAll('.ftab')];
+    const subTabs = [...document.querySelectorAll('.subtab')];
+    const cards = [...document.querySelectorAll('.dcard')];
+    const searchInput = document.getElementById('menuSearch');
+    const subfilterWrap = document.getElementById('subfilterWrap');
+    const secTitle = document.getElementById('secTitle');
+    const secCount = document.getElementById('secCount');
+    const dishGrid = document.getElementById('dishGrid');
+
+    let activeMainFilter = 'all';
+    let activeSubFilter = 'all';
+
+    // ── SEARCH MORPHING INTO FLOATING NAV ──
+    const floatingNav      = document.getElementById('floatingNav');
+    const navSearchPill    = document.getElementById('navSearchPill');
+    const navSearchInput   = document.getElementById('navSearchInput');
+    const searchContainer  = document.querySelector('.search-container');
+    let   searchAbsorbed   = false;
+
+    // Keep nav search pill in sync with page search input
+    navSearchInput.addEventListener('input', () => {
+      searchInput.value = navSearchInput.value;
+      filterMenu();
+    });
+    searchInput.addEventListener('input', () => {
+      if (navSearchInput.value !== searchInput.value) {
+        navSearchInput.value = searchInput.value;
+      }
+    });
+
+    function absorbSearchIntoNav() {
+      if (searchAbsorbed) return;
+      searchAbsorbed = true;
+
+      // 1. Ghost away the page search bar
+      searchContainer.classList.add('absorbed');
+
+      // 2. Widen the floating nav pill smoothly via GSAP
+      if (typeof gsap !== 'undefined') {
+        gsap.to(floatingNav, {
+          paddingLeft: '12px',
+          paddingRight: '12px',
+          duration: 0.45,
+          ease: 'expo.out'
+        });
+      }
+
+      // 3. Reveal the inline search pill
+      requestAnimationFrame(() => {
+        navSearchPill.classList.add('open');
+        navSearchInput.value = searchInput.value;
+      });
+    }
+
+    function releaseSearchFromNav() {
+      if (!searchAbsorbed) return;
+      searchAbsorbed = false;
+
+      // 1. Collapse the inline search pill
+      navSearchPill.classList.remove('open');
+
+      // 2. Reset nav padding
+      if (typeof gsap !== 'undefined') {
+        gsap.to(floatingNav, {
+          paddingLeft: '8px',
+          paddingRight: '8px',
+          duration: 0.38,
+          ease: 'expo.out'
+        });
+      }
+
+      // 3. Restore the page search bar
+      setTimeout(() => {
+        searchContainer.classList.remove('absorbed');
+      }, 100);
+    }
+
+    // Sidebar scroll toggle + search morph
+    window.addEventListener('scroll', () => {
+      const searchRect = searchContainer.getBoundingClientRect();
+      const searchScrolledPast = searchRect.bottom < 80; // 80px = safe threshold under nav
+
+      if (searchScrolledPast) {
+        absorbSearchIntoNav();
+      } else {
+        releaseSearchFromNav();
+      }
+
+      // Sidebar show/hide (existing logic)
+      const navTop = menuNav.offsetTop;
+      if (window.scrollY > navTop + 100) {
+        menuNav.style.opacity = '0';
+        menuNav.style.pointerEvents = 'none';
+        menuSidebar.classList.add('show');
+      } else {
+        menuNav.style.opacity = '1';
+        menuNav.style.pointerEvents = 'all';
+        menuSidebar.classList.remove('show');
+      }
+    }, { passive: true });
+
+    // Sidebar Search Button Click: scrolls to page search (if not absorbed) or focuses nav input
+    document.getElementById('sidebarSearchBtn').addEventListener('click', () => {
+      if (searchAbsorbed) {
+        navSearchInput.focus();
+      } else {
+        menuNav.scrollIntoView({ behavior: 'smooth' });
+        setTimeout(() => searchInput.focus(), 500);
+      }
+    });
+
+    function filterMenu() {
+      const query = searchInput.value.toLowerCase().trim();
+      let visibleCount = 0;
+
+      const existingEmpty = document.querySelector('.empty-search-state');
+      if (existingEmpty) existingEmpty.remove();
+
+      cards.forEach(card => {
+        const cat = card.dataset.cat;
+        const subcat = card.dataset.subcat || '';
+        const name = card.querySelector('.dcard-name').textContent.toLowerCase();
+        const desc = card.querySelector('.dcard-desc').textContent.toLowerCase();
+        
+        const matchesMain = activeMainFilter === 'all' || cat === activeMainFilter;
+        const matchesSub = activeMainFilter !== 'drinks' || activeSubFilter === 'all' || subcat === activeSubFilter;
+        const matchesSearch = name.includes(query) || desc.includes(query);
+
+        if (matchesMain && matchesSub && matchesSearch) {
+          card.style.display = '';
+          visibleCount++;
+        } else {
+          card.style.display = 'none';
+        }
+      });
+
+      // Show/hide menu-group containers based on whether they contain visible cards
+      const groups = document.querySelectorAll('.menu-group');
+      groups.forEach(group => {
+        const groupCards = [...group.querySelectorAll('.dcard')];
+        const visibleInGroup = groupCards.some(c => c.style.display !== 'none');
+        if (visibleInGroup) {
+          group.style.display = '';
+        } else {
+          group.style.display = 'none';
+        }
+      });
+
+      secCount.textContent = `${visibleCount} Item${visibleCount !== 1 ? 's' : ''} Available`;
+      
+      if (activeMainFilter === 'all') secTitle.textContent = 'All Culinary Offerings';
+      else {
+        const activeTabEl = document.querySelector(`.sidebar-tab[data-filter="${activeMainFilter}"]`);
+        secTitle.textContent = activeTabEl ? activeTabEl.getAttribute('title') : 'Menu';
+      }
+
+      if (visibleCount === 0) {
+        const emptyState = document.createElement('div');
+        emptyState.className = 'empty-search-state';
+        emptyState.innerHTML = `🔍 No items found matching "${searchInput.value}". Try another search!`;
+        dishGrid.appendChild(emptyState);
+      }
+    }
+
+    function syncCategoryActive(filter) {
+      activeMainFilter = filter;
+      
+      // Update top tabs
+      mainTabs.forEach(t => {
+        t.classList.toggle('on', t.dataset.filter === filter);
+      });
+      // Update sidebar tabs
+      sidebarTabs.forEach(s => {
+        s.classList.toggle('on', s.dataset.filter === filter);
+      });
+
+      if (filter === 'drinks') {
+        subfilterWrap.style.display = 'flex';
+      } else {
+        subfilterWrap.style.display = 'none';
+        subTabs.forEach(st => st.classList.remove('on'));
+        document.querySelector('.subtab[data-sub="all"]').classList.add('on');
+        activeSubFilter = 'all';
+      }
+      filterMenu();
+    }
+
+    mainTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        syncCategoryActive(tab.dataset.filter);
+      });
+    });
+
+    sidebarTabs.forEach(tab => {
+      if(tab.id === 'sidebarSearchBtn') return;
+      tab.addEventListener('click', () => {
+        syncCategoryActive(tab.dataset.filter);
+        // Scroll grid to view
+        document.getElementById('menuMain').scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+
+    subTabs.forEach(sub => {
+      sub.addEventListener('click', () => {
+        subTabs.forEach(s => s.classList.remove('on'));
+        sub.classList.add('on');
+        activeSubFilter = sub.dataset.sub;
+        filterMenu();
+      });
+    });
+
+    searchInput.addEventListener('input', filterMenu);
+
+    /* ── DEDICATED CART DRAWER SYSTEM ── */
+    const cartOverlay = document.getElementById('cartOverlay');
+    const cartDrawer = document.getElementById('cartDrawer');
+    const navCartBtn = document.getElementById('navCartBtn');
+    const cartCloseBtn = document.getElementById('cartCloseBtn');
+
+    function openCartDrawer() {
+      cartOverlay.classList.add('open');
+      cartDrawer.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      updateCartDrawerUI();
+    }
+
+    function closeCartDrawer() {
+      cartOverlay.classList.remove('open');
+      cartDrawer.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    navCartBtn.addEventListener('click', (e) => { e.preventDefault(); openCartDrawer(); });
+    cartCloseBtn.addEventListener('click', closeCartDrawer);
+    cartOverlay.addEventListener('click', closeCartDrawer);
+
+    let cartItems = [];
+    function loadCartFromStorage() {
+      try {
+        cartItems = JSON.parse(localStorage.getItem('ltk-cart')) || [];
+      } catch(e) {
+        cartItems = [];
+      }
+      updateCartBadge();
+    }
+
+    function updateCartBadge() {
+      const badge = document.getElementById('cartCountBadge');
+      if(badge) badge.textContent = cartItems.length;
+    }
+
+    function updateCartDrawerUI() {
+      const listEl = document.getElementById('cartDrawerList');
+      const totEl = document.getElementById('cartDrawerTotal');
+
+      if (cartItems.length === 0) {
+        listEl.innerHTML = '<div id="cart-drawer-empty" style="color:var(--txt-d); text-align:center; padding: 40px 0;">No culinary items added yet.</div>';
+        totEl.textContent = '$0 CAD';
+        document.getElementById('ccBtn').style.display = 'none';
+        return;
+      }
+
+      document.getElementById('ccBtn').style.display = 'flex';
+      listEl.innerHTML = '';
+      let total = 0;
+      cartItems.forEach((item, i) => {
+        total += item.price;
+        const itemDiv = document.createElement('div');
+        itemDiv.className = 'cart-drawer-item';
+        itemDiv.innerHTML = `
+          <div class="cart-item-info">
+            <h4 class="cart-item-name">${item.name}</h4>
+            <div class="cart-item-price">$${item.price} CAD</div>
+          </div>
+          <button class="cart-item-remove" data-i="${i}">✕ Remove</button>
+        `;
+        listEl.appendChild(itemDiv);
+      });
+
+      // Bind remove handlers
+      listEl.querySelectorAll('.cart-item-remove').forEach(btn => {
+        btn.addEventListener('click', () => {
+          cartItems.splice(+btn.dataset.i, 1);
+          localStorage.setItem('ltk-cart', JSON.stringify(cartItems));
+          updateCartBadge();
+          updateCartDrawerUI();
+        });
+      });
+
+      totEl.textContent = '$' + total + ' CAD';
+    }
+
+    /* Helper status function */
+    function handleSlideSubmit(btn, onResolve) {
+      if (!btn) {
+        if (onResolve) onResolve();
+        return;
+      }
+      const targetBtn = btn.tagName === 'BUTTON' ? btn : btn.querySelector('button');
+      if (targetBtn) {
+        targetBtn.classList.add('completed', 'loading');
+        setTimeout(() => {
+          targetBtn.classList.remove('loading');
+          targetBtn.classList.add('success');
+          if (onResolve) onResolve();
+        }, 2000);
+      } else {
+        btn.classList.add('completed', 'loading');
+        setTimeout(() => {
+          btn.classList.remove('loading');
+          btn.classList.add('success');
+          if (onResolve) onResolve();
+        }, 2000);
+      }
+    }
+
+    /* ── FLY TO CART ICON ANIMATION (GSAP parabolic arc) ── */
+    function flyToCartGsap(cardImage, cartIcon, onComplete) {
+      if (!cardImage || !cartIcon) return;
+
+      const clone = cardImage.cloneNode(true);
+      clone.classList.add('flying-clone');
+      document.body.appendChild(clone);
+
+      const startRect = cardImage.getBoundingClientRect();
+      const endRect   = cartIcon.getBoundingClientRect();
+
+      const startX = startRect.left;
+      const startY = startRect.top;
+      const startW = startRect.width;
+      const startH = startRect.height;
+
+      const endX = endRect.left + endRect.width  / 2 - 16;
+      const endY = endRect.top  + endRect.height / 2 - 16;
+
+      // Position clone at card origin
+      Object.assign(clone.style, {
+        position:      'fixed',
+        top:           startY + 'px',
+        left:          startX + 'px',
+        width:         startW + 'px',
+        height:        startH + 'px',
+        zIndex:        '9999',
+        borderRadius:  '16px',
+        pointerEvents: 'none',
+        transformOrigin: 'center center',
+      });
+
+      if (typeof gsap === 'undefined') {
+        // CSS fallback
+        clone.style.transition = 'all 0.9s cubic-bezier(0.25, 1, 0.5, 1)';
+        clone.offsetHeight;
+        clone.style.top    = endY + 'px';
+        clone.style.left   = endX + 'px';
+        clone.style.width  = '32px';
+        clone.style.height = '32px';
+        clone.style.opacity = '0';
+        clone.style.borderRadius = '50%';
+        setTimeout(() => {
+          clone.remove();
+          if (typeof gsap !== 'undefined') {
+            gsap.fromTo(cartIcon, { scale: 1.4 }, { scale: 1, duration: 0.4, ease: 'back.out(2)' });
+          }
+          if (onComplete) onComplete();
+        }, 950);
+        return;
+      }
+
+      // GSAP parabolic arc — shrinks and curves toward cart icon
+      const midX = (startX + endX) / 2 - 60;
+      const midY = Math.min(startY, endY) - 120;  // Arc peak above both points
+
+      gsap.timeline({
+        onComplete: () => {
+          clone.remove();
+          // Elastic pulse on the cart button
+          gsap.fromTo(cartIcon,
+            { scale: 1.45 },
+            { scale: 1, duration: 0.55, ease: 'elastic.out(1.4, 0.5)' }
+          );
+          if (onComplete) onComplete();
+        }
+      })
+      .to(clone, {
+        left:          midX,
+        top:           midY,
+        width:         Math.max(startW * 0.6, 80),
+        height:        Math.max(startH * 0.6, 80),
+        borderRadius:  '14px',
+        duration:      0.45,
+        ease:          'power2.out'
+      })
+      .to(clone, {
+        left:          endX,
+        top:           endY,
+        width:         32,
+        height:        32,
+        borderRadius:  '50%',
+        opacity:       0,
+        duration:      0.42,
+        ease:          'power3.in'
+      });
+    }
+
+    /* Legacy wrapper kept for backward compatibility */
+    function flyToCart(cardImage, cartIcon, onComplete) {
+      flyToCartGsap(cardImage, cartIcon, onComplete);
+    }
+
+    /* ── SIMULATED USER AUTHENTICATION STATE & LOGIC ── */
+    const authOverlay = document.getElementById('authOverlay');
+    const authCloseBtn = document.getElementById('authCloseBtn');
+    const tabSigninBtn = document.getElementById('tabSigninBtn');
+    const tabSignupBtn = document.getElementById('tabSignupBtn');
+    const signinForm = document.getElementById('signinForm');
+    const signupForm = document.getElementById('signupForm');
+    const authWidget = document.getElementById('authWidget');
+    
+    let onAuthSuccessCallback = null;
+    let authEmail = '';
+    let verificationCode = '';
+    let resendTimer = null;
+    let resendCountdown = 30;
+
+    function isUserAuthenticated() {
+      return localStorage.getItem('ltk-user') !== null;
+    }
+
+    function getAuthenticatedUser() {
+      try {
+        return JSON.parse(localStorage.getItem('ltk-user'));
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function openAuthModal(onSuccess) {
+      onAuthSuccessCallback = onSuccess;
+      authOverlay.classList.add('show');
+      document.body.style.overflow = 'hidden';
+      resetAuthFlow();
+    }
+
+    function closeAuthModal() {
+      authOverlay.classList.remove('show');
+      document.body.style.overflow = '';
+      onAuthSuccessCallback = null;
+      clearInterval(resendTimer);
+    }
+
+    function resetAuthFlow() {
+      switchAuthTab('signin');
+      document.getElementById('verificationView').classList.remove('active');
+      document.querySelector('.auth-tabs').style.display = 'flex';
+      clearInterval(resendTimer);
+    }
+
+    function switchAuthTab(tab) {
+      if (tab === 'signin') {
+        tabSigninBtn.classList.add('active');
+        tabSignupBtn.classList.remove('active');
+        signinForm.classList.add('active');
+        signupForm.classList.remove('active');
+      } else {
+        tabSigninBtn.classList.remove('active');
+        tabSignupBtn.classList.add('active');
+        signinForm.classList.remove('active');
+        signupForm.classList.add('active');
+      }
+    }
+
+    tabSigninBtn.addEventListener('click', () => switchAuthTab('signin'));
+    tabSignupBtn.addEventListener('click', () => switchAuthTab('signup'));
+    authCloseBtn.addEventListener('click', closeAuthModal);
+
+    function startVerification(email, provider = 'email') {
+      authEmail = email;
+      // Generate a mock verification code
+      verificationCode = Math.floor(100000 + Math.random() * 900000).toString();
+      
+      // Update DOM
+      document.getElementById('otpEmail').textContent = email;
+      document.getElementById('demoCodeBox').textContent = verificationCode;
+      
+      // Hide forms and tabs, show verification
+      signinForm.classList.remove('active');
+      signupForm.classList.remove('active');
+      document.querySelector('.auth-tabs').style.display = 'none';
+      document.getElementById('verificationView').classList.add('active');
+      
+      // Focus on first box
+      const boxes = document.querySelectorAll('.otp-box');
+      boxes.forEach(box => box.value = '');
+      setTimeout(() => boxes[0].focus(), 100);
+      
+      // Start timer
+      startResendTimer();
+    }
+
+    function startResendTimer() {
+      clearInterval(resendTimer);
+      const btn = document.getElementById('resendBtn');
+      btn.classList.add('disabled');
+      resendCountdown = 30;
+      btn.textContent = `Resend Code (${resendCountdown}s)`;
+      
+      resendTimer = setInterval(() => {
+        resendCountdown--;
+        if (resendCountdown <= 0) {
+          clearInterval(resendTimer);
+          btn.classList.remove('disabled');
+          btn.textContent = 'Resend Code';
+        } else {
+          btn.textContent = `Resend Code (${resendCountdown}s)`;
+        }
+      }, 1000);
+    }
+
+    document.getElementById('resendBtn').addEventListener('click', (e) => {
+      if (e.target.classList.contains('disabled')) return;
+      if (navigator.vibrate) navigator.vibrate(100);
+      verificationCode = Math.floor(100000 + Math.random() * 900000).toString();
+      document.getElementById('demoCodeBox').textContent = verificationCode;
+      startResendTimer();
+    });
+
+    // Handle OTP Box Auto-focus and inputs
+    const otpBoxes = document.querySelectorAll('.otp-box');
+    otpBoxes.forEach((box, idx) => {
+      box.addEventListener('input', (e) => {
+        const val = e.target.value;
+        if (val.length === 1 && idx < otpBoxes.length - 1) {
+          otpBoxes[idx + 1].focus();
+        }
+      });
+      box.addEventListener('keydown', (e) => {
+        if (e.key === 'Backspace' && !e.target.value && idx > 0) {
+          otpBoxes[idx - 1].focus();
+        }
+      });
+    });
+
+    function verifyOTP() {
+      let entered = '';
+      otpBoxes.forEach(box => entered += box.value);
+      if (entered === verificationCode) {
+        loginUser(authEmail);
+      } else {
+        if (navigator.vibrate) navigator.vibrate([100, 50, 100]); // Error haptic feedback
+        alert('Invalid verification code. Please check the demo code and try again.');
+        otpBoxes.forEach(box => box.value = '');
+        otpBoxes[0].focus();
+      }
+    }
+
+    document.getElementById('otpSubmitBtn').addEventListener('click', verifyOTP);
+
+    function loginUser(email) {
+      localStorage.setItem('ltk-user', JSON.stringify({ email: email }));
+      if (navigator.vibrate) {
+        navigator.vibrate([150, 80, 150]); // Heavy haptic feedback double pulse
+      }
+      closeAuthModal();
+      updateAuthWidget();
+      if (onAuthSuccessCallback) {
+        const cb = onAuthSuccessCallback;
+        onAuthSuccessCallback = null;
+        cb();
+      }
+    }
+
+    // Submit handlers for email
+    signinForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = document.getElementById('signin-email').value;
+      startVerification(email);
+    });
+
+    signupForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = document.getElementById('signup-email').value;
+      startVerification(email);
+    });
+
+    // Social login handlers (pointing to transparent proxy on port 3000)
+    document.querySelectorAll('.google-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (navigator.vibrate) navigator.vibrate(100);
+        console.log('[Page] Redirecting to Google OAuth flow...');
+        window.location.href = 'http://localhost:3000/auth/google';
+      });
+    });
+
+    document.querySelectorAll('.apple-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (navigator.vibrate) navigator.vibrate(100);
+        console.log('[Page] Redirecting to Apple OAuth flow...');
+        window.location.href = 'http://localhost:3000/auth/apple';
+      });
+    });
+
+    // Guest login handler
+    document.querySelectorAll('.guest-btn').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        if (navigator.vibrate) navigator.vibrate(100);
+        console.log('[Page] Initiating guest checkout login session...');
+        try {
+          const res = await fetch('http://localhost:3000/auth/guest', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            credentials: 'include'
+          });
+          if (!res.ok) throw new Error('Guest session creation failed');
+          const data = await res.json();
+          
+          localStorage.setItem('ltk-user', JSON.stringify({ email: data.user.email }));
+          closeAuthModal();
+          updateAuthWidget();
+          
+          // Dispatch auth change so all widgets synchronize
+          window.dispatchEvent(new CustomEvent('ltk-auth-change', { detail: { user: data.user } }));
+          
+          if (onAuthSuccessCallback) {
+            const cb = onAuthSuccessCallback;
+            onAuthSuccessCallback = null;
+            cb();
+          }
+        } catch (err) {
+          console.error('[Guest Login Error]', err);
+          alert(err.message);
+        }
+      });
+    });
+
+    // Listen for widget state updates to keep inline layout fully synchronized
+    window.addEventListener('ltk-auth-change', () => {
+      updateAuthWidget();
+    });
+
+    function updateAuthWidget() {
+      if (!authWidget) return;
+      const user = getAuthenticatedUser();
+      if (user) {
+        const initial = user.email.trim().charAt(0).toUpperCase();
+        authWidget.innerHTML = `
+          <div class="auth-profile">
+            <button class="auth-avatar" id="avatarBtn">${initial}</button>
+            <div class="auth-dropdown" id="avatarDropdown">
+              <div style="padding: 10px 16px; font-size: 0.7rem; color: var(--txt-d); border-bottom: 1px solid var(--bdr); word-break: break-all;">
+                ${user.email}
+              </div>
+              <button class="auth-drop-item signout" id="signoutBtn">Sign Out</button>
+            </div>
+          </div>
+        `;
+        const avatarBtn = document.getElementById('avatarBtn');
+        const avatarDropdown = document.getElementById('avatarDropdown');
+        avatarBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          avatarDropdown.classList.toggle('show');
+        });
+        document.getElementById('signoutBtn').addEventListener('click', () => {
+          localStorage.removeItem('ltk-user');
+          if (navigator.vibrate) navigator.vibrate(200);
+          updateAuthWidget();
+        });
+      } else {
+        authWidget.innerHTML = `
+          <button class="btn-liquid size-sm" id="signinBtn">
+         <span class="btn-liquid-lens"></span>
+         <span class="btn-liquid-text">Sign In</span>
+       </button>
+        `;
+        document.getElementById('signinBtn').addEventListener('click', () => openAuthModal());
+      }
+    }
+
+    // Close dropdown on outside click
+    window.addEventListener('click', () => {
+      const drop = document.getElementById('avatarDropdown');
+      if (drop) drop.classList.remove('show');
+    });
+
+    /* ── QUANTITY SELECTOR MODAL STATE & LOGIC ── */
+    const qtyOverlay = document.getElementById('qtyOverlay');
+    const qtyItemName = document.getElementById('qtyItemName');
+    const qtyItemDesc = document.getElementById('qtyItemDesc');
+    const qtyCount = document.getElementById('qtyCount');
+    const qtyTotalVal = document.getElementById('qtyTotalVal');
+    const qtyMinusBtn = document.getElementById('qtyMinusBtn');
+    const qtyPlusBtn = document.getElementById('qtyPlusBtn');
+    const qtyCancelBtn = document.getElementById('qtyCancelBtn');
+    const qtyConfirmBtn = document.getElementById('qtyConfirmBtn');
+
+    let currentQtyItem = null;
+
+    function openQtyModal(name, price, desc, cardImg, actionBtn) {
+      currentQtyItem = {
+        name:      name,
+        price:     price,
+        desc:      desc,
+        cardImg:   cardImg,
+        actionBtn: actionBtn,
+        count:     1
+      };
+
+      // Populate modal fields
+      document.getElementById('qtyItemName').textContent  = name;
+      document.getElementById('qtyItemDesc').textContent  = desc || '';
+      document.getElementById('qtyCount').textContent     = '1';
+      document.getElementById('qtyTotalVal').textContent  = '$' + price + ' CAD';
+      document.getElementById('qtyModalPrice').textContent = '$' + price;
+
+      // Set the product image in the modal hero
+      const modalImg = document.getElementById('qtyModalImg');
+      if (cardImg && cardImg.src) {
+        modalImg.src = cardImg.src;
+        modalImg.alt = name;
+      } else {
+        modalImg.src = '';
+      }
+
+      // Reset minus button state
+      document.getElementById('qtyMinusBtn').disabled = true;
+
+      qtyOverlay.classList.add('show');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeQtyModal() {
+      qtyOverlay.classList.remove('show');
+      document.body.style.overflow = '';
+      currentQtyItem = null;
+    }
+
+    function animateQtyPop(el) {
+      el.classList.remove('pop');
+      void el.offsetWidth; // force reflow to restart animation
+      el.classList.add('pop');
+      setTimeout(() => el.classList.remove('pop'), 220);
+    }
+
+    qtyPlusBtn.addEventListener('click', () => {
+      if (!currentQtyItem) return;
+      currentQtyItem.count++;
+      const qtyCountEl = document.getElementById('qtyCount');
+      const qtyTotalEl = document.getElementById('qtyTotalVal');
+      qtyCountEl.textContent = currentQtyItem.count;
+      qtyTotalEl.textContent = '$' + (currentQtyItem.count * currentQtyItem.price) + ' CAD';
+      animateQtyPop(qtyCountEl);
+      animateQtyPop(qtyTotalEl);
+      document.getElementById('qtyMinusBtn').disabled = currentQtyItem.count <= 1;
+      if (navigator.vibrate) navigator.vibrate(60);
+    });
+
+    qtyMinusBtn.addEventListener('click', () => {
+      if (!currentQtyItem || currentQtyItem.count <= 1) return;
+      currentQtyItem.count--;
+      const qtyCountEl = document.getElementById('qtyCount');
+      const qtyTotalEl = document.getElementById('qtyTotalVal');
+      qtyCountEl.textContent = currentQtyItem.count;
+      qtyTotalEl.textContent = '$' + (currentQtyItem.count * currentQtyItem.price) + ' CAD';
+      animateQtyPop(qtyCountEl);
+      animateQtyPop(qtyTotalEl);
+      document.getElementById('qtyMinusBtn').disabled = currentQtyItem.count <= 1;
+      if (navigator.vibrate) navigator.vibrate(60);
+    });
+
+    // Cancel — both the X icon and the Cancel button close the modal
+    document.getElementById('qtyCancelBtn').addEventListener('click', () => {
+      closeQtyModal();
+    });
+    document.getElementById('qtyRealCancelBtn').addEventListener('click', () => {
+      closeQtyModal();
+    });
+
+    /* ── CONFIRM & ADD TO CART ── */
+    qtyConfirmBtn.addEventListener('click', () => {
+      if (!currentQtyItem) return;
+      const item = currentQtyItem;
+      const confirmBtn = qtyConfirmBtn;
+
+      // Animate confirm button to success state
+      confirmBtn.textContent = 'Added!';
+      confirmBtn.classList.add('confirming');
+
+      // Burst gold particles from the confirm button
+      const btnRect = confirmBtn.getBoundingClientRect();
+      const cx = btnRect.left + btnRect.width / 2;
+      const cy = btnRect.top + btnRect.height / 2;
+      for (let i = 0; i < 12; i++) {
+        const p = document.createElement('div');
+        p.className = 'qty-particle';
+        const angle = (i / 12) * Math.PI * 2;
+        const dist = 28 + Math.random() * 20;
+        p.style.left = cx + 'px';
+        p.style.top = cy + 'px';
+        p.style.background = i % 3 === 0 ? 'var(--terra)' : 'var(--gold)';
+        p.style.setProperty('--px', (Math.cos(angle) * dist) + 'px');
+        p.style.setProperty('--py', (Math.sin(angle) * dist) + 'px');
+        p.style.animationDuration = (0.45 + Math.random() * 0.25) + 's';
+        document.body.appendChild(p);
+        setTimeout(() => p.remove(), 800);
+      }
+
+      // Add all quantity units to cart
+      for (let q = 0; q < item.count; q++) {
+        cartItems.push({ name: item.name, price: item.price });
+      }
+      localStorage.setItem('ltk-cart', JSON.stringify(cartItems));
+      updateCartBadge();
+      updateCartDrawerUI();
+
+      // Close the modal after a short delay to show success state
+      setTimeout(() => {
+        closeQtyModal();
+
+        // Find the cart nav button target
+        const cartNavTarget = document.getElementById('navCartBtn');
+
+        // Fire the fly animation from the card image to cart
+        if (item.cardImg && cartNavTarget) {
+          flyToCartGsap(item.cardImg, cartNavTarget);
+        }
+
+        // Reset the slide button so user can add again
+        if (item.actionBtn) {
+          const slideBtn = item.actionBtn;
+          slideBtn.classList.remove('completed');
+          const fill = slideBtn.querySelector('.as-fill');
+          const handle = slideBtn.querySelector('.as-handle');
+          const lbl = slideBtn.querySelector('.as-lbl');
+          if (fill) fill.style.width = '0';
+          if (handle) {
+            handle.style.transition = 'left 0.5s cubic-bezier(0.34,1.56,0.64,1)';
+            handle.style.left = '3px';
+          }
+          if (lbl) lbl.style.opacity = '1';
+          setTimeout(() => { if (handle) handle.style.transition = ''; }, 600);
+        }
+
+        // Reset confirm button text
+        confirmBtn.textContent = 'Add to Cart';
+        confirmBtn.classList.remove('confirming');
+      }, 520);
+    });
+
+    /* ── RESPONSIVE INLINE SLIDERS (PER CARD) ── */
+    function initSlide(el) {
+      const fill = el.querySelector('.as-fill');
+      const handle = el.querySelector('.as-handle');
+      const lbl = el.querySelector('.as-lbl');
+      if (!handle || !fill) return; // Crash prevention for sold out items!
+
+      let sx = 0, cx = 0, smax = 100, activePointerId = null;
+
+      function onPointerMove(e) {
+        if (activePointerId !== null && e.pointerId !== activePointerId) return;
+        e.preventDefault(); // Prevent page scroll while dragging
+        const dx = Math.min(smax, Math.max(0, e.clientX - sx));
+        cx = dx;
+        handle.style.left = (3 + dx) + 'px';
+        fill.style.width = (dx + 16) + 'px';
+        lbl.style.opacity = dx > 30 ? '0' : '1';
+      }
+
+      function onPointerUp(e) {
+        if (e && activePointerId !== null && e.pointerId !== activePointerId) return;
+        
+        window.removeEventListener('pointermove', onPointerMove);
+        window.removeEventListener('pointerup', onPointerUp);
+        window.removeEventListener('pointercancel', onPointerCancel);
+        
+        if (e) {
+          try {
+            handle.releasePointerCapture(e.pointerId);
+          } catch(err) {}
+        }
+        activePointerId = null;
+
+        if(cx >= smax * 0.85) {
+          triggerComplete();
+        } else {
+          resetSlider();
+        }
+      }
+
+      function onPointerCancel(e) {
+        if (e && activePointerId !== null && e.pointerId !== activePointerId) return;
+        
+        window.removeEventListener('pointermove', onPointerMove);
+        window.removeEventListener('pointerup', onPointerUp);
+        window.removeEventListener('pointercancel', onPointerCancel);
+        
+        if (e) {
+          try {
+            handle.releasePointerCapture(e.pointerId);
+          } catch(err) {}
+        }
+        activePointerId = null;
+        resetSlider();
+      }
+
+      function resetSlider() {
+        handle.style.transition = 'left .6s cubic-bezier(0.34, 1.56, 0.64, 1)';
+        fill.style.transition = 'width .6s cubic-bezier(0.34, 1.56, 0.64, 1)';
+        handle.style.left = '3px';
+        fill.style.width = '0';
+        lbl.style.opacity = '1';
+        setTimeout(() => { handle.style.transition = ''; fill.style.transition = ''; }, 600);
+        cx = 0;
+      }
+
+      function triggerComplete() {
+        if (el.classList.contains('completed')) return;
+        el.classList.add('completed');
+        const cardImg = el.closest('.dcard').querySelector('.dcard-img-el');
+        const name = el.getAttribute('data-name');
+        const price = parseFloat(el.getAttribute('data-price'));
+        const desc = el.closest('.dcard').querySelector('.dcard-desc').textContent;
+        
+        openQtyModal(name, price, desc, cardImg, el);
+      }
+
+      // Add a fallback click listener to treat it like a regular button if tapped
+      el.addEventListener('click', (e) => {
+        if(el.classList.contains('completed')) return;
+        if(cx < 10) {
+          smax = el.offsetWidth - handle.offsetWidth - 6;
+          handle.style.transition = 'left .5s cubic-bezier(0.34, 1.56, 0.64, 1)';
+          fill.style.transition = 'width .5s cubic-bezier(0.34, 1.56, 0.64, 1)';
+          handle.style.left = (3 + smax) + 'px';
+          fill.style.width = (16 + smax) + 'px';
+          lbl.style.opacity = '0';
+          setTimeout(() => {
+            triggerComplete();
+          }, 450);
+        }
+      });
+
+      handle.addEventListener('pointerdown', e => {
+        if(el.classList.contains('completed')) return;
+        sx = e.clientX;
+        smax = el.offsetWidth - handle.offsetWidth - 6;
+        activePointerId = e.pointerId;
+        try {
+          handle.setPointerCapture(e.pointerId);
+        } catch(err) {}
+        
+        window.addEventListener('pointermove', onPointerMove, { passive: false });
+        window.addEventListener('pointerup', onPointerUp);
+        window.addEventListener('pointercancel', onPointerCancel);
+        
+        e.preventDefault();
+      });
+    }
+    document.querySelectorAll('.add-slide').forEach(initSlide);
+
+    /* ── CHECKOUT BUTTON ── */
+    const ccBtn = document.getElementById('ccBtn');
+
+    ccBtn.addEventListener('click', () => {
+      if (ccBtn.classList.contains('completed')) return;
+      if (!isUserAuthenticated()) {
+        openAuthModal(() => {
+          performCheckout();
+        });
+        return;
+      }
+      performCheckout();
+    });
+
+
+
+    function performCheckout() {
+      handleSlideSubmit(ccBtn, () => {
+        const orderText = cartItems.map(item => `🍛 ${item.name} ($${item.price} CAD)`).join('\n');
+        const totalPrice = cartItems.reduce((acc, item) => acc + item.price, 0);
+        const whatsappUrl = `https://wa.me/16475302359?text=${encodeURIComponent(
+          `Hi Lasgidi Tingz Kitchen, I'd like to order:\n\n${orderText}\n\nTotal Price: $${totalPrice} CAD\n\nThank you!`
+        )}`;
+        setTimeout(() => {
+          window.open(whatsappUrl, '_blank');
+          cartItems = [];
+          localStorage.setItem('ltk-cart', JSON.stringify(cartItems));
+          updateCartDrawerUI();
+          closeCartDrawer();
+          document.getElementById('modalOverlay').classList.add('show');
+          ccBtn.classList.remove('completed', 'success');
+        }, 1000);
+      });
+    }
+
+    /* ── SCROLL TO SPECIALS ── */
+    let preloaderFinished = false;
+    function finishPreloader() {
+      if (preloaderFinished) return;
+      preloaderFinished = true;
+      
+      const preloader = document.getElementById('preloader');
+      const preloaderLogoEl = document.getElementById('preloader-logo');
+      const targetLogo = document.querySelector('.nav-logo-badge');
+      
+      function handlePostLoad() {
+        try {
+          const urlParams = new URLSearchParams(window.location.search);
+          if(urlParams.get('special') === '1') {
+            const menuNav = document.getElementById('menuNav');
+            if (menuNav) menuNav.scrollIntoView({ behavior: 'smooth' });
+            setTimeout(() => {
+              if (typeof syncCategoryActive === 'function') syncCategoryActive('specials');
+            }, 500);
+          }
+        } catch(e) {
+          console.error("Error in handlePostLoad:", e);
+        }
+      }
+
+      try {
+        if (preloader && preloaderLogoEl && targetLogo && typeof gsap !== 'undefined') {
+          // Kill the loop spinner animation if it exists
+          if (preloaderAnim && typeof preloaderAnim.kill === 'function') {
+            preloaderAnim.kill();
+          }
+          
+          // Temporarily hide the destination logo
+          targetLogo.style.opacity = '0';
+          
+          // Calculate the FLIP transform
+          const srcRect = preloaderLogoEl.getBoundingClientRect();
+          const destRect = targetLogo.getBoundingClientRect();
+          
+          const deltaX = destRect.left + destRect.width/2 - (srcRect.left + srcRect.width/2);
+          const deltaY = destRect.top + destRect.height/2 - (srcRect.top + srcRect.height/2);
+          const scale = destRect.width / srcRect.width;
+          
+          // Animate flying logo to header spot
+          gsap.to(preloaderLogoEl, {
+            x: deltaX,
+            y: deltaY,
+            scale: scale,
+            duration: 1.1,
+            ease: 'power3.inOut',
+            onComplete: () => {
+              // Swap to destination static logo
+              targetLogo.style.opacity = '1';
+              
+              // Fade out preloader overlay screen
+              gsap.to(preloader, {
+                opacity: 0,
+                duration: 0.6,
+                ease: 'power2.inOut',
+                onComplete: () => {
+                  if (preloader) preloader.remove();
+                  // Play cover entrance animations smoothly
+                  if (typeof startCoverEntrance === 'function') startCoverEntrance();
+                  handlePostLoad();
+                }
+              });
+            }
+          });
+        } else {
+          if (preloader) {
+            preloader.style.transition = 'opacity 0.6s ease';
+            preloader.style.opacity = '0';
+            setTimeout(() => {
+              if (preloader) preloader.remove();
+            }, 600);
+          }
+          if (targetLogo) targetLogo.style.opacity = '1';
+          if (typeof startCoverEntrance === 'function') startCoverEntrance();
+          handlePostLoad();
+        }
+      } catch (err) {
+        console.error("Error in finishPreloader in menu:", err);
+        if (preloader) {
+          try { preloader.remove(); } catch(e){}
+        }
+        if (targetLogo) targetLogo.style.opacity = '1';
+        if (typeof startCoverEntrance === 'function') {
+          try { startCoverEntrance(); } catch(e){}
+        }
+        handlePostLoad();
+      }
+    }
+
+    // Maximum 3 seconds loading timeout fallback
+    const preloaderTimeout = setTimeout(finishPreloader, 3000);
+
+    // Run safe page-load setup
+    function runPageLoadSetup() {
+      try {
+        loadCartFromStorage();
+      } catch(e) { console.error(e); }
+      try {
+        updateAuthWidget();
+      } catch(e) { console.error(e); }
+      clearTimeout(preloaderTimeout);
+      finishPreloader();
+    }
+
+    // Check query params for specials direct navigation and run preloader on window load or immediately if ready
+    if (document.readyState === 'complete') {
+      runPageLoadSetup();
+    } else {
+      window.addEventListener('load', runPageLoadSetup);
+    }
+
+    window.addEventListener('storage', (e) => {
+      if (e.key === 'ltk-cart') {
+        loadCartFromStorage();
+        if (typeof updateCartDrawerUI === 'function') {
+          updateCartDrawerUI();
+        }
+      }
+    });
+
+    /* ── GSAP ENTRANCES ── */
+    gsap.registerPlugin(ScrollTrigger);
+    
+    // Cover Entrance
+    let cvTl;
+    function startCoverEntrance() {
+      cvTl = gsap.timeline();
+      cvTl.from('.cover-badge', { scale: 0.8, opacity: 0, duration: 1.2, ease: 'back.out(1.5)' })
+          .from('.cover-title', { y: 40, opacity: 0, duration: 0.8, ease: 'power3.out' }, '-=.6')
+          .from('.cover-sub', { y: 20, opacity: 0, duration: 0.6, ease: 'power3.out' }, '-=.4')
+          .from('.cover-desc', { y: 20, opacity: 0, duration: 0.7, ease: 'power3.out' }, '-=.5')
+          .from('.scroll-down-btn', { scale: 0.9, opacity: 0, duration: 0.6, ease: 'power2.out' }, '-=.4');
+    }
+
+    // Section header and grid entrances
+    gsap.from('.sticky-menu-nav', {
+      opacity: 0, y: -20, duration: 0.8, ease: 'power2.out',
+      scrollTrigger: { trigger: '#menuNav', start: 'top 95%' }
+    });
+    
+    gsap.from('.dcard', {
+      y: 45, opacity: 0, scale: 0.97, duration: 0.8, stagger: 0.08, ease: 'power3.out',
+      scrollTrigger: { trigger: '#dishGrid', start: 'top 85%' }
+    });
+
+    // ─── FLOATING NAV ↔ SEARCH BAR: SHARED-ELEMENT MORPH ───
+    // Uses a single persistent phantom element for a true FLIP-style transition
+    // instead of creating/destroying DOM clones (which caused visual popping).
+    (function initSearchMorph() {
+      const searchContainer = document.querySelector('.search-container');
+      const airbnbSearch = document.querySelector('.airbnb-search');
+      const navSearchItem = document.getElementById('navSearchItem');
+      const navSearchBtn = document.getElementById('navSearchBtn');
+
+      if (!searchContainer || !airbnbSearch || !navSearchItem || !navSearchBtn || typeof gsap === 'undefined') return;
+
+      let morphState = 'bar'; // 'bar' = page search bar visible, 'icon' = floating nav icon visible
+      let morphBusy = false;
+
+      // ── Create persistent phantom element ──
+      const phantom = document.createElement('div');
+      phantom.id = 'searchMorphPhantom';
+      phantom.style.cssText = 'position:fixed;z-index:10000;pointer-events:none;border-radius:100px;overflow:hidden;display:flex;align-items:center;opacity:0;visibility:hidden;will-change:transform,width,height,top,left,border-radius,opacity;';
+      phantom.innerHTML = '<span id="phantomText" style="flex:1;padding-left:16px;font-size:0.88rem;color:var(--txt-d);white-space:nowrap;overflow:hidden;font-family:Inter,sans-serif;opacity:1;will-change:opacity,width,padding;">Search specials, catering trays, zobo...</span><div id="phantomIcon" style="width:36px;height:36px;min-width:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-right:4px;will-change:background,color,margin;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div>';
+      document.body.appendChild(phantom);
+
+      const phantomText = document.getElementById('phantomText');
+      const phantomIcon = document.getElementById('phantomIcon');
+
+      function morphTo(direction) {
+        if (morphBusy) return;
+        if (direction === 'toIcon' && morphState !== 'bar') return;
+        if (direction === 'toBar' && morphState !== 'icon') return;
+
+        morphBusy = true;
+        const prefersRM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const dur = prefersRM ? 0 : 0.5;
+
+        // Clean up any old morph clones from previous implementation
+        document.querySelectorAll('.search-morph-clone').forEach(el => el.remove());
+
+        if (direction === 'toIcon') {
+          morphState = 'icon';
+
+          const srcRect = airbnbSearch.getBoundingClientRect();
+          const srcCS = window.getComputedStyle(airbnbSearch);
+
+          navSearchItem.style.display = 'block';
+          navSearchItem.style.width = '36px';
+          navSearchItem.style.opacity = '0';
+          navSearchItem.style.overflow = 'hidden';
+          const destRect = navSearchBtn.getBoundingClientRect();
+
+          gsap.set(phantom, {
+            top: srcRect.top, left: srcRect.left,
+            width: srcRect.width, height: srcRect.height,
+            borderRadius: '100px', opacity: 1, visibility: 'visible'
+          });
+          phantom.style.background = srcCS.backgroundColor || 'rgba(9,11,9,0.85)';
+          phantom.style.border = srcCS.border || '1.5px solid rgba(255,255,255,0.08)';
+          phantom.style.boxShadow = srcCS.boxShadow || '';
+
+          gsap.set(phantomText, { opacity: 1, width: 'auto', paddingLeft: 16 });
+          gsap.set(phantomIcon, { backgroundColor: 'var(--gold)', color: '#000', marginRight: 4 });
+
+          airbnbSearch.style.visibility = 'hidden';
+
+          const tl = gsap.timeline({
+            defaults: { ease: 'power3.inOut', duration: dur },
+            onComplete: () => {
+              gsap.set(navSearchItem, { opacity: 1, width: '36px', display: 'block', overflow: 'visible' });
+              gsap.set(phantom, { opacity: 0, visibility: 'hidden' });
+              morphBusy = false;
+            }
+          });
+
+          tl.to(phantomText, { opacity: 0, width: 0, paddingLeft: 0, duration: dur * 0.55, ease: 'power2.in' }, 0);
+          tl.to(phantomIcon, { backgroundColor: 'transparent', color: 'var(--gold)', marginRight: 0, duration: dur * 0.7 }, 0);
+          tl.to(phantom, { top: destRect.top, left: destRect.left, width: destRect.width, height: destRect.height, borderRadius: '50%', duration: dur }, 0);
+          tl.to(phantom, { boxShadow: 'none', duration: dur * 0.5 }, dur * 0.3);
+
+        } else {
+          morphState = 'bar';
+
+          const srcRect = navSearchBtn.getBoundingClientRect();
+          const navCS = window.getComputedStyle(navSearchBtn);
+
+          airbnbSearch.style.visibility = 'hidden';
+          airbnbSearch.style.opacity = '0';
+          const destRect = airbnbSearch.getBoundingClientRect();
+          const destCS = window.getComputedStyle(airbnbSearch);
+
+          gsap.set(phantom, {
+            top: srcRect.top, left: srcRect.left,
+            width: srcRect.width, height: srcRect.height,
+            borderRadius: '50%', opacity: 1, visibility: 'visible'
+          });
+          phantom.style.background = navCS.backgroundColor || 'rgba(255,255,255,0.06)';
+          phantom.style.border = navCS.border || '1px solid rgba(255,255,255,0.12)';
+          phantom.style.boxShadow = 'none';
+
+          gsap.set(phantomText, { opacity: 0, width: 0, paddingLeft: 0 });
+          gsap.set(phantomIcon, { backgroundColor: 'transparent', color: 'var(--gold)', marginRight: 0 });
+
+          gsap.set(navSearchItem, { opacity: 0 });
+
+          const tl = gsap.timeline({
+            defaults: { ease: 'power3.inOut', duration: dur },
+            onComplete: () => {
+              airbnbSearch.style.visibility = 'visible';
+              airbnbSearch.style.opacity = '1';
+              navSearchItem.style.display = 'none';
+              navSearchItem.style.opacity = '0';
+              gsap.set(phantom, { opacity: 0, visibility: 'hidden' });
+              morphBusy = false;
+            }
+          });
+
+          tl.to(phantom, { top: destRect.top, left: destRect.left, width: destRect.width, height: destRect.height, borderRadius: '100px', duration: dur }, 0);
+          tl.to(phantom, { boxShadow: destCS.boxShadow || '0 10px 30px rgba(0,0,0,0.3)', duration: dur * 0.5 }, dur * 0.3);
+          tl.to(phantomText, { opacity: 1, width: 'auto', paddingLeft: 16, duration: dur * 0.5, ease: 'power2.out' }, dur * 0.45);
+          tl.to(phantomIcon, { backgroundColor: 'var(--gold)', color: '#000', marginRight: 4, duration: dur * 0.5 }, dur * 0.3);
+        }
+      }
+
+      // ── Click floating search icon → scroll back to search bar ──
+      navSearchBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        const searchInput = document.getElementById('menuSearch');
+        if (searchInput) {
+          searchInput.focus();
+          const val = searchInput.value;
+          searchInput.value = '';
+          searchInput.value = val;
+        }
+        const target = document.getElementById('secTitle');
+        if (target) {
+          target.scrollIntoView({
+            behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+            block: 'center'
+          });
+        }
+      });
+
+      // ── ScrollTrigger: morph at the right scroll position ──
+      ScrollTrigger.matchMedia({
+        '(min-width: 768px)': function() {
+          ScrollTrigger.create({
+            trigger: searchContainer,
+            start: 'top top+=80',
+            onEnter: () => morphTo('toIcon'),
+            onLeaveBack: () => morphTo('toBar')
+          });
+        },
+        '(max-width: 767px)': function() {
+          ScrollTrigger.create({
+            trigger: searchContainer,
+            start: 'bottom bottom-=80',
+            onEnter: () => morphTo('toIcon'),
+            onLeaveBack: () => morphTo('toBar')
+          });
+        }
+      });
+    })();
+  </script>
+
+  <!-- Disclaimer Mobile Accordion Logic -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('.disc-item').forEach(item => {
+        const header = item.querySelector('.disc-header');
+        if (header) {
+          header.addEventListener('click', (e) => {
+            if (window.innerWidth < 768) {
+              e.preventDefault();
+              const isActive = item.classList.contains('active');
+              
+              // Close other items for single active accordion style
+              document.querySelectorAll('.disc-item').forEach(otherItem => {
+                otherItem.classList.remove('active');
+                const otherHeader = otherItem.querySelector('.disc-header');
+                if (otherHeader) otherHeader.setAttribute('aria-expanded', 'false');
+              });
+              
+              if (!isActive) {
+                item.classList.add('active');
+                header.setAttribute('aria-expanded', 'true');
+              }
+            }
+          });
+        }
+      });
+    });
+  </script>
+
+    <!-- Auth Widget -->
+  <script>
+    window.LTK_AUTH_URL = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
+      ? 'http://localhost:3001'
+      : 'https://auth.' + window.location.hostname;
+  </script>
+  <script src="auth-widget.js"></script>
+
+  <!-- React Bundle & Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      corePlugins: { preflight: false },
+      theme: {
+        extend: {
+          colors: {
+            background: '#0a0d0a',
+            foreground: '#f3f4f6',
+            primary: '#d4a520',
+          }
+        }
+      }
+    }
+  </script>
+  <script src="react-bundle.js"></script>
+</body>
+</html>
