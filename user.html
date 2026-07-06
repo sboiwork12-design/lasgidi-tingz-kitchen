@@ -126,21 +126,27 @@
 
   </style>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
 </head>
 <body>
   <script>
-    // Strict client-side route guard: check if user is logged in
-    (function() {
-      fetch('/auth/session/me', { credentials: 'include' })
-        .then(res => {
-          if (res.status === 401 || res.status === 403) {
-            // Not authenticated, redirect to home page and trigger login modal
-            window.location.href = 'index.html?trigger_login=1';
-          }
-        })
-        .catch(() => {
-          document.body.innerHTML = '<div style="display:flex;align-items:center;justify-content:center;height:100vh;background:#111111;color:#D4A520;font-family:monospace;text-transform:uppercase;letter-spacing:0.1em;font-size:1.5rem;">System Error // Offline</div>';
-        });
+    // Strict client-side route guard: check if user is logged in using Supabase
+    (async function() {
+      if (!window.supabase || !window.SUPABASE_URL || !window.SUPABASE_ANON_KEY) {
+        document.body.innerHTML = '<div style="display:flex;align-items:center;justify-content:center;height:100vh;background:#111111;color:#D4A520;font-family:monospace;text-transform:uppercase;letter-spacing:0.1em;font-size:1.5rem;">System Error // Config Missing</div>';
+        return;
+      }
+      try {
+        const client = window.supabase.createClient(window.SUPABASE_URL, window.SUPABASE_ANON_KEY);
+        const { data: { session } } = await client.auth.getSession();
+        if (!session || !session.user) {
+          window.location.href = 'index.html?trigger_login=1';
+          return;
+        }
+      } catch (e) {
+        window.location.href = 'index.html?trigger_login=1';
+      }
     })();
   </script>
 

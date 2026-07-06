@@ -5,8 +5,9 @@ import {
   ChevronLeft, ChevronRight, CheckCircle2, Clock, Map, CreditCard, Lock
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { supabase } from "@/lib/supabase";
 
-type Tab = "cart" | "orders" | "reservations" | "addresses" | "settings";
+type Tab = "cart" | "orders" | "reservations" | "addresses" | "settings" | "favourites";
 
 interface CartItem {
   name: string;
@@ -76,6 +77,7 @@ export function UserDashboard() {
   const [orders, setOrders] = React.useState<Order[]>([]);
   const [reservations, setReservations] = React.useState<Reservation[]>([]);
   const [addresses, setAddresses] = React.useState<Address[]>([]);
+  const [favourites, setFavourites] = React.useState<string[]>([]);
   
   // Profile settings state
   const [profile, setProfile] = React.useState({
@@ -132,56 +134,102 @@ export function UserDashboard() {
     try {
       loadCart();
 
-      // Resolve menu list to match cart item names to IDs
-      const menuRes = await fetch("/api/menu");
-      if (menuRes.ok) {
-        const menuData = await menuRes.json();
-        setMenuItems(menuData);
-      }
+      // 1. Fetch menu from Supabase
+      const { data: menuData, error: menuErr } = await supabase.from("menu").select("*");
+      if (menuErr) throw menuErr;
+      setMenuItems((menuData || []).map(m => ({
+        id: m.id,
+        name: m.name,
+        price: Number(m.price)
+      })));
 
-      // Fetch user profile session
-      const meRes = await fetch("/auth/session/me");
-      if (meRes.ok) {
-        const meData = await meRes.json();
-        const userObj = meData.user || meData;
-        setProfile({
-          firstName: userObj.first_name || userObj.firstName || "",
-          lastName: userObj.last_name || userObj.lastName || "",
-          avatarUrl: userObj.avatar_url || userObj.avatarUrl || "",
-          email: userObj.email || ""
-        });
-        
-        // Populate reservation name/email default
-        setNewRes(prev => ({
-          ...prev,
-          name: (userObj.first_name || "") + " " + (userObj.last_name || ""),
-          email: userObj.email || ""
-        }));
-      }
+      // 2. Fetch User Profile Session
+      const { data: { session }, error: sessionErr } = await supabase.auth.getSession();
+      if (sessionErr) throw sessionErr;
+      if (!session || !session.user) throw new Error("No active session");
 
-      // Fetch orders
-      const ordersRes = await fetch("/api/orders/me");
-      if (ordersRes.ok) {
-        const ordersData = await ordersRes.json();
-        setOrders(ordersData);
-      }
+      const { data: profileData, error: profileErr } = await supabase
+        .from("profiles")
+        .select("*")
+        .eq("id", session.user.id)
+        .single();
+      
+      const userObj = profileData || {};
+      setProfile({
+        firstName: userObj.first_name || "",
+        lastName: userObj.last_name || "",
+        avatarUrl: userObj.avatar_url || "",
+        email: session.user.email || ""
+      });
+      
+      // Populate reservation name/email default
+      setNewRes(prev => ({
+        ...prev,
+        name: `${userObj.first_name || ""} ${userObj.last_name || ""}`.trim(),
+        email: session.user.email || ""
+      }));
 
-      // Fetch reservations
-      const resRes = await fetch("/api/reservations/me");
-      if (resRes.ok) {
-        const resData = await resRes.json();
-        setReservations(resData);
-      }
+      // 3. Fetch Orders
+      const { data: ordersData, error: ordersErr } = await supabase
+        .from("orders")
+        .select("*, order_items(*)")
+        .eq("user_id", session.user.id)
+        .order("created_at", { ascending: false });
+      if (ordersErr) throw ordersErr;
 
-      // Fetch saved addresses
-      const addrRes = await fetch("/api/addresses");
-      if (addrRes.ok) {
-        const addrData = await addrRes.json();
-        setAddresses(addrData);
-      }
+      const mappedOrders: Order[] = (ordersData || []).map(o => ({
+        id: o.id,
+        user_id: o.user_id || "",
+        status: o.status || "pending",
+        total_amount: Number(o.total || 0),
+        notes: o.notes || null,
+        created_at: o.created_at,
+        items: (o.order_items || []).map((oi: any) => ({
+          id: oi.id,
+          menu_id: oi.id,
+          menu_name: oi.menu_name || "",
+          quantity: Number(oi.quantity || 1),
+          price_at_sale: Number(oi.price || 0)
+        }))
+      }));
+      setOrders(mappedOrders);
 
-    } catch (err) {
-      setError("Failed to sync customer profile metrics.");
+      // 4. Fetch Reservations
+      const { data: resData, error: resErr } = await supabase
+        .from("reservations")
+        .select("*")
+        .eq("user_id", session.user.id)
+        .order("created_at", { ascending: false });
+      if (resErr) throw resErr;
+      setReservations(resData || []);
+
+      // 5. Fetch Saved Addresses
+      const { data: addrData, error: addrErr } = await supabase
+        .from("addresses")
+        .select("*")
+        .eq("user_id", session.user.id)
+        .order("created_at", { ascending: false });
+      if (addrErr) throw addrErr;
+      setAddresses((addrData || []).map(a => ({
+        id: a.id,
+        address_line1: a.address_line1,
+        address_line2: a.address_line2 || null,
+        city: a.city,
+        state_province: a.state_province,
+        postal_code: a.postal_code,
+        country: a.country,
+        is_default: a.is_default ? 1 : 0
+      })));
+
+      // 6. Fetch Favourites
+      const { data: favData } = await supabase
+        .from("favourites")
+        .select("menu_name")
+        .eq("user_id", session.user.id);
+      setFavourites((favData || []).map(f => f.menu_name));
+
+    } catch (err: any) {
+      setError(err.message || "Failed to sync customer profile metrics.");
     } finally {
       setLoading(false);
     }
@@ -190,6 +238,35 @@ export function UserDashboard() {
   React.useEffect(() => {
     fetchData();
   }, []);
+
+  const handleToggleFavourite = async (menuName: string) => {
+    try {
+      const { data: { session } } = await supabase.auth.getSession();
+      if (!session || !session.user) return;
+      
+      const isFav = favourites.includes(menuName);
+      if (isFav) {
+        const { error } = await supabase
+          .from("favourites")
+          .delete()
+          .eq("user_id", session.user.id)
+          .eq("menu_name", menuName);
+        if (error) throw error;
+        setFavourites(favourites.filter(f => f !== menuName));
+      } else {
+        const { error } = await supabase
+          .from("favourites")
+          .insert({
+            user_id: session.user.id,
+            menu_name: menuName
+          });
+        if (error) throw error;
+        setFavourites([...favourites, menuName]);
+      }
+    } catch (err: any) {
+      alert("Error toggling favourite: " + err.message);
+    }
+  };
 
   // Group cart items to compute sums
   const groupedCart: GroupedCartItem[] = React.useMemo(() => {
@@ -247,54 +324,74 @@ export function UserDashboard() {
   const handleCheckout = async () => {
     if (groupedCart.length === 0) return;
 
-    // Check if any cart items are unresolved
-    const missingIds = groupedCart.filter(item => !item.menuId);
-    if (missingIds.length > 0) {
-      alert(`Cannot checkout: MenuItem ID for "${missingIds[0].name}" could not be resolved.`);
-      return;
-    }
-
-    const payload = {
-      items: groupedCart.map(item => ({
-        menuId: item.menuId,
-        quantity: item.quantity
-      })),
-      totalAmount: cartTotal,
-      notes: orderNotes
-    };
-
     try {
-      const res = await fetch("/api/orders", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload)
-      });
+      const { data: { session } } = await supabase.auth.getSession();
+      if (!session || !session.user) throw new Error("No active session");
 
-      if (res.ok) {
-        // Clear local storage
-        localStorage.setItem("ltk-cart", "[]");
-        setCart([]);
-        setOrderNotes("");
-        setCheckoutSuccess(true);
-        
-        // Refresh orders list
-        const ordersRes = await fetch("/api/orders/me");
-        if (ordersRes.ok) {
-          const ordersData = await ordersRes.json();
-          setOrders(ordersData);
-        }
+      // 1. Insert order
+      const { data: order, error: orderErr } = await supabase
+        .from("orders")
+        .insert({
+          user_id: session.user.id,
+          total: cartTotal,
+          notes: orderNotes,
+          payment_method: 'card',
+          status: 'pending'
+        })
+        .select()
+        .single();
+      
+      if (orderErr) throw orderErr;
 
-        // Update badges
-        const badges = document.querySelectorAll('#cartCountBadge');
-        badges.forEach(b => b.textContent = "0");
+      // 2. Insert items
+      const itemsPayload = groupedCart.map(item => ({
+        order_id: order.id,
+        menu_name: item.name,
+        quantity: item.quantity,
+        price: item.price,
+        subtotal: item.price * item.quantity
+      }));
 
-        setTimeout(() => setCheckoutSuccess(false), 5000);
-      } else {
-        const d = await res.json();
-        alert(d.error || "Failed to submit checkout request.");
-      }
-    } catch (err) {
-      alert("Error placing order.");
+      const { error: itemsErr } = await supabase.from("order_items").insert(itemsPayload);
+      if (itemsErr) throw itemsErr;
+
+      // Clear local storage
+      localStorage.setItem("ltk-cart", "[]");
+      setCart([]);
+      setOrderNotes("");
+      setCheckoutSuccess(true);
+      
+      // Refresh orders list
+      const { data: ordersData } = await supabase
+        .from("orders")
+        .select("*, order_items(*)")
+        .eq("user_id", session.user.id)
+        .order("created_at", { ascending: false });
+
+      const mappedOrders: Order[] = (ordersData || []).map(o => ({
+        id: o.id,
+        user_id: o.user_id || "",
+        status: o.status || "pending",
+        total_amount: Number(o.total || 0),
+        notes: o.notes || null,
+        created_at: o.created_at,
+        items: (o.order_items || []).map((oi: any) => ({
+          id: oi.id,
+          menu_id: oi.id,
+          menu_name: oi.menu_name || "",
+          quantity: Number(oi.quantity || 1),
+          price_at_sale: Number(oi.price || 0)
+        }))
+      }));
+      setOrders(mappedOrders);
+
+      // Update badges
+      const badges = document.querySelectorAll('#cartCountBadge');
+      badges.forEach(b => b.textContent = "0");
+
+      setTimeout(() => setCheckoutSuccess(false), 5000);
+    } catch (err: any) {
+      alert("Error placing order: " + err.message);
     }
   };
 
@@ -306,34 +403,28 @@ export function UserDashboard() {
       return;
     }
 
-    const datetime = `${newRes.date}T${newRes.time}:00`;
-    const payload = {
-      name: newRes.name,
-      email: newRes.email,
-      phone: newRes.phone,
-      reservation_time: datetime,
-      guest_count: parseInt(newRes.guests, 10),
-      special_requests: newRes.notes
-    };
-
     try {
-      const res = await fetch("/api/reservations", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload)
-      });
+      const { data: { session } } = await supabase.auth.getSession();
+      const datetime = `${newRes.date}T${newRes.time}:00`;
 
-      if (res.ok) {
-        const created = await res.json();
-        setReservations([created, ...reservations]);
-        setNewRes(prev => ({ ...prev, date: "", time: "", notes: "", phone: "" }));
-        alert("Reservation scheduled successfully!");
-      } else {
-        const d = await res.json();
-        alert(d.error || "Failed to make reservation.");
-      }
-    } catch (err) {
-      alert("Error booking reservation.");
+      const { data, error } = await supabase.from("reservations").insert({
+        user_id: session?.user?.id || null,
+        name: newRes.name,
+        email: newRes.email,
+        phone: newRes.phone || null,
+        reservation_time: datetime,
+        guest_count: parseInt(newRes.guests, 10),
+        special_requests: newRes.notes || null,
+        status: 'upcoming'
+      }).select().single();
+
+      if (error) throw error;
+
+      setReservations([data, ...reservations]);
+      setNewRes(prev => ({ ...prev, date: "", time: "", notes: "", phone: "" }));
+      alert("Reservation scheduled successfully!");
+    } catch (err: any) {
+      alert("Error booking reservation: " + err.message);
     }
   };
 
@@ -341,19 +432,11 @@ export function UserDashboard() {
   const handleCancelReservation = async (resId: string) => {
     if (!confirm("Are you sure you want to cancel this table booking?")) return;
     try {
-      const res = await fetch(`/api/reservations/${resId}`, {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ status: "cancelled" })
-      });
-      if (res.ok) {
-        setReservations(reservations.map(r => r.id === resId ? { ...r, status: "cancelled" } : r));
-      } else {
-        const d = await res.json();
-        alert(d.error || "Failed to cancel reservation.");
-      }
-    } catch (err) {
-      alert("Error cancelling reservation.");
+      const { error } = await supabase.from("reservations").update({ status: "cancelled" }).eq("id", resId);
+      if (error) throw error;
+      setReservations(reservations.map(r => r.id === resId ? { ...r, status: "cancelled" } : r));
+    } catch (err: any) {
+      alert("Error cancelling reservation: " + err.message);
     }
   };
 
@@ -366,30 +449,49 @@ export function UserDashboard() {
     }
 
     try {
-      const res = await fetch("/api/addresses", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(newAddress)
-      });
+      const { data: { session } } = await supabase.auth.getSession();
+      if (!session || !session.user) throw new Error("No active session");
 
-      if (res.ok) {
-        const created = await res.json();
-        setAddresses([created, ...addresses.map(a => newAddress.isDefault ? { ...a, is_default: 0 } : a)]);
-        setNewAddress({
-          addressLine1: "",
-          addressLine2: "",
-          city: "",
-          stateProvince: "",
-          postalCode: "",
-          country: "Canada",
-          isDefault: false
-        });
-      } else {
-        const d = await res.json();
-        alert(d.error || "Failed to save address.");
+      if (newAddress.isDefault) {
+        await supabase.from("addresses").update({ is_default: false }).eq("user_id", session.user.id);
       }
-    } catch (err) {
-      alert("Error saving address.");
+
+      const { data, error } = await supabase.from("addresses").insert({
+        user_id: session.user.id,
+        address_line1: newAddress.addressLine1,
+        address_line2: newAddress.addressLine2 || null,
+        city: newAddress.city,
+        state_province: newAddress.stateProvince,
+        postal_code: newAddress.postalCode,
+        country: newAddress.country,
+        is_default: newAddress.isDefault
+      }).select().single();
+
+      if (error) throw error;
+
+      const created: Address = {
+        id: data.id,
+        address_line1: data.address_line1,
+        address_line2: data.address_line2 || null,
+        city: data.city,
+        state_province: data.state_province,
+        postal_code: data.postal_code,
+        country: data.country,
+        is_default: data.is_default ? 1 : 0
+      };
+
+      setAddresses([created, ...addresses.map(a => newAddress.isDefault ? { ...a, is_default: 0 } : a)]);
+      setNewAddress({
+        addressLine1: "",
+        addressLine2: "",
+        city: "",
+        stateProvince: "",
+        postalCode: "",
+        country: "Canada",
+        isDefault: false
+      });
+    } catch (err: any) {
+      alert("Error saving address: " + err.message);
     }
   };
 
@@ -397,24 +499,19 @@ export function UserDashboard() {
   const handleUpdateProfile = async (e: React.FormEvent) => {
     e.preventDefault();
     try {
-      const res = await fetch("/api/profile", {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          firstName: profile.firstName,
-          lastName: profile.lastName,
-          avatarUrl: profile.avatarUrl
-        })
-      });
+      const { data: { session } } = await supabase.auth.getSession();
+      if (!session || !session.user) throw new Error("No active session");
 
-      if (res.ok) {
-        alert("Profile details updated successfully!");
-      } else {
-        const d = await res.json();
-        alert(d.error || "Failed to update profile.");
-      }
-    } catch (err) {
-      alert("Error updating profile.");
+      const { error } = await supabase.from("profiles").update({
+        first_name: profile.firstName,
+        last_name: profile.lastName,
+        avatar_url: profile.avatarUrl
+      }).eq("id", session.user.id);
+
+      if (error) throw error;
+      alert("Profile details updated successfully!");
+    } catch (err: any) {
+      alert("Error updating profile: " + err.message);
     }
   };
 
@@ -427,24 +524,15 @@ export function UserDashboard() {
     }
 
     try {
-      const res = await fetch("/api/profile/password", {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          currentPassword: passwordState.currentPassword,
-          newPassword: passwordState.newPassword
-        })
+      const { error } = await supabase.auth.updateUser({
+        password: passwordState.newPassword
       });
 
-      if (res.ok) {
-        setPasswordState({ currentPassword: "", newPassword: "", confirmPassword: "" });
-        alert("Password updated successfully!");
-      } else {
-        const d = await res.json();
-        alert(d.error || "Failed to update password.");
-      }
-    } catch (err) {
-      alert("Error updating password.");
+      if (error) throw error;
+      setPasswordState({ currentPassword: "", newPassword: "", confirmPassword: "" });
+      alert("Password updated successfully!");
+    } catch (err: any) {
+      alert("Error updating password: " + err.message);
     }
   };
 
@@ -468,7 +556,8 @@ export function UserDashboard() {
               { id: "orders", label: "02 // Order Archive" },
               { id: "reservations", label: "03 // Table Bookings" },
               { id: "addresses", label: "04 // Saved Addresses" },
-              { id: "settings", label: "05 // Settings" },
+              { id: "favourites", label: "05 // Saved Favourites" },
+              { id: "settings", label: "06 // Settings" },
             ].map((tab) => (
               <button
                 key={tab.id}
@@ -985,6 +1074,47 @@ export function UserDashboard() {
                     )}
                   </div>
                 </div>
+              )}
+
+              {/* FAVOURITES TAB */}
+              {activeTab === "favourites" && (
+                <section className="space-y-6">
+                  <div>
+                    <h1 className="font-sans font-[900] text-[2.5rem] tracking-[-0.04em] uppercase border-b border-[#222] pb-4 mb-8 text-white">
+                      Saved_Favourites
+                    </h1>
+                    <p className="text-xs text-[#888] uppercase tracking-wider mb-6">
+                      Toggle favourites for dishes on the menu
+                    </p>
+                  </div>
+                  
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    {menuItems.map(item => {
+                      const isFav = favourites.includes(item.name);
+                      return (
+                        <div 
+                          key={item.id} 
+                          className="border border-[#222] p-6 bg-[rgba(0,0,0,0.2)] flex justify-between items-center hover:border-[#D4A520] transition-colors"
+                        >
+                          <div>
+                            <div className="font-sans font-bold text-lg text-white">{item.name}</div>
+                          </div>
+                          <button 
+                            onClick={() => handleToggleFavourite(item.name)}
+                            className={cn(
+                              "px-4 py-2 border text-xs font-bold uppercase transition-all tracking-wider",
+                              isFav 
+                                ? "bg-[#D4A520] text-black border-[#D4A520]" 
+                                : "border-[#444] text-[#888] hover:border-white hover:text-white"
+                            )}
+                          >
+                            {isFav ? "Saved" : "Save dish"}
+                          </button>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </section>
               )}
 
               {/* SETTINGS TAB */}

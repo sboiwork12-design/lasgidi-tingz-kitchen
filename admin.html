@@ -167,34 +167,49 @@
 
   </style>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
 </head>
 <body>
   <script>
-    // Strict client-side route guard: check if user is admin, manager, or super_admin
-    (function() {
-      fetch('/auth/session/me', { credentials: 'include' })
-        .then(res => {
-          if (res.status === 401) {
-            // Not authenticated, redirect to home page and trigger login modal
-            window.location.href = 'index.html?trigger_login=1';
-          } else if (res.status === 403) {
-            // Forbidden
-            document.body.innerHTML = '<div style="display:flex;align-items:center;justify-content:center;height:100vh;background:#0A0A0A;color:#FF3300;font-family:monospace;text-transform:uppercase;letter-spacing:0.1em;font-size:1.5rem;">Access Denied // Forbidden</div>';
-          } else {
-            return res.json();
-          }
-        })
-        .then(data => {
-          if (data) {
-            const role = data.role || data.user?.role;
-            if (!['admin', 'manager', 'super_admin'].includes(role)) {
-              document.body.innerHTML = '<div style="display:flex;align-items:center;justify-content:center;height:100vh;background:#0A0A0A;color:#FF3300;font-family:monospace;text-transform:uppercase;letter-spacing:0.1em;font-size:1.5rem;">Access Denied // Non-Administrative Identity</div>';
-            }
-          }
-        })
-        .catch(() => {
-          document.body.innerHTML = '<div style="display:flex;align-items:center;justify-content:center;height:100vh;background:#0A0A0A;color:#FF3300;font-family:monospace;text-transform:uppercase;letter-spacing:0.1em;font-size:1.5rem;">System Error // Telemetry offline</div>';
-        });
+    // Strict client-side route guard: check if user is admin, manager, or super_admin using Supabase
+    (async function() {
+      if (!window.supabase || !window.SUPABASE_URL || !window.SUPABASE_ANON_KEY) {
+        document.body.innerHTML = '<div style="display:flex;align-items:center;justify-content:center;height:100vh;background:#0A0A0A;color:#FF3300;font-family:monospace;text-transform:uppercase;letter-spacing:0.1em;font-size:1.5rem;">System Error // Config Missing</div>';
+        return;
+      }
+      try {
+        const client = window.supabase.createClient(window.SUPABASE_URL, window.SUPABASE_ANON_KEY);
+        const { data: { session } } = await client.auth.getSession();
+        
+        if (!session || !session.user) {
+          window.location.href = 'index.html?trigger_login=1';
+          return;
+        }
+        
+        const { data: profile, error } = await client
+          .from('profiles')
+          .select('role, status')
+          .eq('id', session.user.id)
+          .single();
+          
+        if (error || !profile) {
+          document.body.innerHTML = '<div style="display:flex;align-items:center;justify-content:center;height:100vh;background:#0A0A0A;color:#FF3300;font-family:monospace;text-transform:uppercase;letter-spacing:0.1em;font-size:1.5rem;">Access Denied // Forbidden</div>';
+          return;
+        }
+        
+        if (profile.status === 'disabled') {
+          await client.auth.signOut();
+          window.location.href = 'index.html?trigger_login=1';
+          return;
+        }
+        
+        if (!['admin', 'manager', 'super_admin'].includes(profile.role)) {
+          document.body.innerHTML = '<div style="display:flex;align-items:center;justify-content:center;height:100vh;background:#0A0A0A;color:#FF3300;font-family:monospace;text-transform:uppercase;letter-spacing:0.1em;font-size:1.5rem;">Access Denied // Non-Administrative Identity</div>';
+        }
+      } catch (e) {
+        document.body.innerHTML = '<div style="display:flex;align-items:center;justify-content:center;height:100vh;background:#0A0A0A;color:#FF3300;font-family:monospace;text-transform:uppercase;letter-spacing:0.1em;font-size:1.5rem;">System Error // Verification failed</div>';
+      }
     })();
   </script>
 

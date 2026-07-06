@@ -6,6 +6,7 @@ import {
   TrendingUp, Activity, DollarSign, LogOut, CheckCircle, Clock
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { supabase } from "@/lib/supabase";
 
 type Tab = "telemetry" | "users" | "orders" | "reservations" | "messages" | "menu";
 
@@ -56,6 +57,8 @@ interface Message {
   id: string;
   name: string;
   email: string;
+  phone?: string | null;
+  subject?: string | null;
   message: string;
   status: string;
   created_at: string;
@@ -102,33 +105,71 @@ export function AdminDashboard() {
     setLoading(true);
     setError(null);
     try {
-      // 1. Fetch Users
-      const usersRes = await fetch("/api/users");
-      const usersData = await usersRes.json();
-      if (usersRes.ok) setUsers(usersData.users || []);
+      // 1. Fetch Profiles & Orders to count orders per user
+      const { data: profilesData, error: profilesErr } = await supabase.from("profiles").select("*");
+      if (profilesErr) throw profilesErr;
 
-      // 2. Fetch Orders
-      const ordersRes = await fetch("/api/orders");
-      const ordersData = await ordersRes.json();
-      if (ordersRes.ok) setOrders(ordersData || []);
+      const { data: allOrdersData, error: ordersErr } = await supabase.from("orders").select("*, order_items(*)");
+      if (ordersErr) throw ordersErr;
+
+      const usersList: User[] = (profilesData || []).map(p => {
+        const userOrders = (allOrdersData || []).filter(o => o.user_id === p.id);
+        return {
+          id: p.id,
+          email: p.email,
+          first_name: p.first_name || "",
+          last_name: p.last_name || "",
+          avatar_url: p.avatar_url || null,
+          role: p.role || "customer",
+          disabled: p.status === "disabled" ? 1 : 0,
+          created_at: p.created_at,
+          orders_count: userOrders.length
+        };
+      });
+      setUsers(usersList);
+
+      // 2. Map Orders
+      const mappedOrders: Order[] = (allOrdersData || []).map(o => ({
+        id: o.id,
+        user_id: o.user_id || "",
+        status: o.status || "pending",
+        total_amount: Number(o.total || 0),
+        notes: o.notes || null,
+        created_at: o.created_at,
+        items: (o.order_items || []).map((oi: any) => ({
+          id: oi.id,
+          menu_id: oi.id,
+          menu_name: oi.menu_name || "",
+          quantity: Number(oi.quantity || 1),
+          price_at_sale: Number(oi.price || 0)
+        }))
+      }));
+      setOrders(mappedOrders);
 
       // 3. Fetch Reservations
-      const reservationsRes = await fetch("/api/reservations");
-      const reservationsData = await reservationsRes.json();
-      if (reservationsRes.ok) setReservations(reservationsData || []);
+      const { data: resData, error: resErr } = await supabase.from("reservations").select("*").order("created_at", { ascending: false });
+      if (resErr) throw resErr;
+      setReservations(resData || []);
 
       // 4. Fetch Messages
-      const messagesRes = await fetch("/api/messages");
-      const messagesData = await messagesRes.json();
-      if (messagesRes.ok) setMessages(messagesData || []);
+      const { data: msgData, error: msgErr } = await supabase.from("messages").select("*").order("created_at", { ascending: false });
+      if (msgErr) throw msgErr;
+      setMessages(msgData || []);
 
-      // 5. Fetch Menu
-      const menuRes = await fetch("/api/menu");
-      const menuData = await menuRes.json();
-      if (menuRes.ok) setMenuItems(menuData || []);
+      // 5. Fetch Menu Items
+      const { data: menuData, error: menuErr } = await supabase.from("menu").select("*").order("created_at", { ascending: true });
+      if (menuErr) throw menuErr;
+      setMenuItems((menuData || []).map(m => ({
+        id: m.id,
+        name: m.name,
+        price: Number(m.price),
+        category: m.category,
+        description: m.description || "",
+        is_available: m.is_available ? 1 : 0
+      })));
 
     } catch (err: any) {
-      setError("Failed to communicate with auth-server. Check connection.");
+      setError(err.message || "Failed to communicate with Supabase. Check credentials.");
     } finally {
       setLoading(false);
     }
@@ -141,112 +182,69 @@ export function AdminDashboard() {
   // Action: Change User Role
   const handleChangeRole = async (userId: string, newRole: string) => {
     try {
-      const res = await fetch(`/api/users/${userId}/role`, {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ role: newRole })
-      });
-      if (res.ok) {
-        setUsers(users.map(u => u.id === userId ? { ...u, role: newRole } : u));
-      } else {
-        const d = await res.json();
-        alert(d.error || "Failed to update role");
-      }
-    } catch (err) {
-      alert("Error updating role");
+      const { error } = await supabase.from("profiles").update({ role: newRole }).eq("id", userId);
+      if (error) throw error;
+      setUsers(users.map(u => u.id === userId ? { ...u, role: newRole } : u));
+    } catch (err: any) {
+      alert("Error updating role: " + err.message);
     }
   };
 
   // Action: Disable/Enable Account
   const handleToggleUserStatus = async (userId: string, currentDisabled: number) => {
     const newDisabled = currentDisabled === 1 ? 0 : 1;
+    const newStatus = newDisabled === 1 ? "disabled" : "active";
     try {
-      const res = await fetch(`/api/users/${userId}/status`, {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ disabled: newDisabled })
-      });
-      if (res.ok) {
-        setUsers(users.map(u => u.id === userId ? { ...u, disabled: newDisabled } : u));
-      } else {
-        const d = await res.json();
-        alert(d.error || "Failed to update status");
-      }
-    } catch (err) {
-      alert("Error updating user status");
+      const { error } = await supabase.from("profiles").update({ status: newStatus }).eq("id", userId);
+      if (error) throw error;
+      setUsers(users.map(u => u.id === userId ? { ...u, disabled: newDisabled } : u));
+    } catch (err: any) {
+      alert("Error updating user status: " + err.message);
     }
   };
 
-  // Action: Delete User
+  // Action: Delete User Profile row
   const handleDeleteUser = async (userId: string) => {
-    if (!confirm("Are you sure you want to delete this user? This is irreversible.")) return;
+    if (!confirm("Are you sure you want to delete this user profile? This is irreversible.")) return;
     try {
-      const res = await fetch(`/api/users/${userId}`, { method: "DELETE" });
-      if (res.ok) {
-        setUsers(users.filter(u => u.id !== userId));
-      } else {
-        const d = await res.json();
-        alert(d.error || "Failed to delete user");
-      }
-    } catch (err) {
-      alert("Error deleting user");
+      const { error } = await supabase.from("profiles").delete().eq("id", userId);
+      if (error) throw error;
+      setUsers(users.filter(u => u.id !== userId));
+    } catch (err: any) {
+      alert("Error deleting user: " + err.message);
     }
   };
 
   // Action: Update Order Status
   const handleUpdateOrderStatus = async (orderId: string, newStatus: string) => {
     try {
-      const res = await fetch(`/api/orders/${orderId}`, {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ status: newStatus })
-      });
-      if (res.ok) {
-        setOrders(orders.map(o => o.id === orderId ? { ...o, status: newStatus } : o));
-      } else {
-        const d = await res.json();
-        alert(d.error || "Failed to update order status");
-      }
-    } catch (err) {
-      alert("Error updating order status");
+      const { error } = await supabase.from("orders").update({ status: newStatus }).eq("id", orderId);
+      if (error) throw error;
+      setOrders(orders.map(o => o.id === orderId ? { ...o, status: newStatus } : o));
+    } catch (err: any) {
+      alert("Error updating order status: " + err.message);
     }
   };
 
   // Action: Update Reservation Status
   const handleUpdateReservationStatus = async (resId: string, newStatus: string) => {
     try {
-      const res = await fetch(`/api/reservations/${resId}`, {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ status: newStatus })
-      });
-      if (res.ok) {
-        setReservations(reservations.map(r => r.id === resId ? { ...r, status: newStatus } : r));
-      } else {
-        const d = await res.json();
-        alert(d.error || "Failed to update reservation");
-      }
-    } catch (err) {
-      alert("Error updating reservation status");
+      const { error } = await supabase.from("reservations").update({ status: newStatus }).eq("id", resId);
+      if (error) throw error;
+      setReservations(reservations.map(r => r.id === resId ? { ...r, status: newStatus } : r));
+    } catch (err: any) {
+      alert("Error updating reservation status: " + err.message);
     }
   };
 
   // Action: Update Message Status
   const handleUpdateMessageStatus = async (msgId: string, newStatus: string) => {
     try {
-      const res = await fetch(`/api/messages/${msgId}`, {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ status: newStatus })
-      });
-      if (res.ok) {
-        setMessages(messages.map(m => m.id === msgId ? { ...m, status: newStatus } : m));
-      } else {
-        const d = await res.json();
-        alert(d.error || "Failed to update message");
-      }
-    } catch (err) {
-      alert("Error updating message status");
+      const { error } = await supabase.from("messages").update({ status: newStatus }).eq("id", msgId);
+      if (error) throw error;
+      setMessages(messages.map(m => m.id === msgId ? { ...m, status: newStatus } : m));
+    } catch (err: any) {
+      alert("Error updating message status: " + err.message);
     }
   };
 
@@ -264,26 +262,29 @@ export function AdminDashboard() {
     }
 
     try {
-      const res = await fetch("/api/menu", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: newItem.name,
-          price: priceVal,
-          category: newItem.category,
-          description: newItem.description
-        })
-      });
-      if (res.ok) {
-        const created = await res.json();
-        setMenuItems([...menuItems, created]);
-        setNewItem({ name: "", price: "", category: "starters", description: "", is_available: 1 });
-      } else {
-        const d = await res.json();
-        alert(d.error || "Failed to inject item.");
-      }
-    } catch (err) {
-      alert("Error injecting menu item.");
+      const { data, error } = await supabase.from("menu").insert({
+        name: newItem.name,
+        price: priceVal,
+        category: newItem.category,
+        description: newItem.description,
+        is_available: true
+      }).select().single();
+      
+      if (error) throw error;
+
+      const created: MenuItem = {
+        id: data.id,
+        name: data.name,
+        price: Number(data.price),
+        category: data.category,
+        description: data.description || "",
+        is_available: data.is_available ? 1 : 0
+      };
+
+      setMenuItems([...menuItems, created]);
+      setNewItem({ name: "", price: "", category: "starters", description: "", is_available: 1 });
+    } catch (err: any) {
+      alert("Error injecting menu item: " + err.message);
     }
   };
 
@@ -291,15 +292,11 @@ export function AdminDashboard() {
   const handleDeleteMenuItem = async (menuId: string) => {
     if (!confirm("Are you sure you want to delete this menu item?")) return;
     try {
-      const res = await fetch(`/api/menu/${menuId}`, { method: "DELETE" });
-      if (res.ok) {
-        setMenuItems(menuItems.filter(m => m.id !== menuId));
-      } else {
-        const d = await res.json();
-        alert(d.error || "Failed to delete menu item.");
-      }
-    } catch (err) {
-      alert("Error deleting menu item.");
+      const { error } = await supabase.from("menu").delete().eq("id", menuId);
+      if (error) throw error;
+      setMenuItems(menuItems.filter(m => m.id !== menuId));
+    } catch (err: any) {
+      alert("Error deleting menu item: " + err.message);
     }
   };
 
