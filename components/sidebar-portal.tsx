@@ -16,20 +16,27 @@ interface OrderItem {
   id: string;
   menu_name: string;
   quantity: number;
-  price: number;
+  unit_price: number;
+  price: number;  // computed alias for unit_price
   subtotal: number;
 }
 
 interface Order {
   id: string;
   user_id: string | null;
-  status: string;
+  order_number: string;
+  order_status: string;
+  status: string;  // computed alias for order_status
   notes: string | null;
   payment_method: string;
+  payment_status: string;
   tax: number;
   subtotal: number;
+  shipping_fee: number;
+  discount: number;
   total: number;
   created_at: string;
+  updated_at: string;
   profiles?: {
     first_name: string;
     last_name: string;
@@ -49,12 +56,15 @@ interface WishlistItem {
 
 interface Address {
   id: string;
+  full_name: string;
+  phone: string | null;
   address_line1: string;
   address_line2: string | null;
   city: string;
   state_province: string;
   postal_code: string;
   country: string;
+  landmark: string | null;
   is_default: boolean;
 }
 
@@ -62,8 +72,25 @@ interface NotificationItem {
   id: string;
   title: string;
   message: string;
+  type: string;
   is_read: boolean;
   created_at: string;
+}
+
+interface SupportTicket {
+  id: string;
+  subject: string;
+  message: string;
+  category: string;
+  status: string;
+  priority: string;
+  created_at: string;
+}
+
+interface LoyaltyData {
+  points: number;
+  total_earned: number;
+  total_redeemed: number;
 }
 
 export function SidebarPortal() {
@@ -83,6 +110,8 @@ export function SidebarPortal() {
   const [addresses, setAddresses] = React.useState<Address[]>([]);
   const [notifications, setNotifications] = React.useState<NotificationItem[]>([]);
   const [expandedOrders, setExpandedOrders] = React.useState<Record<string, boolean>>({});
+  const [supportTickets, setSupportTickets] = React.useState<SupportTicket[]>([]);
+  const [loyaltyData, setLoyaltyData] = React.useState<LoyaltyData>({ points: 0, total_earned: 0, total_redeemed: 0 });
 
   // Form states
   const [firstName, setFirstName] = React.useState("");
@@ -284,6 +313,8 @@ export function SidebarPortal() {
     fetchWishlist(userId);
     fetchAddresses(userId);
     fetchNotifications(userId);
+    fetchSupportTickets(userId);
+    fetchLoyaltyPoints(userId);
   };
 
   // 4. Loaders
@@ -298,25 +329,57 @@ export function SidebarPortal() {
       if (error) throw error;
       setCustomerOrders(data || []);
 
-      // Extract purchased products
+      // Extract purchased products from non-cancelled orders
       const productsList: any[] = [];
-      const nonCancelled = (data || []).filter(o => o.status !== "cancelled");
+      const nonCancelled = (data || []).filter(o => o.order_status !== "cancelled" && o.status !== "cancelled");
       nonCancelled.forEach(order => {
         order.order_items?.forEach((item: any) => {
           productsList.push({
             id: item.id,
             order_id: order.id,
+            order_number: order.order_number,
             name: item.menu_name,
-            price: item.price,
+            price: item.unit_price || item.price,
             quantity: item.quantity,
+            subtotal: item.subtotal || (item.unit_price || item.price) * item.quantity,
             purchaseDate: order.created_at,
-            status: order.status
+            status: order.order_status || order.status
           });
         });
       });
       setPurchasedProducts(productsList);
     } catch (e) {
       console.error("[Sidebar] Fetch customer orders error:", e);
+    }
+  };
+
+  const fetchSupportTickets = async (userId: string) => {
+    try {
+      const { data, error } = await supabase
+        .from("support_tickets")
+        .select("*")
+        .eq("user_id", userId)
+        .order("created_at", { ascending: false });
+      if (error) throw error;
+      setSupportTickets(data || []);
+    } catch (e) {
+      console.error("[Sidebar] Fetch support tickets error:", e);
+    }
+  };
+
+  const fetchLoyaltyPoints = async (userId: string) => {
+    try {
+      const { data, error } = await supabase
+        .from("loyalty_points")
+        .select("*")
+        .eq("user_id", userId)
+        .single();
+      if (error && error.code !== "PGRST116") throw error;
+      if (data) {
+        setLoyaltyData({ points: data.points || 0, total_earned: data.total_earned || 0, total_redeemed: data.total_redeemed || 0 });
+      }
+    } catch (e) {
+      console.error("[Sidebar] Fetch loyalty points error:", e);
     }
   };
 
@@ -406,7 +469,7 @@ export function SidebarPortal() {
     try {
       const { error } = await supabase
         .from("orders")
-        .update({ status })
+        .update({ order_status: status })
         .eq("id", orderId);
       if (error) throw error;
     } catch (e: any) {
@@ -573,20 +636,22 @@ export function SidebarPortal() {
     if (!session?.user?.id || !supportSubject || !supportMessage) return;
     try {
       setLoading(true);
-      const name = profile ? `${profile.first_name} ${profile.last_name}`.trim() : "Customer";
       const { error } = await supabase
-        .from("messages")
+        .from("support_tickets")
         .insert({
-          name: name || "Customer",
-          email: session.user.email,
+          user_id: session.user.id,
           subject: supportSubject,
-          message: supportMessage
+          message: supportMessage,
+          category: "general",
+          status: "open",
+          priority: "normal"
         });
 
       if (error) throw error;
       setSupportSuccess(true);
       setSupportSubject("");
       setSupportMessage("");
+      fetchSupportTickets(session.user.id);
       setTimeout(() => setSupportSuccess(false), 5000);
     } catch (e: any) {
       alert("Failed to send message: " + e.message);
@@ -608,16 +673,17 @@ export function SidebarPortal() {
   const stats = React.useMemo(() => {
     const todayStr = new Date().toISOString().split("T")[0];
     const todayOrders = allOrders.filter(o => o.created_at.startsWith(todayStr));
-    const paidOrders = allOrders.filter(o => o.status !== "cancelled");
+    const paidOrders = allOrders.filter(o => (o.order_status || o.status) !== "cancelled");
 
     const todaySales = todayOrders.reduce((sum, o) => sum + Number(o.total || 0), 0);
     const totalRevenue = paidOrders.reduce((sum, o) => sum + Number(o.total || 0), 0);
     const averageOrderValue = paidOrders.length > 0 ? totalRevenue / paidOrders.length : 0;
 
-    const pendingCount = allOrders.filter(o => o.status === "pending").length;
-    const preparingCount = allOrders.filter(o => o.status === "preparing").length;
-    const completedCount = allOrders.filter(o => o.status === "delivered").length;
-    const cancelledCount = allOrders.filter(o => o.status === "cancelled").length;
+    const getStatus = (o: Order) => o.order_status || o.status;
+    const pendingCount = allOrders.filter(o => getStatus(o) === "pending").length;
+    const preparingCount = allOrders.filter(o => getStatus(o) === "preparing").length;
+    const completedCount = allOrders.filter(o => ["delivered", "completed"].includes(getStatus(o))).length;
+    const cancelledCount = allOrders.filter(o => getStatus(o) === "cancelled").length;
 
     // Best customers
     const customerMap: Record<string, { name: string; email: string; total: number }> = {};
@@ -662,7 +728,8 @@ export function SidebarPortal() {
   }, [allOrders]);
 
   const customerStats = React.useMemo(() => {
-    const validOrders = customerOrders.filter(o => o.status !== "cancelled");
+    const getStatus = (o: Order) => o.order_status || o.status;
+    const validOrders = customerOrders.filter(o => getStatus(o) !== "cancelled");
     const totalOrdersCount = customerOrders.length;
     const totalSpent = validOrders.reduce((sum, o) => sum + Number(o.total || 0), 0);
     
@@ -671,7 +738,8 @@ export function SidebarPortal() {
       .filter(o => new Date(o.created_at).getFullYear() === currentYear)
       .reduce((sum, o) => sum + Number(o.total || 0), 0);
 
-    const loyaltyPoints = Math.floor(totalSpent * 0.05);
+    // Use real loyalty points from database if available, fall back to calculated value
+    const loyaltyPoints = loyaltyData.points > 0 ? loyaltyData.points : Math.floor(totalSpent * 0.05);
 
     return {
       totalOrdersCount,
@@ -679,7 +747,7 @@ export function SidebarPortal() {
       spentThisYear,
       loyaltyPoints
     };
-  }, [customerOrders]);
+  }, [customerOrders, loyaltyData]);
 
   // Filtered orders list for Admin
   const filteredOrders = React.useMemo(() => {
@@ -1263,7 +1331,7 @@ export function SidebarPortal() {
                                       {/* Name, Order Number, Purchase Date */}
                                       <div>
                                         <h4 className="font-bold text-white text-xs leading-tight sm:text-sm">{p.name}</h4>
-                                        <p className="text-[9px] text-[#8A8A8A] mt-0.5 uppercase tracking-wide">Order #{p.order_id.substring(0, 8)}</p>
+                                        <p className="text-[9px] text-[#8A8A8A] mt-0.5 uppercase tracking-wide">Order #{p.order_number || p.order_id.substring(0, 8)}</p>
                                         <p className="text-[9px] text-[#8A8A8A] mt-0.5">{new Date(p.purchaseDate).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}</p>
                                       </div>
                                     </div>
@@ -1328,19 +1396,19 @@ export function SidebarPortal() {
                                     className="p-4 cursor-pointer hover:bg-white/[0.01] flex justify-between items-start"
                                   >
                                     <div>
-                                      <div className="text-xs font-bold text-white">Order #{o.id.substring(0, 8)}</div>
+                                      <div className="text-xs font-bold text-white">Order #{o.order_number || o.id.substring(0, 8)}</div>
                                       <div className="text-[9px] text-[#8A8A8A] mt-1">{new Date(o.created_at).toLocaleDateString()}</div>
                                     </div>
                                     <div className="text-right">
                                       <div className="text-xs font-bold text-[#D4A017]">{formatCurrency(Number(o.total))}</div>
                                       <span className={cn(
                                         "inline-block text-[8px] uppercase font-extrabold px-1.5 py-0.5 rounded mt-1.5",
-                                        o.status === "delivered" && "bg-emerald-950/40 text-[#22C55E] border border-emerald-900/30",
-                                        o.status === "preparing" && "bg-blue-950/40 text-blue-400 border border-blue-900/30",
-                                        o.status === "pending" && "bg-amber-950/40 text-[#F59E0B] border border-amber-900/30",
-                                        o.status === "cancelled" && "bg-rose-950/40 text-[#EF4444] border border-rose-900/30"
+                                        (o.order_status || o.status) === "delivered" && "bg-emerald-950/40 text-[#22C55E] border border-emerald-900/30",
+                                        (o.order_status || o.status) === "preparing" && "bg-blue-950/40 text-blue-400 border border-blue-900/30",
+                                        (o.order_status || o.status) === "pending" && "bg-amber-950/40 text-[#F59E0B] border border-amber-900/30",
+                                        (o.order_status || o.status) === "cancelled" && "bg-rose-950/40 text-[#EF4444] border border-rose-900/30"
                                       )}>
-                                        {o.status}
+                                        {o.order_status || o.status}
                                       </span>
                                     </div>
                                   </div>
@@ -1351,7 +1419,7 @@ export function SidebarPortal() {
                                       {(o.order_items || []).map((item, idx) => (
                                         <div key={idx} className="flex justify-between text-xs text-[#8A8A8A]">
                                           <span>{item.menu_name} x{item.quantity}</span>
-                                          <span>{formatCurrency(Number(item.price * item.quantity))}</span>
+                                          <span>{formatCurrency(Number((item.unit_price || item.price) * item.quantity))}</span>
                                         </div>
                                       ))}
                                       {o.notes && (
@@ -1409,12 +1477,12 @@ export function SidebarPortal() {
                     {activeTab === "addresses" && (
                       <div className="space-y-4">
                         <div className="flex justify-between items-center border-b border-[#252525] pb-2">
-                          <h3 className="text-xs uppercase font-extrabold tracking-widest text-white">Addresses</h3>
+                          <h3 className="text-xs uppercase font-extrabold tracking-widest text-white">Saved Addresses</h3>
                           <button 
                             onClick={() => setShowAddressForm(!showAddressForm)}
                             className="text-[9px] uppercase font-bold text-[#D4A017] border border-[#D4A017]/30 hover:border-[#D4A017] px-2.5 py-1 rounded-lg transition-all"
                           >
-                            {showAddressForm ? "Cancel" : "Add Address"}
+                            {showAddressForm ? "Cancel" : "+ Add New"}
                           </button>
                         </div>
 
@@ -1503,11 +1571,14 @@ export function SidebarPortal() {
                               <div key={addr.id} className="border border-[#252525] p-4 rounded-2xl bg-[#151515] flex flex-col justify-between gap-3">
                                 <div>
                                   <div className="flex justify-between items-start">
-                                    <div className="text-[11px] text-white font-bold">
-                                      {addr.address_line1} {addr.address_line2 ? `, ${addr.address_line2}` : ""}
+                                    <div>
+                                      {addr.full_name && <div className="text-[10px] font-bold text-[#D4A017] uppercase tracking-wide mb-0.5">{addr.full_name}</div>}
+                                      <div className="text-[11px] text-white font-bold">
+                                        {addr.address_line1}{addr.address_line2 ? `, ${addr.address_line2}` : ""}
+                                      </div>
                                     </div>
                                     {addr.is_default && (
-                                      <span className="text-[8px] uppercase tracking-widest font-extrabold text-[#D4A017] border border-[#D4A017]/30 px-2 py-0.5 rounded">
+                                      <span className="text-[8px] uppercase tracking-widest font-extrabold text-[#D4A017] border border-[#D4A017]/30 px-2 py-0.5 rounded shrink-0">
                                         Default
                                       </span>
                                     )}
@@ -1515,6 +1586,7 @@ export function SidebarPortal() {
                                   <div className="text-[10px] text-[#8A8A8A] mt-1">
                                     {addr.city}, {addr.state_province} · {addr.postal_code} · {addr.country}
                                   </div>
+                                  {addr.landmark && <div className="text-[9px] text-[#8A8A8A] mt-0.5">📍 {addr.landmark}</div>}
                                 </div>
                                 <div className="flex justify-end gap-2 border-t border-[#252525] pt-3">
                                   {!addr.is_default && (
@@ -1654,12 +1726,14 @@ export function SidebarPortal() {
                     {activeTab === "support" && (
                       <div className="space-y-4 font-sans">
                         <h3 className="text-xs uppercase font-extrabold tracking-widest text-white border-b border-[#252525] pb-2">Support Desk</h3>
+                        
+                        {/* Submit new ticket form */}
                         <form onSubmit={handleSendSupportMessage} className="border border-[#252525] p-5 rounded-2xl bg-[#151515] space-y-4">
-                          <div className="text-[9px] text-[#8A8A8A] uppercase font-bold tracking-wider">Submit Request</div>
+                          <div className="text-[9px] text-[#8A8A8A] uppercase font-bold tracking-wider">Open New Ticket</div>
                           
                           {supportSuccess && (
                             <div className="p-3 bg-[#22C55E]/10 border border-[#22C55E]/30 rounded-xl text-[#22C55E] text-xs font-bold text-center">
-                              Your request has been filed. Our team will contact you shortly!
+                              ✅ Ticket submitted! Our team will respond shortly.
                             </div>
                           )}
 
@@ -1667,7 +1741,7 @@ export function SidebarPortal() {
                             <label className="text-[10px] text-[#8A8A8A] uppercase font-bold">Subject</label>
                             <input 
                               type="text" 
-                              placeholder="e.g., Delivery Issue, Order Inquiries"
+                              placeholder="e.g., Delivery Issue, Order Inquiry"
                               value={supportSubject}
                               onChange={(e) => setSupportSubject(e.target.value)}
                               required
@@ -1690,9 +1764,34 @@ export function SidebarPortal() {
                             disabled={loading}
                             className="w-full h-9 bg-[#D4A017] text-black font-bold uppercase text-[9px] tracking-wider rounded-lg hover:bg-[#F2B91C] transition-colors"
                           >
-                            Send Request
+                            Submit Ticket
                           </button>
                         </form>
+
+                        {/* Previous tickets */}
+                        {supportTickets.length > 0 && (
+                          <div className="space-y-3">
+                            <div className="text-[9px] text-[#8A8A8A] uppercase font-bold tracking-wider">Your Tickets</div>
+                            {supportTickets.map(ticket => (
+                              <div key={ticket.id} className="border border-[#252525] p-3.5 rounded-xl bg-[#151515]">
+                                <div className="flex justify-between items-start gap-2">
+                                  <div className="text-xs font-bold text-white truncate">{ticket.subject}</div>
+                                  <span className={cn(
+                                    "text-[8px] uppercase font-extrabold px-1.5 py-0.5 rounded shrink-0",
+                                    ticket.status === "open" && "bg-amber-950/40 text-[#F59E0B] border border-amber-900/30",
+                                    ticket.status === "in_progress" && "bg-blue-950/40 text-blue-400 border border-blue-900/30",
+                                    ticket.status === "resolved" && "bg-emerald-950/40 text-[#22C55E] border border-emerald-900/30",
+                                    ticket.status === "closed" && "bg-[#252525] text-[#8A8A8A] border border-[#252525]"
+                                  )}>
+                                    {ticket.status.replace("_", " ")}
+                                  </span>
+                                </div>
+                                <p className="text-[10px] text-[#8A8A8A] mt-1 line-clamp-2">{ticket.message}</p>
+                                <div className="text-[9px] text-[#555] mt-1.5">{new Date(ticket.created_at).toLocaleDateString()}</div>
+                              </div>
+                            ))}
+                          </div>
+                        )}
                       </div>
                     )}
                   </div>

@@ -27,14 +27,18 @@ interface OrderItem {
   menu_id: string;
   menu_name: string;
   quantity: number;
-  price_at_sale: number;
+  unit_price: number;
+  price_at_sale: number; // alias for backward compat
 }
 
 interface Order {
   id: string;
   user_id: string;
-  status: string;
-  total_amount: number;
+  order_number: string;
+  order_status: string;
+  status: string; // computed alias
+  total: number;
+  total_amount: number; // alias for backward compat
   notes: string | null;
   created_at: string;
   items?: OrderItem[];
@@ -132,16 +136,20 @@ export function AdminDashboard() {
       const mappedOrders: Order[] = (allOrdersData || []).map(o => ({
         id: o.id,
         user_id: o.user_id || "",
-        status: o.status || "pending",
+        order_number: o.order_number || `ORD-${o.id.substring(0, 8).toUpperCase()}`,
+        order_status: o.order_status || o.status || "pending",
+        status: o.order_status || o.status || "pending",
+        total: Number(o.total || 0),
         total_amount: Number(o.total || 0),
         notes: o.notes || null,
         created_at: o.created_at,
         items: (o.order_items || []).map((oi: any) => ({
           id: oi.id,
-          menu_id: oi.id,
+          menu_id: oi.product_id || oi.id,
           menu_name: oi.menu_name || "",
           quantity: Number(oi.quantity || 1),
-          price_at_sale: Number(oi.price || 0)
+          unit_price: Number(oi.unit_price || oi.price || 0),
+          price_at_sale: Number(oi.unit_price || oi.price || 0)
         }))
       }));
       setOrders(mappedOrders);
@@ -218,9 +226,9 @@ export function AdminDashboard() {
   // Action: Update Order Status
   const handleUpdateOrderStatus = async (orderId: string, newStatus: string) => {
     try {
-      const { error } = await supabase.from("orders").update({ status: newStatus }).eq("id", orderId);
+      const { error } = await supabase.from("orders").update({ order_status: newStatus }).eq("id", orderId);
       if (error) throw error;
-      setOrders(orders.map(o => o.id === orderId ? { ...o, status: newStatus } : o));
+      setOrders(orders.map(o => o.id === orderId ? { ...o, order_status: newStatus, status: newStatus } : o));
     } catch (err: any) {
       alert("Error updating order status: " + err.message);
     }
@@ -306,13 +314,13 @@ export function AdminDashboard() {
   const activeUsersCount = totalUsers - disabledUsers;
   
   const totalOrdersCount = orders.length;
-  const pendingOrders = orders.filter(o => o.status === "pending" || o.status === "preparing").length;
-  const completedOrders = orders.filter(o => o.status === "completed" || o.status === "delivered").length;
+  const pendingOrders = orders.filter(o => o.order_status === "pending" || o.order_status === "preparing" || o.status === "pending" || o.status === "preparing").length;
+  const completedOrders = orders.filter(o => o.order_status === "completed" || o.order_status === "delivered" || o.status === "completed" || o.status === "delivered").length;
   
   const totalReservations = reservations.length;
   const totalRevenue = orders
-    .filter(o => o.status === "completed" || o.status === "delivered" || o.status === "ready")
-    .reduce((sum, o) => sum + o.total_amount, 0);
+    .filter(o => ["completed", "delivered", "ready"].includes(o.order_status || o.status))
+    .reduce((sum, o) => sum + (o.total || o.total_amount || 0), 0);
 
   // Filters / Search application
   const filteredUsers = users.filter(u => {
@@ -710,7 +718,7 @@ export function AdminDashboard() {
                           orders.map(o => (
                             <tr key={o.id} className="border-b border-[#222] hover:bg-[rgba(255,255,255,0.01)] transition-colors">
                               <td className="p-4 font-bold text-white">
-                                {o.id.substring(0, 8).toUpperCase()}
+                                {o.order_number || o.id.substring(0, 8).toUpperCase()}
                                 {o.notes && (
                                   <div className="text-[0.65rem] text-[#f5a623] font-normal mt-1 lowercase">
                                     note: "{o.notes}"
@@ -718,10 +726,10 @@ export function AdminDashboard() {
                                 )}
                               </td>
                               <td className="p-4 text-[#888]">
-                                {o.user_id}
+                                {o.user_id.substring(0, 12)}...
                               </td>
                               <td className="p-4 font-bold text-white">
-                                ${o.total_amount.toFixed(2)}
+                                ₦{(o.total || o.total_amount || 0).toLocaleString()}
                               </td>
                               <td className="p-4 text-[#666]">
                                 {new Date(o.created_at).toLocaleString()}
@@ -729,18 +737,18 @@ export function AdminDashboard() {
                               <td className="p-4">
                                 <span className={cn(
                                   "border px-2 py-0.5 text-[0.65rem] font-bold uppercase",
-                                  o.status === "completed" || o.status === "delivered"
+                                  (o.order_status || o.status) === "completed" || (o.order_status || o.status) === "delivered"
                                     ? "border-[#50e3c2] text-[#50e3c2]"
-                                    : o.status === "cancelled"
+                                    : (o.order_status || o.status) === "cancelled"
                                     ? "border-[#FF3300] text-[#FF3300]"
                                     : "border-[#f5a623] text-[#f5a623]"
                                 )}>
-                                  {o.status}
+                                  {o.order_status || o.status}
                                 </span>
                               </td>
                               <td className="p-4 text-right">
                                 <div className="flex justify-end gap-1">
-                                  {o.status === "pending" && (
+                                  {(o.order_status || o.status) === "pending" && (
                                     <button 
                                       onClick={() => handleUpdateOrderStatus(o.id, "preparing")}
                                       className="px-3 py-1 border border-[#f5a623] text-[#f5a623] hover:bg-[#f5a623] hover:text-[#0A0A0A] text-[0.65rem] font-bold uppercase transition-all"
@@ -748,7 +756,7 @@ export function AdminDashboard() {
                                       Prepare
                                     </button>
                                   )}
-                                  {o.status === "preparing" && (
+                                  {(o.order_status || o.status) === "preparing" && (
                                     <button 
                                       onClick={() => handleUpdateOrderStatus(o.id, "ready")}
                                       className="px-3 py-1 border border-[#50e3c2] text-[#50e3c2] hover:bg-[#50e3c2] hover:text-[#0A0A0A] text-[0.65rem] font-bold uppercase transition-all"
@@ -756,7 +764,7 @@ export function AdminDashboard() {
                                       Ready
                                     </button>
                                   )}
-                                  {o.status === "ready" && (
+                                  {(o.order_status || o.status) === "ready" && (
                                     <button 
                                       onClick={() => handleUpdateOrderStatus(o.id, "delivered")}
                                       className="px-3 py-1 border border-[#50e3c2] text-[#50e3c2] hover:bg-[#50e3c2] hover:text-[#0A0A0A] text-[0.65rem] font-bold uppercase transition-all"
@@ -764,7 +772,7 @@ export function AdminDashboard() {
                                       Complete
                                     </button>
                                   )}
-                                  {o.status !== "delivered" && o.status !== "cancelled" && (
+                                  {(o.order_status || o.status) !== "delivered" && (o.order_status || o.status) !== "cancelled" && (
                                     <button 
                                       onClick={() => handleUpdateOrderStatus(o.id, "cancelled")}
                                       className="px-2 py-1 border border-[#666] text-[#666] hover:border-[#FF3300] hover:text-[#FF3300] text-[0.65rem] transition-colors"
