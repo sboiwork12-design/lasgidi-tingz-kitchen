@@ -287,7 +287,7 @@
 
     if (path === '/auth/forgot-password') {
       const { error } = await client.auth.resetPasswordForEmail(body.email, {
-        redirectTo: window.location.origin + '/user.html?tab=settings'
+        redirectTo: window.location.origin + window.location.pathname
       });
       if (error) throw new Error(error.message);
       return { message: 'Reset email sent' };
@@ -380,10 +380,12 @@
       container.innerHTML = `
         <div class="ltk-user-chip" id="ltkUserTrigger">
           ${avatarHTML}
-          <span>${displayName}</span>
+          <span>Welcome, ${displayName} 👋</span>
         </div>
       `;
-      document.getElementById('ltkUserTrigger').addEventListener('click', openUserMenu);
+      document.getElementById('ltkUserTrigger').addEventListener('click', () => {
+        window.dispatchEvent(new CustomEvent('ltk-sidebar-open'));
+      });
     } else {
       container.innerHTML = `
         <button class="ltk-auth-btn" id="ltkAuthBtn">
@@ -656,7 +658,7 @@
       const client = getSupabase();
       client?.auth.signInWithOAuth({
         provider: 'google',
-        options: { redirectTo: window.location.origin + '/user.html' }
+        options: { redirectTo: window.location.origin + window.location.pathname }
       });
     });
 
@@ -665,7 +667,7 @@
       const client = getSupabase();
       client?.auth.signInWithOAuth({
         provider: 'apple',
-        options: { redirectTo: window.location.origin + '/user.html' }
+        options: { redirectTo: window.location.origin + window.location.pathname }
       });
     });
 

@@ -4,8 +4,7 @@ import { createRoot } from 'react-dom/client';
 import { TravelCard } from './components/ui/travel-card';
 import { FaqSection } from './components/ui/faq-section';
 import { FocusRail } from './components/ui/focus-rail';
-import { AdminDashboard } from './components/admin-dashboard';
-import { UserDashboard } from './components/user-dashboard';
+import { SidebarPortal } from './components/sidebar-portal';
 
 declare global {
   interface Window {
@@ -138,18 +137,14 @@ if (focusRailNode) {
   root.render(<FocusRail items={focusRailItems} autoPlay={true} />);
 }
 
-// Mount Admin Dashboard
-const adminNode = document.getElementById('admin-root');
-if (adminNode) {
-  const root = createRoot(adminNode);
-  root.render(<AdminDashboard />);
+// Mount Unified Sidebar Portal
+let sidebarNode = document.getElementById('ltk-sidebar-root');
+if (!sidebarNode) {
+  sidebarNode = document.createElement('div');
+  sidebarNode.id = 'ltk-sidebar-root';
+  document.body.appendChild(sidebarNode);
 }
-
-// Mount User Dashboard
-const userNode = document.getElementById('user-root');
-if (userNode) {
-  const root = createRoot(userNode);
-  root.render(<UserDashboard />);
-}
+const sidebarRoot = createRoot(sidebarNode);
+sidebarRoot.render(<SidebarPortal />);
 
 

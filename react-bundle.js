@@ -1347,7 +1347,7 @@
           return dispatcher;
         }
         "undefined" !== typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ && "function" === typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart && __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart(Error());
-        var React10 = require_react(), Internals = {
+        var React9 = require_react(), Internals = {
           d: {
             f: noop3,
             r: function() {
@@ -1365,7 +1365,7 @@
           },
           p: 0,
           findDOMNode: null
-        }, REACT_PORTAL_TYPE = /* @__PURE__ */ Symbol.for("react.portal"), ReactSharedInternals = React10.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE;
+        }, REACT_PORTAL_TYPE = /* @__PURE__ */ Symbol.for("react.portal"), ReactSharedInternals = React9.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE;
         "function" === typeof Map && null != Map.prototype && "function" === typeof Map.prototype.forEach && "function" === typeof Set && null != Set.prototype && "function" === typeof Set.prototype.clear && "function" === typeof Set.prototype.forEach || console.error(
           "React depends on Map and Set built-in types. Make sure that you load a polyfill in older browsers. https://reactjs.org/link/react-polyfills"
         );
@@ -2900,7 +2900,7 @@
           "number" === type && getActiveElement(node.ownerDocument) === node || node.defaultValue === "" + value || (node.defaultValue = "" + value);
         }
         function validateOptionProps(element, props) {
-          null == props.value && ("object" === typeof props.children && null !== props.children ? React10.Children.forEach(props.children, function(child) {
+          null == props.value && ("object" === typeof props.children && null !== props.children ? React9.Children.forEach(props.children, function(child) {
             null == child || "string" === typeof child || "number" === typeof child || "bigint" === typeof child || didWarnInvalidChild || (didWarnInvalidChild = true, console.error(
               "Cannot infer the option value of complex children. Pass a `value` prop or use a plain string as children to <option>."
             ));
@@ -18532,14 +18532,14 @@
           ));
         }
         "undefined" !== typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ && "function" === typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart && __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart(Error());
-        var Scheduler = require_scheduler(), React10 = require_react(), ReactDOM = require_react_dom(), assign = Object.assign, REACT_LEGACY_ELEMENT_TYPE = /* @__PURE__ */ Symbol.for("react.element"), REACT_ELEMENT_TYPE = /* @__PURE__ */ Symbol.for("react.transitional.element"), REACT_PORTAL_TYPE = /* @__PURE__ */ Symbol.for("react.portal"), REACT_FRAGMENT_TYPE = /* @__PURE__ */ Symbol.for("react.fragment"), REACT_STRICT_MODE_TYPE = /* @__PURE__ */ Symbol.for("react.strict_mode"), REACT_PROFILER_TYPE = /* @__PURE__ */ Symbol.for("react.profiler"), REACT_CONSUMER_TYPE = /* @__PURE__ */ Symbol.for("react.consumer"), REACT_CONTEXT_TYPE = /* @__PURE__ */ Symbol.for("react.context"), REACT_FORWARD_REF_TYPE = /* @__PURE__ */ Symbol.for("react.forward_ref"), REACT_SUSPENSE_TYPE = /* @__PURE__ */ Symbol.for("react.suspense"), REACT_SUSPENSE_LIST_TYPE = /* @__PURE__ */ Symbol.for("react.suspense_list"), REACT_MEMO_TYPE = /* @__PURE__ */ Symbol.for("react.memo"), REACT_LAZY_TYPE = /* @__PURE__ */ Symbol.for("react.lazy");
+        var Scheduler = require_scheduler(), React9 = require_react(), ReactDOM = require_react_dom(), assign = Object.assign, REACT_LEGACY_ELEMENT_TYPE = /* @__PURE__ */ Symbol.for("react.element"), REACT_ELEMENT_TYPE = /* @__PURE__ */ Symbol.for("react.transitional.element"), REACT_PORTAL_TYPE = /* @__PURE__ */ Symbol.for("react.portal"), REACT_FRAGMENT_TYPE = /* @__PURE__ */ Symbol.for("react.fragment"), REACT_STRICT_MODE_TYPE = /* @__PURE__ */ Symbol.for("react.strict_mode"), REACT_PROFILER_TYPE = /* @__PURE__ */ Symbol.for("react.profiler"), REACT_CONSUMER_TYPE = /* @__PURE__ */ Symbol.for("react.consumer"), REACT_CONTEXT_TYPE = /* @__PURE__ */ Symbol.for("react.context"), REACT_FORWARD_REF_TYPE = /* @__PURE__ */ Symbol.for("react.forward_ref"), REACT_SUSPENSE_TYPE = /* @__PURE__ */ Symbol.for("react.suspense"), REACT_SUSPENSE_LIST_TYPE = /* @__PURE__ */ Symbol.for("react.suspense_list"), REACT_MEMO_TYPE = /* @__PURE__ */ Symbol.for("react.memo"), REACT_LAZY_TYPE = /* @__PURE__ */ Symbol.for("react.lazy");
         /* @__PURE__ */ Symbol.for("react.scope");
         var REACT_ACTIVITY_TYPE = /* @__PURE__ */ Symbol.for("react.activity");
         /* @__PURE__ */ Symbol.for("react.legacy_hidden");
         /* @__PURE__ */ Symbol.for("react.tracing_marker");
         var REACT_MEMO_CACHE_SENTINEL = /* @__PURE__ */ Symbol.for("react.memo_cache_sentinel");
         /* @__PURE__ */ Symbol.for("react.view_transition");
-        var MAYBE_ITERATOR_SYMBOL = Symbol.iterator, REACT_CLIENT_REFERENCE = /* @__PURE__ */ Symbol.for("react.client.reference"), isArrayImpl = Array.isArray, ReactSharedInternals = React10.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE, ReactDOMSharedInternals = ReactDOM.__DOM_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE, NotPending = Object.freeze({
+        var MAYBE_ITERATOR_SYMBOL = Symbol.iterator, REACT_CLIENT_REFERENCE = /* @__PURE__ */ Symbol.for("react.client.reference"), isArrayImpl = Array.isArray, ReactSharedInternals = React9.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE, ReactDOMSharedInternals = ReactDOM.__DOM_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE, NotPending = Object.freeze({
           pending: false,
           data: null,
           method: null,
@@ -21327,7 +21327,7 @@
           }
         };
         (function() {
-          var isomorphicReactPackageVersion = React10.version;
+          var isomorphicReactPackageVersion = React9.version;
           if ("19.2.7" !== isomorphicReactPackageVersion)
             throw Error(
               'Incompatible React versions: The "react" and "react-dom" packages must have the exact same version. Instead got:\n  - react:      ' + (isomorphicReactPackageVersion + "\n  - react-dom:  19.2.7\nLearn more: https://react.dev/warnings/version-mismatch")
@@ -25030,278 +25030,127 @@
     }
   });
 
-  // node_modules/lucide-react/dist/esm/icons/activity.mjs
-  var __iconNode, Activity;
-  var init_activity = __esm({
-    "node_modules/lucide-react/dist/esm/icons/activity.mjs"() {
-      init_createLucideIcon();
-      __iconNode = [
-        [
-          "path",
-          {
-            d: "M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2",
-            key: "169zse"
-          }
-        ]
-      ];
-      Activity = createLucideIcon("activity", __iconNode);
-    }
-  });
-
   // node_modules/lucide-react/dist/esm/icons/arrow-up-right.mjs
-  var __iconNode2, ArrowUpRight;
+  var __iconNode, ArrowUpRight;
   var init_arrow_up_right = __esm({
     "node_modules/lucide-react/dist/esm/icons/arrow-up-right.mjs"() {
       init_createLucideIcon();
-      __iconNode2 = [
+      __iconNode = [
         ["path", { d: "M7 7h10v10", key: "1tivn9" }],
         ["path", { d: "M7 17 17 7", key: "1vkiza" }]
       ];
-      ArrowUpRight = createLucideIcon("arrow-up-right", __iconNode2);
-    }
-  });
-
-  // node_modules/lucide-react/dist/esm/icons/calendar.mjs
-  var __iconNode3, Calendar;
-  var init_calendar = __esm({
-    "node_modules/lucide-react/dist/esm/icons/calendar.mjs"() {
-      init_createLucideIcon();
-      __iconNode3 = [
-        ["path", { d: "M8 2v4", key: "1cmpym" }],
-        ["path", { d: "M16 2v4", key: "4m81vk" }],
-        ["rect", { width: "18", height: "18", x: "3", y: "4", rx: "2", key: "1hopcy" }],
-        ["path", { d: "M3 10h18", key: "8toen8" }]
-      ];
-      Calendar = createLucideIcon("calendar", __iconNode3);
+      ArrowUpRight = createLucideIcon("arrow-up-right", __iconNode);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/chevron-down.mjs
-  var __iconNode4, ChevronDown;
+  var __iconNode2, ChevronDown;
   var init_chevron_down = __esm({
     "node_modules/lucide-react/dist/esm/icons/chevron-down.mjs"() {
       init_createLucideIcon();
-      __iconNode4 = [["path", { d: "m6 9 6 6 6-6", key: "qrunsl" }]];
-      ChevronDown = createLucideIcon("chevron-down", __iconNode4);
+      __iconNode2 = [["path", { d: "m6 9 6 6 6-6", key: "qrunsl" }]];
+      ChevronDown = createLucideIcon("chevron-down", __iconNode2);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/chevron-left.mjs
-  var __iconNode5, ChevronLeft;
+  var __iconNode3, ChevronLeft;
   var init_chevron_left = __esm({
     "node_modules/lucide-react/dist/esm/icons/chevron-left.mjs"() {
       init_createLucideIcon();
-      __iconNode5 = [["path", { d: "m15 18-6-6 6-6", key: "1wnfg3" }]];
-      ChevronLeft = createLucideIcon("chevron-left", __iconNode5);
+      __iconNode3 = [["path", { d: "m15 18-6-6 6-6", key: "1wnfg3" }]];
+      ChevronLeft = createLucideIcon("chevron-left", __iconNode3);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/chevron-right.mjs
-  var __iconNode6, ChevronRight;
+  var __iconNode4, ChevronRight;
   var init_chevron_right = __esm({
     "node_modules/lucide-react/dist/esm/icons/chevron-right.mjs"() {
       init_createLucideIcon();
-      __iconNode6 = [["path", { d: "m9 18 6-6-6-6", key: "mthhwq" }]];
-      ChevronRight = createLucideIcon("chevron-right", __iconNode6);
+      __iconNode4 = [["path", { d: "m9 18 6-6-6-6", key: "mthhwq" }]];
+      ChevronRight = createLucideIcon("chevron-right", __iconNode4);
     }
   });
 
-  // node_modules/lucide-react/dist/esm/icons/circle-check-big.mjs
-  var __iconNode7, CircleCheckBig;
-  var init_circle_check_big = __esm({
-    "node_modules/lucide-react/dist/esm/icons/circle-check-big.mjs"() {
+  // node_modules/lucide-react/dist/esm/icons/loader-circle.mjs
+  var __iconNode5, LoaderCircle;
+  var init_loader_circle = __esm({
+    "node_modules/lucide-react/dist/esm/icons/loader-circle.mjs"() {
       init_createLucideIcon();
-      __iconNode7 = [
-        ["path", { d: "M21.801 10A10 10 0 1 1 17 3.335", key: "yps3ct" }],
-        ["path", { d: "m9 11 3 3L22 4", key: "1pflzl" }]
-      ];
-      CircleCheckBig = createLucideIcon("circle-check-big", __iconNode7);
-    }
-  });
-
-  // node_modules/lucide-react/dist/esm/icons/circle-plus.mjs
-  var __iconNode8, CirclePlus;
-  var init_circle_plus = __esm({
-    "node_modules/lucide-react/dist/esm/icons/circle-plus.mjs"() {
-      init_createLucideIcon();
-      __iconNode8 = [
-        ["circle", { cx: "12", cy: "12", r: "10", key: "1mglay" }],
-        ["path", { d: "M8 12h8", key: "1wcyev" }],
-        ["path", { d: "M12 8v8", key: "napkw2" }]
-      ];
-      CirclePlus = createLucideIcon("circle-plus", __iconNode8);
-    }
-  });
-
-  // node_modules/lucide-react/dist/esm/icons/credit-card.mjs
-  var __iconNode9, CreditCard;
-  var init_credit_card = __esm({
-    "node_modules/lucide-react/dist/esm/icons/credit-card.mjs"() {
-      init_createLucideIcon();
-      __iconNode9 = [
-        ["rect", { width: "20", height: "14", x: "2", y: "5", rx: "2", key: "ynyp8z" }],
-        ["line", { x1: "2", x2: "22", y1: "10", y2: "10", key: "1b3vmo" }]
-      ];
-      CreditCard = createLucideIcon("credit-card", __iconNode9);
-    }
-  });
-
-  // node_modules/lucide-react/dist/esm/icons/dollar-sign.mjs
-  var __iconNode10, DollarSign;
-  var init_dollar_sign = __esm({
-    "node_modules/lucide-react/dist/esm/icons/dollar-sign.mjs"() {
-      init_createLucideIcon();
-      __iconNode10 = [
-        ["line", { x1: "12", x2: "12", y1: "2", y2: "22", key: "7eqyqh" }],
-        ["path", { d: "M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6", key: "1b0p4s" }]
-      ];
-      DollarSign = createLucideIcon("dollar-sign", __iconNode10);
-    }
-  });
-
-  // node_modules/lucide-react/dist/esm/icons/lock.mjs
-  var __iconNode11, Lock;
-  var init_lock = __esm({
-    "node_modules/lucide-react/dist/esm/icons/lock.mjs"() {
-      init_createLucideIcon();
-      __iconNode11 = [
-        ["rect", { width: "18", height: "11", x: "3", y: "11", rx: "2", ry: "2", key: "1w4ew1" }],
-        ["path", { d: "M7 11V7a5 5 0 0 1 10 0v4", key: "fwvmzm" }]
-      ];
-      Lock = createLucideIcon("lock", __iconNode11);
+      __iconNode5 = [["path", { d: "M21 12a9 9 0 1 1-6.219-8.56", key: "13zald" }]];
+      LoaderCircle = createLucideIcon("loader-circle", __iconNode5);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/log-out.mjs
-  var __iconNode12, LogOut;
+  var __iconNode6, LogOut;
   var init_log_out = __esm({
     "node_modules/lucide-react/dist/esm/icons/log-out.mjs"() {
       init_createLucideIcon();
-      __iconNode12 = [
+      __iconNode6 = [
         ["path", { d: "m16 17 5-5-5-5", key: "1bji2h" }],
         ["path", { d: "M21 12H9", key: "dn1m92" }],
         ["path", { d: "M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4", key: "1uf3rs" }]
       ];
-      LogOut = createLucideIcon("log-out", __iconNode12);
-    }
-  });
-
-  // node_modules/lucide-react/dist/esm/icons/map-pin.mjs
-  var __iconNode13, MapPin;
-  var init_map_pin = __esm({
-    "node_modules/lucide-react/dist/esm/icons/map-pin.mjs"() {
-      init_createLucideIcon();
-      __iconNode13 = [
-        [
-          "path",
-          {
-            d: "M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0",
-            key: "1r0f0z"
-          }
-        ],
-        ["circle", { cx: "12", cy: "10", r: "3", key: "ilqhr7" }]
-      ];
-      MapPin = createLucideIcon("map-pin", __iconNode13);
-    }
-  });
-
-  // node_modules/lucide-react/dist/esm/icons/minus.mjs
-  var __iconNode14, Minus;
-  var init_minus = __esm({
-    "node_modules/lucide-react/dist/esm/icons/minus.mjs"() {
-      init_createLucideIcon();
-      __iconNode14 = [["path", { d: "M5 12h14", key: "1ays0h" }]];
-      Minus = createLucideIcon("minus", __iconNode14);
-    }
-  });
-
-  // node_modules/lucide-react/dist/esm/icons/plus.mjs
-  var __iconNode15, Plus;
-  var init_plus = __esm({
-    "node_modules/lucide-react/dist/esm/icons/plus.mjs"() {
-      init_createLucideIcon();
-      __iconNode15 = [
-        ["path", { d: "M5 12h14", key: "1ays0h" }],
-        ["path", { d: "M12 5v14", key: "s699le" }]
-      ];
-      Plus = createLucideIcon("plus", __iconNode15);
+      LogOut = createLucideIcon("log-out", __iconNode6);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/search.mjs
-  var __iconNode16, Search;
+  var __iconNode7, Search;
   var init_search = __esm({
     "node_modules/lucide-react/dist/esm/icons/search.mjs"() {
       init_createLucideIcon();
-      __iconNode16 = [
+      __iconNode7 = [
         ["path", { d: "m21 21-4.34-4.34", key: "14j7rj" }],
         ["circle", { cx: "11", cy: "11", r: "8", key: "4ej97u" }]
       ];
-      Search = createLucideIcon("search", __iconNode16);
+      Search = createLucideIcon("search", __iconNode7);
     }
   });
 
-  // node_modules/lucide-react/dist/esm/icons/shopping-bag.mjs
-  var __iconNode17, ShoppingBag;
-  var init_shopping_bag = __esm({
-    "node_modules/lucide-react/dist/esm/icons/shopping-bag.mjs"() {
+  // node_modules/lucide-react/dist/esm/icons/shield.mjs
+  var __iconNode8, Shield;
+  var init_shield = __esm({
+    "node_modules/lucide-react/dist/esm/icons/shield.mjs"() {
       init_createLucideIcon();
-      __iconNode17 = [
-        ["path", { d: "M16 10a4 4 0 0 1-8 0", key: "1ltviw" }],
-        ["path", { d: "M3.103 6.034h17.794", key: "awc11p" }],
+      __iconNode8 = [
         [
           "path",
           {
-            d: "M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z",
-            key: "o988cm"
+            d: "M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z",
+            key: "oel41y"
           }
         ]
       ];
-      ShoppingBag = createLucideIcon("shopping-bag", __iconNode17);
+      Shield = createLucideIcon("shield", __iconNode8);
     }
   });
 
-  // node_modules/lucide-react/dist/esm/icons/trash-2.mjs
-  var __iconNode18, Trash2;
-  var init_trash_2 = __esm({
-    "node_modules/lucide-react/dist/esm/icons/trash-2.mjs"() {
+  // node_modules/lucide-react/dist/esm/icons/trending-up.mjs
+  var __iconNode9, TrendingUp;
+  var init_trending_up = __esm({
+    "node_modules/lucide-react/dist/esm/icons/trending-up.mjs"() {
       init_createLucideIcon();
-      __iconNode18 = [
-        ["path", { d: "M10 11v6", key: "nco0om" }],
-        ["path", { d: "M14 11v6", key: "outv1u" }],
-        ["path", { d: "M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6", key: "miytrc" }],
-        ["path", { d: "M3 6h18", key: "d0wm0j" }],
-        ["path", { d: "M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2", key: "e791ji" }]
+      __iconNode9 = [
+        ["path", { d: "M16 7h6v6", key: "box55l" }],
+        ["path", { d: "m22 7-8.5 8.5-5-5L2 17", key: "1t1m79" }]
       ];
-      Trash2 = createLucideIcon("trash-2", __iconNode18);
+      TrendingUp = createLucideIcon("trending-up", __iconNode9);
     }
   });
 
-  // node_modules/lucide-react/dist/esm/icons/user.mjs
-  var __iconNode19, User;
-  var init_user = __esm({
-    "node_modules/lucide-react/dist/esm/icons/user.mjs"() {
+  // node_modules/lucide-react/dist/esm/icons/x.mjs
+  var __iconNode10, X;
+  var init_x = __esm({
+    "node_modules/lucide-react/dist/esm/icons/x.mjs"() {
       init_createLucideIcon();
-      __iconNode19 = [
-        ["path", { d: "M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2", key: "975kel" }],
-        ["circle", { cx: "12", cy: "7", r: "4", key: "17ys0d" }]
+      __iconNode10 = [
+        ["path", { d: "M18 6 6 18", key: "1bl5f8" }],
+        ["path", { d: "m6 6 12 12", key: "d8bk6v" }]
       ];
-      User = createLucideIcon("user", __iconNode19);
-    }
-  });
-
-  // node_modules/lucide-react/dist/esm/icons/users.mjs
-  var __iconNode20, Users;
-  var init_users = __esm({
-    "node_modules/lucide-react/dist/esm/icons/users.mjs"() {
-      init_createLucideIcon();
-      __iconNode20 = [
-        ["path", { d: "M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2", key: "1yyitq" }],
-        ["path", { d: "M16 3.128a4 4 0 0 1 0 7.744", key: "16gr8j" }],
-        ["path", { d: "M22 21v-2a4 4 0 0 0-3-3.87", key: "kshegd" }],
-        ["circle", { cx: "9", cy: "7", r: "4", key: "nufk8" }]
-      ];
-      Users = createLucideIcon("users", __iconNode20);
+      X = createLucideIcon("x", __iconNode10);
     }
   });
 
@@ -25309,26 +25158,16 @@
   var init_lucide_react = __esm({
     "node_modules/lucide-react/dist/esm/lucide-react.mjs"() {
       "use strict";
-      init_circle_check_big();
-      init_circle_plus();
-      init_activity();
+      init_loader_circle();
       init_arrow_up_right();
-      init_calendar();
       init_chevron_down();
       init_chevron_left();
       init_chevron_right();
-      init_credit_card();
-      init_dollar_sign();
-      init_lock();
       init_log_out();
-      init_map_pin();
-      init_minus();
-      init_plus();
       init_search();
-      init_shopping_bag();
-      init_trash_2();
-      init_user();
-      init_users();
+      init_shield();
+      init_trending_up();
+      init_x();
     }
   });
 
@@ -25611,18 +25450,18 @@
         function isValidElement2(object) {
           return "object" === typeof object && null !== object && object.$$typeof === REACT_ELEMENT_TYPE;
         }
-        var React10 = require_react(), REACT_ELEMENT_TYPE = /* @__PURE__ */ Symbol.for("react.transitional.element"), REACT_PORTAL_TYPE = /* @__PURE__ */ Symbol.for("react.portal"), REACT_FRAGMENT_TYPE = /* @__PURE__ */ Symbol.for("react.fragment"), REACT_STRICT_MODE_TYPE = /* @__PURE__ */ Symbol.for("react.strict_mode"), REACT_PROFILER_TYPE = /* @__PURE__ */ Symbol.for("react.profiler"), REACT_CONSUMER_TYPE = /* @__PURE__ */ Symbol.for("react.consumer"), REACT_CONTEXT_TYPE = /* @__PURE__ */ Symbol.for("react.context"), REACT_FORWARD_REF_TYPE = /* @__PURE__ */ Symbol.for("react.forward_ref"), REACT_SUSPENSE_TYPE = /* @__PURE__ */ Symbol.for("react.suspense"), REACT_SUSPENSE_LIST_TYPE = /* @__PURE__ */ Symbol.for("react.suspense_list"), REACT_MEMO_TYPE = /* @__PURE__ */ Symbol.for("react.memo"), REACT_LAZY_TYPE = /* @__PURE__ */ Symbol.for("react.lazy"), REACT_ACTIVITY_TYPE = /* @__PURE__ */ Symbol.for("react.activity"), REACT_CLIENT_REFERENCE = /* @__PURE__ */ Symbol.for("react.client.reference"), ReactSharedInternals = React10.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE, hasOwnProperty = Object.prototype.hasOwnProperty, isArrayImpl = Array.isArray, createTask = console.createTask ? console.createTask : function() {
+        var React9 = require_react(), REACT_ELEMENT_TYPE = /* @__PURE__ */ Symbol.for("react.transitional.element"), REACT_PORTAL_TYPE = /* @__PURE__ */ Symbol.for("react.portal"), REACT_FRAGMENT_TYPE = /* @__PURE__ */ Symbol.for("react.fragment"), REACT_STRICT_MODE_TYPE = /* @__PURE__ */ Symbol.for("react.strict_mode"), REACT_PROFILER_TYPE = /* @__PURE__ */ Symbol.for("react.profiler"), REACT_CONSUMER_TYPE = /* @__PURE__ */ Symbol.for("react.consumer"), REACT_CONTEXT_TYPE = /* @__PURE__ */ Symbol.for("react.context"), REACT_FORWARD_REF_TYPE = /* @__PURE__ */ Symbol.for("react.forward_ref"), REACT_SUSPENSE_TYPE = /* @__PURE__ */ Symbol.for("react.suspense"), REACT_SUSPENSE_LIST_TYPE = /* @__PURE__ */ Symbol.for("react.suspense_list"), REACT_MEMO_TYPE = /* @__PURE__ */ Symbol.for("react.memo"), REACT_LAZY_TYPE = /* @__PURE__ */ Symbol.for("react.lazy"), REACT_ACTIVITY_TYPE = /* @__PURE__ */ Symbol.for("react.activity"), REACT_CLIENT_REFERENCE = /* @__PURE__ */ Symbol.for("react.client.reference"), ReactSharedInternals = React9.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE, hasOwnProperty = Object.prototype.hasOwnProperty, isArrayImpl = Array.isArray, createTask = console.createTask ? console.createTask : function() {
           return null;
         };
-        React10 = {
+        React9 = {
           react_stack_bottom_frame: function(callStackForError) {
             return callStackForError();
           }
         };
         var specialPropKeyWarningShown;
         var didWarnAboutElementRef = {};
-        var unknownOwnerDebugStack = React10.react_stack_bottom_frame.bind(
-          React10,
+        var unknownOwnerDebugStack = React9.react_stack_bottom_frame.bind(
+          React9,
           UnknownOwner
         )();
         var unknownOwnerDebugTask = createTask(getTaskName(UnknownOwner));
@@ -56757,1229 +56596,372 @@ ${suffix}`;
     }
   });
 
-  // components/admin-dashboard.tsx
-  function AdminDashboard() {
-    const [activeTab, setActiveTab] = React8.useState("telemetry");
-    const [loading, setLoading] = React8.useState(true);
-    const [error, setError] = React8.useState(null);
-    const [users, setUsers] = React8.useState([]);
-    const [orders, setOrders] = React8.useState([]);
-    const [reservations, setReservations] = React8.useState([]);
-    const [messages, setMessages] = React8.useState([]);
-    const [menuItems, setMenuItems] = React8.useState([]);
+  // components/sidebar-portal.tsx
+  function SidebarPortal() {
+    const [isOpen, setIsOpen] = React8.useState(false);
+    const [session, setSession] = React8.useState(null);
+    const [profile, setProfile] = React8.useState(null);
+    const [loading, setLoading] = React8.useState(false);
+    const [customerOrders, setCustomerOrders] = React8.useState([]);
+    const [expandedOrders, setExpandedOrders] = React8.useState({});
+    const [allOrders, setAllOrders] = React8.useState([]);
+    const [adminSubTab, setAdminSubTab] = React8.useState("overview");
     const [searchQuery, setSearchQuery] = React8.useState("");
-    const [roleFilter, setRoleFilter] = React8.useState("all");
     const [statusFilter, setStatusFilter] = React8.useState("all");
-    const [currentPage, setCurrentPage] = React8.useState(1);
-    const itemsPerPage = 8;
-    const [newItem, setNewItem] = React8.useState({
-      name: "",
-      price: "",
-      category: "starters",
-      description: "",
-      is_available: 1
-    });
-    const fetchData = async () => {
-      setLoading(true);
-      setError(null);
+    const [menuItems, setMenuItems] = React8.useState([]);
+    React8.useEffect(() => {
+      const handleOpen = () => setIsOpen(true);
+      const handleClose = () => setIsOpen(false);
+      window.addEventListener("ltk-sidebar-open", handleOpen);
+      window.addEventListener("ltk-sidebar-close", handleClose);
+      supabase.auth.getSession().then(({ data: { session: session2 } }) => {
+        setSession(session2);
+        if (session2?.user) {
+          fetchUserProfile(session2.user.id);
+        }
+      });
+      const { data: { subscription } } = supabase.auth.onAuthStateChange((event, newSession) => {
+        setSession(newSession);
+        if (newSession?.user) {
+          fetchUserProfile(newSession.user.id);
+        } else {
+          setProfile(null);
+          setCustomerOrders([]);
+          setAllOrders([]);
+        }
+      });
+      const handleKeyDown = (e) => {
+        if (e.key === "Escape") setIsOpen(false);
+      };
+      window.addEventListener("keydown", handleKeyDown);
+      return () => {
+        window.removeEventListener("ltk-sidebar-open", handleOpen);
+        window.removeEventListener("ltk-sidebar-close", handleClose);
+        window.removeEventListener("keydown", handleKeyDown);
+        subscription.unsubscribe();
+      };
+    }, []);
+    const fetchUserProfile = async (userId) => {
       try {
-        const { data: profilesData, error: profilesErr } = await supabase.from("profiles").select("*");
-        if (profilesErr) throw profilesErr;
-        const { data: allOrdersData, error: ordersErr } = await supabase.from("orders").select("*, order_items(*)");
-        if (ordersErr) throw ordersErr;
-        const usersList = (profilesData || []).map((p) => {
-          const userOrders = (allOrdersData || []).filter((o) => o.user_id === p.id);
-          return {
-            id: p.id,
-            email: p.email,
-            first_name: p.first_name || "",
-            last_name: p.last_name || "",
-            avatar_url: p.avatar_url || null,
-            role: p.role || "customer",
-            disabled: p.status === "disabled" ? 1 : 0,
-            created_at: p.created_at,
-            orders_count: userOrders.length
-          };
-        });
-        setUsers(usersList);
-        const mappedOrders = (allOrdersData || []).map((o) => ({
-          id: o.id,
-          user_id: o.user_id || "",
-          status: o.status || "pending",
-          total_amount: Number(o.total || 0),
-          notes: o.notes || null,
-          created_at: o.created_at,
-          items: (o.order_items || []).map((oi) => ({
-            id: oi.id,
-            menu_id: oi.id,
-            menu_name: oi.menu_name || "",
-            quantity: Number(oi.quantity || 1),
-            price_at_sale: Number(oi.price || 0)
-          }))
-        }));
-        setOrders(mappedOrders);
-        const { data: resData, error: resErr } = await supabase.from("reservations").select("*").order("created_at", { ascending: false });
-        if (resErr) throw resErr;
-        setReservations(resData || []);
-        const { data: msgData, error: msgErr } = await supabase.from("messages").select("*").order("created_at", { ascending: false });
-        if (msgErr) throw msgErr;
-        setMessages(msgData || []);
-        const { data: menuData, error: menuErr } = await supabase.from("menu").select("*").order("created_at", { ascending: true });
-        if (menuErr) throw menuErr;
-        setMenuItems((menuData || []).map((m) => ({
-          id: m.id,
-          name: m.name,
-          price: Number(m.price),
-          category: m.category,
-          description: m.description || "",
-          is_available: m.is_available ? 1 : 0
-        })));
-      } catch (err) {
-        setError(err.message || "Failed to communicate with Supabase. Check credentials.");
-      } finally {
-        setLoading(false);
+        const { data, error } = await supabase.from("profiles").select("*").eq("id", userId).single();
+        if (error && error.code !== "PGRST116") throw error;
+        setProfile(data);
+      } catch (e) {
+        console.warn("[Sidebar] Profile fetch error:", e);
       }
     };
     React8.useEffect(() => {
-      fetchData();
-    }, []);
-    const handleChangeRole = async (userId, newRole) => {
-      try {
-        const { error: error2 } = await supabase.from("profiles").update({ role: newRole }).eq("id", userId);
-        if (error2) throw error2;
-        setUsers(users.map((u) => u.id === userId ? { ...u, role: newRole } : u));
-      } catch (err) {
-        alert("Error updating role: " + err.message);
-      }
-    };
-    const handleToggleUserStatus = async (userId, currentDisabled) => {
-      const newDisabled = currentDisabled === 1 ? 0 : 1;
-      const newStatus = newDisabled === 1 ? "disabled" : "active";
-      try {
-        const { error: error2 } = await supabase.from("profiles").update({ status: newStatus }).eq("id", userId);
-        if (error2) throw error2;
-        setUsers(users.map((u) => u.id === userId ? { ...u, disabled: newDisabled } : u));
-      } catch (err) {
-        alert("Error updating user status: " + err.message);
-      }
-    };
-    const handleDeleteUser = async (userId) => {
-      if (!confirm("Are you sure you want to delete this user profile? This is irreversible.")) return;
-      try {
-        const { error: error2 } = await supabase.from("profiles").delete().eq("id", userId);
-        if (error2) throw error2;
-        setUsers(users.filter((u) => u.id !== userId));
-      } catch (err) {
-        alert("Error deleting user: " + err.message);
-      }
-    };
-    const handleUpdateOrderStatus = async (orderId, newStatus) => {
-      try {
-        const { error: error2 } = await supabase.from("orders").update({ status: newStatus }).eq("id", orderId);
-        if (error2) throw error2;
-        setOrders(orders.map((o) => o.id === orderId ? { ...o, status: newStatus } : o));
-      } catch (err) {
-        alert("Error updating order status: " + err.message);
-      }
-    };
-    const handleUpdateReservationStatus = async (resId, newStatus) => {
-      try {
-        const { error: error2 } = await supabase.from("reservations").update({ status: newStatus }).eq("id", resId);
-        if (error2) throw error2;
-        setReservations(reservations.map((r2) => r2.id === resId ? { ...r2, status: newStatus } : r2));
-      } catch (err) {
-        alert("Error updating reservation status: " + err.message);
-      }
-    };
-    const handleUpdateMessageStatus = async (msgId, newStatus) => {
-      try {
-        const { error: error2 } = await supabase.from("messages").update({ status: newStatus }).eq("id", msgId);
-        if (error2) throw error2;
-        setMessages(messages.map((m) => m.id === msgId ? { ...m, status: newStatus } : m));
-      } catch (err) {
-        alert("Error updating message status: " + err.message);
-      }
-    };
-    const handleAddMenuItem = async (e) => {
-      e.preventDefault();
-      if (!newItem.name || !newItem.price) {
-        alert("Please fill name and price.");
-        return;
-      }
-      const priceVal = parseFloat(newItem.price);
-      if (isNaN(priceVal) || priceVal <= 0) {
-        alert("Price must be a positive number.");
-        return;
-      }
-      try {
-        const { data, error: error2 } = await supabase.from("menu").insert({
-          name: newItem.name,
-          price: priceVal,
-          category: newItem.category,
-          description: newItem.description,
-          is_available: true
-        }).select().single();
-        if (error2) throw error2;
-        const created = {
-          id: data.id,
-          name: data.name,
-          price: Number(data.price),
-          category: data.category,
-          description: data.description || "",
-          is_available: data.is_available ? 1 : 0
-        };
-        setMenuItems([...menuItems, created]);
-        setNewItem({ name: "", price: "", category: "starters", description: "", is_available: 1 });
-      } catch (err) {
-        alert("Error injecting menu item: " + err.message);
-      }
-    };
-    const handleDeleteMenuItem = async (menuId) => {
-      if (!confirm("Are you sure you want to delete this menu item?")) return;
-      try {
-        const { error: error2 } = await supabase.from("menu").delete().eq("id", menuId);
-        if (error2) throw error2;
-        setMenuItems(menuItems.filter((m) => m.id !== menuId));
-      } catch (err) {
-        alert("Error deleting menu item: " + err.message);
-      }
-    };
-    const totalUsers = users.length;
-    const disabledUsers = users.filter((u) => u.disabled === 1).length;
-    const activeUsersCount = totalUsers - disabledUsers;
-    const totalOrdersCount = orders.length;
-    const pendingOrders = orders.filter((o) => o.status === "pending" || o.status === "preparing").length;
-    const completedOrders = orders.filter((o) => o.status === "completed" || o.status === "delivered").length;
-    const totalReservations = reservations.length;
-    const totalRevenue = orders.filter((o) => o.status === "completed" || o.status === "delivered" || o.status === "ready").reduce((sum, o) => sum + o.total_amount, 0);
-    const filteredUsers = users.filter((u) => {
-      const matchesSearch = (u.first_name + " " + u.last_name).toLowerCase().includes(searchQuery.toLowerCase()) || u.email.toLowerCase().includes(searchQuery.toLowerCase()) || u.id.toLowerCase().includes(searchQuery.toLowerCase());
-      const matchesRole = roleFilter === "all" || u.role === roleFilter;
-      const matchesStatus = statusFilter === "all" || statusFilter === "active" && u.disabled === 0 || statusFilter === "disabled" && u.disabled === 1;
-      return matchesSearch && matchesRole && matchesStatus;
-    });
-    const paginatedUsers = filteredUsers.slice((currentPage - 1) * itemsPerPage, currentPage * itemsPerPage);
-    const totalPages = Math.ceil(filteredUsers.length / itemsPerPage) || 1;
-    return /* @__PURE__ */ React8.createElement("div", { className: "flex min-h-screen text-[#E0E0E0] bg-[#0A0A0A] font-mono select-none", style: {
-      backgroundImage: `
-        linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px)
-      `,
-      backgroundSize: "20px 20px"
-    } }, /* @__PURE__ */ React8.createElement("aside", { className: "w-[280px] border-r border-[#333] p-8 flex flex-col justify-between bg-[rgba(10,10,10,0.8)] backdrop-blur-md sticky top-0 h-screen" }, /* @__PURE__ */ React8.createElement("div", { className: "flex flex-col" }, /* @__PURE__ */ React8.createElement("div", { className: "font-sans font-[900] text-[1.5rem] tracking-[-0.04em] mb-16 text-white" }, "LTK", /* @__PURE__ */ React8.createElement("span", { className: "text-[#FF3300]" }, "_"), "ADMIN"), /* @__PURE__ */ React8.createElement("nav", { className: "flex flex-col gap-2" }, [
-      { id: "telemetry", label: "01 // Telemetry" },
-      { id: "users", label: "02 // User Registry" },
-      { id: "orders", label: "03 // Order Manifest" },
-      { id: "reservations", label: "04 // Reservations" },
-      { id: "messages", label: "05 // Inbox Messages" },
-      { id: "menu", label: "06 // Menu Override" }
-    ].map((tab) => /* @__PURE__ */ React8.createElement(
-      "button",
-      {
-        key: tab.id,
-        onClick: () => {
-          setActiveTab(tab.id);
-          setSearchQuery("");
-          setCurrentPage(1);
-        },
-        className: cn(
-          "text-left py-4 text-xs font-bold uppercase tracking-wider border-b border-[#333] transition-all hover:text-white hover:pl-2",
-          activeTab === tab.id ? "text-white pl-2 border-[#FF3300]" : "text-[#888]"
-        )
-      },
-      tab.label
-    )))), /* @__PURE__ */ React8.createElement(
-      "button",
-      {
-        onClick: () => {
-          document.cookie = "ltk_access=; Max-Age=0; path=/;";
-          document.cookie = "ltk_refresh=; Max-Age=0; path=/;";
-          window.location.href = "index.html";
-        },
-        className: "text-left text-[#555] uppercase text-[0.8rem] font-bold flex items-center gap-2 hover:text-[#FF3300] transition-colors"
-      },
-      /* @__PURE__ */ React8.createElement(LogOut, { size: 16 }),
-      " Exit Terminal"
-    )), /* @__PURE__ */ React8.createElement("main", { className: "flex-1 p-16 overflow-y-auto" }, /* @__PURE__ */ React8.createElement(AnimatePresence, { mode: "wait" }, loading ? /* @__PURE__ */ React8.createElement(
-      motion.div,
-      {
-        key: "loading",
-        initial: { opacity: 0 },
-        animate: { opacity: 1 },
-        exit: { opacity: 0 },
-        className: "flex flex-col items-center justify-center h-[60vh] text-center"
-      },
-      /* @__PURE__ */ React8.createElement("div", { className: "w-12 h-12 border-2 border-t-[#FF3300] border-r-transparent border-l-transparent border-b-transparent rounded-full animate-spin mb-4" }),
-      /* @__PURE__ */ React8.createElement("div", { className: "uppercase tracking-widest text-[#666]" }, "Acquiring telemetry payload...")
-    ) : error ? /* @__PURE__ */ React8.createElement(
-      motion.div,
-      {
-        key: "error",
-        initial: { opacity: 0 },
-        animate: { opacity: 1 },
-        exit: { opacity: 0 },
-        className: "border border-[#FF3300] p-8 text-center bg-[rgba(255,51,0,0.05)]"
-      },
-      /* @__PURE__ */ React8.createElement("div", { className: "text-[#FF3300] uppercase font-bold tracking-widest mb-4" }, "Connection Fault"),
-      /* @__PURE__ */ React8.createElement("p", { className: "text-xs" }, error),
-      /* @__PURE__ */ React8.createElement(
-        "button",
-        {
-          onClick: fetchData,
-          className: "mt-6 px-4 py-2 border border-[#FF3300] text-[#FF3300] text-xs uppercase hover:bg-[#FF3300] hover:text-[#0A0A0A] transition-colors"
-        },
-        "Retry Telemetry Fetch"
-      )
-    ) : /* @__PURE__ */ React8.createElement(
-      motion.div,
-      {
-        key: activeTab,
-        initial: { opacity: 0, y: 10, skewX: 2 },
-        animate: { opacity: 1, y: 0, skewX: 0 },
-        exit: { opacity: 0, y: -10, skewX: -2 },
-        transition: { duration: 0.25 },
-        className: "w-full"
-      },
-      activeTab === "telemetry" && /* @__PURE__ */ React8.createElement("div", null, /* @__PURE__ */ React8.createElement("h1", { className: "font-sans font-[900] text-6xl uppercase tracking-[-0.05em] mb-12 border-b border-[#333] pb-4" }, "SYS_TELEMETRY"), /* @__PURE__ */ React8.createElement("div", { className: "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-px bg-[#333] border border-[#333] mb-12" }, /* @__PURE__ */ React8.createElement("div", { className: "bg-[#0A0A0A] p-8 flex flex-col h-48 justify-between" }, /* @__PURE__ */ React8.createElement("div", { className: "text-[0.75rem] uppercase text-[#666] flex items-center justify-between" }, "Total Users ", /* @__PURE__ */ React8.createElement(Users, { size: 14, className: "text-[#666]" })), /* @__PURE__ */ React8.createElement("div", { className: "font-sans font-[900] text-5xl text-white" }, totalUsers)), /* @__PURE__ */ React8.createElement("div", { className: "bg-[#0A0A0A] p-8 flex flex-col h-48 justify-between" }, /* @__PURE__ */ React8.createElement("div", { className: "text-[0.75rem] uppercase text-[#666] flex items-center justify-between" }, "Active Logins ", /* @__PURE__ */ React8.createElement(Activity, { size: 14, className: "text-[#50e3c2]" })), /* @__PURE__ */ React8.createElement("div", { className: "font-sans font-[900] text-5xl text-[#50e3c2]" }, activeUsersCount)), /* @__PURE__ */ React8.createElement("div", { className: "bg-[#0A0A0A] p-8 flex flex-col h-48 justify-between" }, /* @__PURE__ */ React8.createElement("div", { className: "text-[0.75rem] uppercase text-[#666] flex items-center justify-between" }, "Active Orders ", /* @__PURE__ */ React8.createElement(ShoppingBag, { size: 14, className: "text-[#FF3300]" })), /* @__PURE__ */ React8.createElement("div", { className: "font-sans font-[900] text-5xl text-[#FF3300]" }, pendingOrders)), /* @__PURE__ */ React8.createElement("div", { className: "bg-[#0A0A0A] p-8 flex flex-col h-48 justify-between" }, /* @__PURE__ */ React8.createElement("div", { className: "text-[0.75rem] uppercase text-[#666] flex items-center justify-between" }, "Gross Receipts ", /* @__PURE__ */ React8.createElement(DollarSign, { size: 14, className: "text-white" })), /* @__PURE__ */ React8.createElement("div", { className: "font-sans font-[900] text-5xl text-white" }, "$", totalRevenue.toFixed(2)))), /* @__PURE__ */ React8.createElement("div", { className: "grid grid-cols-1 lg:grid-cols-3 gap-8" }, /* @__PURE__ */ React8.createElement("div", { className: "border border-[#333] p-8 col-span-2" }, /* @__PURE__ */ React8.createElement("h2", { className: "font-sans font-[900] text-xl uppercase tracking-wider mb-6 text-[#FF3300] flex items-center gap-2" }, /* @__PURE__ */ React8.createElement(Activity, { size: 18 }), " Real-Time Telemetry Feed"), /* @__PURE__ */ React8.createElement("div", { className: "flex flex-col gap-4 max-h-[350px] overflow-y-auto pr-2" }, orders.length === 0 ? /* @__PURE__ */ React8.createElement("div", { className: "text-[#666] text-xs py-8 text-center uppercase" }, "No active pipeline logs.") : orders.slice(0, 5).map((o) => /* @__PURE__ */ React8.createElement("div", { key: o.id, className: "text-xs flex justify-between items-start border-b border-[#222] pb-3 last:border-b-0" }, /* @__PURE__ */ React8.createElement("div", { className: "flex flex-col gap-1" }, /* @__PURE__ */ React8.createElement("span", { className: "font-bold text-white" }, "PIPELINE // ORDER_PLACE // ", o.id.substring(0, 8).toUpperCase()), /* @__PURE__ */ React8.createElement("span", { className: "text-[#666]" }, new Date(o.created_at).toLocaleString())), /* @__PURE__ */ React8.createElement("span", { className: cn(
-        "border px-2 py-0.5 text-[0.6rem] font-bold uppercase",
-        o.status === "completed" || o.status === "delivered" ? "border-[#50e3c2] text-[#50e3c2]" : "border-[#f5a623] text-[#f5a623]"
-      ) }, o.status))))), /* @__PURE__ */ React8.createElement("div", { className: "border border-[#333] p-8 flex flex-col justify-between" }, /* @__PURE__ */ React8.createElement("div", null, /* @__PURE__ */ React8.createElement("h2", { className: "font-sans font-[900] text-xl uppercase tracking-wider mb-6 text-white flex items-center gap-2" }, /* @__PURE__ */ React8.createElement(CircleCheckBig, { size: 18 }), " Pipe Check"), /* @__PURE__ */ React8.createElement("div", { className: "flex flex-col gap-3 text-xs" }, /* @__PURE__ */ React8.createElement("div", { className: "flex justify-between" }, /* @__PURE__ */ React8.createElement("span", { className: "text-[#666]" }, "COMPLETED ORDERS:"), /* @__PURE__ */ React8.createElement("span", { className: "text-white font-bold" }, completedOrders)), /* @__PURE__ */ React8.createElement("div", { className: "flex justify-between" }, /* @__PURE__ */ React8.createElement("span", { className: "text-[#666]" }, "PENDING RESERVATIONS:"), /* @__PURE__ */ React8.createElement("span", { className: "text-white font-bold" }, reservations.filter((r2) => r2.status === "upcoming").length)), /* @__PURE__ */ React8.createElement("div", { className: "flex justify-between" }, /* @__PURE__ */ React8.createElement("span", { className: "text-[#666]" }, "CUSTOMER INQUIRIES:"), /* @__PURE__ */ React8.createElement("span", { className: "text-white font-bold" }, messages.filter((m) => m.status === "pending").length)), /* @__PURE__ */ React8.createElement("div", { className: "flex justify-between" }, /* @__PURE__ */ React8.createElement("span", { className: "text-[#666]" }, "TOTAL MENU DISHES:"), /* @__PURE__ */ React8.createElement("span", { className: "text-white font-bold" }, menuItems.length)))), /* @__PURE__ */ React8.createElement("div", { className: "text-[0.65rem] text-[#555] uppercase mt-8 border-t border-[#222] pt-4" }, "LTK NODE TELEMETRY SOURCE // 127.0.0.1")))),
-      activeTab === "users" && /* @__PURE__ */ React8.createElement("div", null, /* @__PURE__ */ React8.createElement("h1", { className: "font-sans font-[900] text-6xl uppercase tracking-[-0.05em] mb-12 border-b border-[#333] pb-4" }, "USER_REGISTRY"), /* @__PURE__ */ React8.createElement("div", { className: "flex flex-col md:flex-row justify-between gap-4 mb-8" }, /* @__PURE__ */ React8.createElement("div", { className: "relative flex-1" }, /* @__PURE__ */ React8.createElement(Search, { className: "absolute left-4 top-1/2 -translate-y-1/2 text-[#555]", size: 16 }), /* @__PURE__ */ React8.createElement(
-        "input",
-        {
-          type: "text",
-          placeholder: "SEARCH BY NAME, EMAIL, OR ID...",
-          value: searchQuery,
-          onChange: (e) => {
-            setSearchQuery(e.target.value);
-            setCurrentPage(1);
-          },
-          className: "w-full bg-transparent border border-[#333] text-white text-xs pl-12 pr-4 py-3 outline-none focus:border-[#FF3300]"
+      if (!session?.user?.id) return;
+      fetchCustomerOrders();
+      const channel = supabase.channel(`realtime-customer-${session.user.id}`).on(
+        "postgres_changes",
+        { event: "*", schema: "public", table: "orders", filter: `user_id=eq.${session.user.id}` },
+        () => {
+          fetchCustomerOrders();
         }
-      )), /* @__PURE__ */ React8.createElement("div", { className: "flex gap-2" }, /* @__PURE__ */ React8.createElement(
-        "select",
-        {
-          value: roleFilter,
-          onChange: (e) => {
-            setRoleFilter(e.target.value);
-            setCurrentPage(1);
-          },
-          className: "bg-[#0A0A0A] border border-[#333] text-[#888] text-xs px-4 py-3 outline-none focus:border-[#FF3300] cursor-pointer"
-        },
-        /* @__PURE__ */ React8.createElement("option", { value: "all" }, "ALL ROLES"),
-        /* @__PURE__ */ React8.createElement("option", { value: "customer" }, "CUSTOMER"),
-        /* @__PURE__ */ React8.createElement("option", { value: "staff" }, "STAFF"),
-        /* @__PURE__ */ React8.createElement("option", { value: "manager" }, "MANAGER"),
-        /* @__PURE__ */ React8.createElement("option", { value: "admin" }, "ADMIN"),
-        /* @__PURE__ */ React8.createElement("option", { value: "super_admin" }, "SUPER_ADMIN")
-      ), /* @__PURE__ */ React8.createElement(
-        "select",
-        {
-          value: statusFilter,
-          onChange: (e) => {
-            setStatusFilter(e.target.value);
-            setCurrentPage(1);
-          },
-          className: "bg-[#0A0A0A] border border-[#333] text-[#888] text-xs px-4 py-3 outline-none focus:border-[#FF3300] cursor-pointer"
-        },
-        /* @__PURE__ */ React8.createElement("option", { value: "all" }, "ALL STATUSES"),
-        /* @__PURE__ */ React8.createElement("option", { value: "active" }, "ACTIVE"),
-        /* @__PURE__ */ React8.createElement("option", { value: "disabled" }, "DISABLED")
-      ))), /* @__PURE__ */ React8.createElement("div", { className: "border border-[#333] overflow-x-auto" }, /* @__PURE__ */ React8.createElement("table", { className: "w-full text-left border-collapse" }, /* @__PURE__ */ React8.createElement("thead", null, /* @__PURE__ */ React8.createElement("tr", { className: "border-b border-[#333] text-[0.7rem] uppercase text-[#666]" }, /* @__PURE__ */ React8.createElement("th", { className: "p-4 font-normal" }, "Avatar"), /* @__PURE__ */ React8.createElement("th", { className: "p-4 font-normal" }, "Details"), /* @__PURE__ */ React8.createElement("th", { className: "p-4 font-normal" }, "Access Role"), /* @__PURE__ */ React8.createElement("th", { className: "p-4 font-normal" }, "State"), /* @__PURE__ */ React8.createElement("th", { className: "p-4 font-normal" }, "Date Joined"), /* @__PURE__ */ React8.createElement("th", { className: "p-4 font-normal text-right" }, "Actions"))), /* @__PURE__ */ React8.createElement("tbody", { className: "text-xs" }, paginatedUsers.length === 0 ? /* @__PURE__ */ React8.createElement("tr", null, /* @__PURE__ */ React8.createElement("td", { colSpan: 6, className: "p-8 text-center text-[#666] uppercase" }, "No matching users in telemetry database.")) : paginatedUsers.map((u) => /* @__PURE__ */ React8.createElement("tr", { key: u.id, className: "border-b border-[#222] hover:bg-[rgba(255,255,255,0.01)] transition-colors" }, /* @__PURE__ */ React8.createElement("td", { className: "p-4" }, /* @__PURE__ */ React8.createElement("div", { className: "w-10 h-10 rounded border border-[#333] flex items-center justify-center overflow-hidden bg-[#111]" }, u.avatar_url ? /* @__PURE__ */ React8.createElement("img", { src: u.avatar_url, alt: "", className: "w-full h-full object-cover" }) : /* @__PURE__ */ React8.createElement("span", { className: "font-bold text-[#666] text-xs uppercase" }, u.first_name[0] || u.email[0]))), /* @__PURE__ */ React8.createElement("td", { className: "p-4" }, /* @__PURE__ */ React8.createElement("div", { className: "font-bold text-white uppercase" }, u.first_name || "Unset", " ", u.last_name || "Profile"), /* @__PURE__ */ React8.createElement("div", { className: "text-[0.7rem] text-[#666] mt-0.5" }, u.email), /* @__PURE__ */ React8.createElement("div", { className: "text-[0.65rem] text-[#444] mt-0.5" }, u.id)), /* @__PURE__ */ React8.createElement("td", { className: "p-4 font-bold text-white" }, /* @__PURE__ */ React8.createElement(
-        "select",
-        {
-          value: u.role,
-          onChange: (e) => handleChangeRole(u.id, e.target.value),
-          className: "bg-transparent border border-transparent hover:border-[#333] text-white font-mono text-xs outline-none cursor-pointer p-1"
-        },
-        /* @__PURE__ */ React8.createElement("option", { value: "customer", className: "bg-[#0A0A0A]" }, "customer"),
-        /* @__PURE__ */ React8.createElement("option", { value: "staff", className: "bg-[#0A0A0A]" }, "staff"),
-        /* @__PURE__ */ React8.createElement("option", { value: "manager", className: "bg-[#0A0A0A]" }, "manager"),
-        /* @__PURE__ */ React8.createElement("option", { value: "admin", className: "bg-[#0A0A0A]" }, "admin"),
-        /* @__PURE__ */ React8.createElement("option", { value: "super_admin", className: "bg-[#0A0A0A]" }, "super_admin")
-      )), /* @__PURE__ */ React8.createElement("td", { className: "p-4" }, /* @__PURE__ */ React8.createElement("span", { className: cn(
-        "border px-2 py-0.5 text-[0.65rem] font-bold uppercase",
-        u.disabled === 1 ? "border-[#FF3300] text-[#FF3300]" : "border-[#50e3c2] text-[#50e3c2]"
-      ) }, u.disabled === 1 ? "Disabled" : "Active")), /* @__PURE__ */ React8.createElement("td", { className: "p-4 text-[#888]" }, new Date(u.created_at).toLocaleDateString()), /* @__PURE__ */ React8.createElement("td", { className: "p-4 text-right" }, /* @__PURE__ */ React8.createElement("div", { className: "flex justify-end gap-2" }, /* @__PURE__ */ React8.createElement(
-        "button",
-        {
-          onClick: () => handleToggleUserStatus(u.id, u.disabled),
-          className: cn(
-            "px-3 py-1 border text-[0.65rem] font-bold uppercase transition-colors",
-            u.disabled === 1 ? "border-[#50e3c2] text-[#50e3c2] hover:bg-[#50e3c2] hover:text-[#0A0A0A]" : "border-[#FF3300] text-[#FF3300] hover:bg-[#FF3300] hover:text-[#0A0A0A]"
-          )
-        },
-        u.disabled === 1 ? "Enable" : "Disable"
-      ), /* @__PURE__ */ React8.createElement(
-        "button",
-        {
-          onClick: () => handleDeleteUser(u.id),
-          className: "px-2 py-1 border border-[#666] text-[#666] hover:border-[#FF3300] hover:text-[#FF3300] transition-colors"
-        },
-        /* @__PURE__ */ React8.createElement(Trash2, { size: 12 })
-      )))))))), /* @__PURE__ */ React8.createElement("div", { className: "flex justify-between items-center mt-6 text-xs text-[#666]" }, /* @__PURE__ */ React8.createElement("div", null, "Showing ", filteredUsers.length === 0 ? 0 : (currentPage - 1) * itemsPerPage + 1, " - ", Math.min(currentPage * itemsPerPage, filteredUsers.length), " of ", filteredUsers.length, " telemetry units"), /* @__PURE__ */ React8.createElement("div", { className: "flex gap-2" }, /* @__PURE__ */ React8.createElement(
-        "button",
-        {
-          disabled: currentPage === 1,
-          onClick: () => setCurrentPage(currentPage - 1),
-          className: "p-2 border border-[#333] hover:border-white disabled:opacity-20 disabled:hover:border-[#333] transition-colors text-white"
-        },
-        /* @__PURE__ */ React8.createElement(ChevronLeft, { size: 16 })
-      ), /* @__PURE__ */ React8.createElement(
-        "button",
-        {
-          disabled: currentPage === totalPages,
-          onClick: () => setCurrentPage(currentPage + 1),
-          className: "p-2 border border-[#333] hover:border-white disabled:opacity-20 disabled:hover:border-[#333] transition-colors text-white"
-        },
-        /* @__PURE__ */ React8.createElement(ChevronRight, { size: 16 })
-      )))),
-      activeTab === "orders" && /* @__PURE__ */ React8.createElement("div", null, /* @__PURE__ */ React8.createElement("h1", { className: "font-sans font-[900] text-6xl uppercase tracking-[-0.05em] mb-12 border-b border-[#333] pb-4" }, "ORDER_MANIFEST"), /* @__PURE__ */ React8.createElement("div", { className: "border border-[#333] overflow-x-auto" }, /* @__PURE__ */ React8.createElement("table", { className: "w-full text-left border-collapse" }, /* @__PURE__ */ React8.createElement("thead", null, /* @__PURE__ */ React8.createElement("tr", { className: "border-b border-[#333] text-[0.7rem] uppercase text-[#666]" }, /* @__PURE__ */ React8.createElement("th", { className: "p-4 font-normal" }, "Order ID"), /* @__PURE__ */ React8.createElement("th", { className: "p-4 font-normal" }, "Customer"), /* @__PURE__ */ React8.createElement("th", { className: "p-4 font-normal" }, "Receipt Price"), /* @__PURE__ */ React8.createElement("th", { className: "p-4 font-normal" }, "Date Created"), /* @__PURE__ */ React8.createElement("th", { className: "p-4 font-normal" }, "Pipeline Status"), /* @__PURE__ */ React8.createElement("th", { className: "p-4 font-normal text-right" }, "Progress Action"))), /* @__PURE__ */ React8.createElement("tbody", { className: "text-xs" }, orders.length === 0 ? /* @__PURE__ */ React8.createElement("tr", null, /* @__PURE__ */ React8.createElement("td", { colSpan: 6, className: "p-8 text-center text-[#666] uppercase" }, "No orders registered in system.")) : orders.map((o) => /* @__PURE__ */ React8.createElement("tr", { key: o.id, className: "border-b border-[#222] hover:bg-[rgba(255,255,255,0.01)] transition-colors" }, /* @__PURE__ */ React8.createElement("td", { className: "p-4 font-bold text-white" }, o.id.substring(0, 8).toUpperCase(), o.notes && /* @__PURE__ */ React8.createElement("div", { className: "text-[0.65rem] text-[#f5a623] font-normal mt-1 lowercase" }, 'note: "', o.notes, '"')), /* @__PURE__ */ React8.createElement("td", { className: "p-4 text-[#888]" }, o.user_id), /* @__PURE__ */ React8.createElement("td", { className: "p-4 font-bold text-white" }, "$", o.total_amount.toFixed(2)), /* @__PURE__ */ React8.createElement("td", { className: "p-4 text-[#666]" }, new Date(o.created_at).toLocaleString()), /* @__PURE__ */ React8.createElement("td", { className: "p-4" }, /* @__PURE__ */ React8.createElement("span", { className: cn(
-        "border px-2 py-0.5 text-[0.65rem] font-bold uppercase",
-        o.status === "completed" || o.status === "delivered" ? "border-[#50e3c2] text-[#50e3c2]" : o.status === "cancelled" ? "border-[#FF3300] text-[#FF3300]" : "border-[#f5a623] text-[#f5a623]"
-      ) }, o.status)), /* @__PURE__ */ React8.createElement("td", { className: "p-4 text-right" }, /* @__PURE__ */ React8.createElement("div", { className: "flex justify-end gap-1" }, o.status === "pending" && /* @__PURE__ */ React8.createElement(
-        "button",
-        {
-          onClick: () => handleUpdateOrderStatus(o.id, "preparing"),
-          className: "px-3 py-1 border border-[#f5a623] text-[#f5a623] hover:bg-[#f5a623] hover:text-[#0A0A0A] text-[0.65rem] font-bold uppercase transition-all"
-        },
-        "Prepare"
-      ), o.status === "preparing" && /* @__PURE__ */ React8.createElement(
-        "button",
-        {
-          onClick: () => handleUpdateOrderStatus(o.id, "ready"),
-          className: "px-3 py-1 border border-[#50e3c2] text-[#50e3c2] hover:bg-[#50e3c2] hover:text-[#0A0A0A] text-[0.65rem] font-bold uppercase transition-all"
-        },
-        "Ready"
-      ), o.status === "ready" && /* @__PURE__ */ React8.createElement(
-        "button",
-        {
-          onClick: () => handleUpdateOrderStatus(o.id, "delivered"),
-          className: "px-3 py-1 border border-[#50e3c2] text-[#50e3c2] hover:bg-[#50e3c2] hover:text-[#0A0A0A] text-[0.65rem] font-bold uppercase transition-all"
-        },
-        "Complete"
-      ), o.status !== "delivered" && o.status !== "cancelled" && /* @__PURE__ */ React8.createElement(
-        "button",
-        {
-          onClick: () => handleUpdateOrderStatus(o.id, "cancelled"),
-          className: "px-2 py-1 border border-[#666] text-[#666] hover:border-[#FF3300] hover:text-[#FF3300] text-[0.65rem] transition-colors"
-        },
-        "Cancel"
-      ))))))))),
-      activeTab === "reservations" && /* @__PURE__ */ React8.createElement("div", null, /* @__PURE__ */ React8.createElement("h1", { className: "font-sans font-[900] text-6xl uppercase tracking-[-0.05em] mb-12 border-b border-[#333] pb-4" }, "RESERVATIONS"), /* @__PURE__ */ React8.createElement("div", { className: "border border-[#333] overflow-x-auto" }, /* @__PURE__ */ React8.createElement("table", { className: "w-full text-left border-collapse" }, /* @__PURE__ */ React8.createElement("thead", null, /* @__PURE__ */ React8.createElement("tr", { className: "border-b border-[#333] text-[0.7rem] uppercase text-[#666]" }, /* @__PURE__ */ React8.createElement("th", { className: "p-4 font-normal" }, "Client"), /* @__PURE__ */ React8.createElement("th", { className: "p-4 font-normal" }, "Contact"), /* @__PURE__ */ React8.createElement("th", { className: "p-4 font-normal" }, "Covers"), /* @__PURE__ */ React8.createElement("th", { className: "p-4 font-normal" }, "Schedule Time"), /* @__PURE__ */ React8.createElement("th", { className: "p-4 font-normal" }, "Status"), /* @__PURE__ */ React8.createElement("th", { className: "p-4 font-normal text-right" }, "Action"))), /* @__PURE__ */ React8.createElement("tbody", { className: "text-xs" }, reservations.length === 0 ? /* @__PURE__ */ React8.createElement("tr", null, /* @__PURE__ */ React8.createElement("td", { colSpan: 6, className: "p-8 text-center text-[#666] uppercase" }, "No reservations requested.")) : reservations.map((r2) => /* @__PURE__ */ React8.createElement("tr", { key: r2.id, className: "border-b border-[#222] hover:bg-[rgba(255,255,255,0.01)] transition-colors" }, /* @__PURE__ */ React8.createElement("td", { className: "p-4 font-bold text-white uppercase" }, r2.name, r2.special_requests && /* @__PURE__ */ React8.createElement("div", { className: "text-[0.65rem] text-[#f5a623] font-normal mt-1 lowercase" }, 'requests: "', r2.special_requests, '"')), /* @__PURE__ */ React8.createElement("td", { className: "p-4 text-[#888]" }, /* @__PURE__ */ React8.createElement("div", null, r2.email), /* @__PURE__ */ React8.createElement("div", { className: "text-[0.7rem] text-[#555] mt-0.5" }, r2.phone || "No phone")), /* @__PURE__ */ React8.createElement("td", { className: "p-4 font-bold text-white" }, r2.guest_count, " covers"), /* @__PURE__ */ React8.createElement("td", { className: "p-4 text-[#666]" }, new Date(r2.reservation_time).toLocaleString()), /* @__PURE__ */ React8.createElement("td", { className: "p-4" }, /* @__PURE__ */ React8.createElement("span", { className: cn(
-        "border px-2 py-0.5 text-[0.65rem] font-bold uppercase",
-        r2.status === "completed" ? "border-[#50e3c2] text-[#50e3c2]" : r2.status === "cancelled" ? "border-[#FF3300] text-[#FF3300]" : "border-[#f5a623] text-[#f5a623]"
-      ) }, r2.status)), /* @__PURE__ */ React8.createElement("td", { className: "p-4 text-right" }, /* @__PURE__ */ React8.createElement("div", { className: "flex justify-end gap-1" }, r2.status === "upcoming" && /* @__PURE__ */ React8.createElement(React8.Fragment, null, /* @__PURE__ */ React8.createElement(
-        "button",
-        {
-          onClick: () => handleUpdateReservationStatus(r2.id, "completed"),
-          className: "px-3 py-1 border border-[#50e3c2] text-[#50e3c2] hover:bg-[#50e3c2] hover:text-[#0A0A0A] text-[0.65rem] font-bold uppercase transition-all"
-        },
-        "Complete"
-      ), /* @__PURE__ */ React8.createElement(
-        "button",
-        {
-          onClick: () => handleUpdateReservationStatus(r2.id, "cancelled"),
-          className: "px-2 py-1 border border-[#666] text-[#666] hover:border-[#FF3300] hover:text-[#FF3300] text-[0.65rem] transition-colors"
-        },
-        "Cancel"
-      )))))))))),
-      activeTab === "messages" && /* @__PURE__ */ React8.createElement("div", null, /* @__PURE__ */ React8.createElement("h1", { className: "font-sans font-[900] text-6xl uppercase tracking-[-0.05em] mb-12 border-b border-[#333] pb-4" }, "INBOX_MESSAGES"), /* @__PURE__ */ React8.createElement("div", { className: "border border-[#333] overflow-x-auto" }, /* @__PURE__ */ React8.createElement("table", { className: "w-full text-left border-collapse" }, /* @__PURE__ */ React8.createElement("thead", null, /* @__PURE__ */ React8.createElement("tr", { className: "border-b border-[#333] text-[0.7rem] uppercase text-[#666]" }, /* @__PURE__ */ React8.createElement("th", { className: "p-4 font-normal" }, "From"), /* @__PURE__ */ React8.createElement("th", { className: "p-4 font-normal" }, "Contact"), /* @__PURE__ */ React8.createElement("th", { className: "p-4 font-normal" }, "Inquiry Description"), /* @__PURE__ */ React8.createElement("th", { className: "p-4 font-normal" }, "Status"), /* @__PURE__ */ React8.createElement("th", { className: "p-4 font-normal text-right" }, "Action"))), /* @__PURE__ */ React8.createElement("tbody", { className: "text-xs" }, messages.length === 0 ? /* @__PURE__ */ React8.createElement("tr", null, /* @__PURE__ */ React8.createElement("td", { colSpan: 5, className: "p-8 text-center text-[#666] uppercase" }, "No inbox submissions.")) : messages.map((m) => /* @__PURE__ */ React8.createElement("tr", { key: m.id, className: "border-b border-[#222] hover:bg-[rgba(255,255,255,0.01)] transition-colors" }, /* @__PURE__ */ React8.createElement("td", { className: "p-4 font-bold text-white uppercase" }, m.name), /* @__PURE__ */ React8.createElement("td", { className: "p-4 text-[#888]" }, m.email), /* @__PURE__ */ React8.createElement("td", { className: "p-4 text-[#E0E0E0] max-w-[300px] break-words whitespace-pre-wrap font-mono" }, '"', m.message, '"'), /* @__PURE__ */ React8.createElement("td", { className: "p-4" }, /* @__PURE__ */ React8.createElement("span", { className: cn(
-        "border px-2 py-0.5 text-[0.65rem] font-bold uppercase",
-        m.status === "read" ? "border-[#888] text-[#888]" : m.status === "replied" ? "border-[#50e3c2] text-[#50e3c2]" : "border-[#FF3300] text-[#FF3300]"
-      ) }, m.status)), /* @__PURE__ */ React8.createElement("td", { className: "p-4 text-right" }, /* @__PURE__ */ React8.createElement("div", { className: "flex justify-end gap-1" }, m.status === "pending" && /* @__PURE__ */ React8.createElement(
-        "button",
-        {
-          onClick: () => handleUpdateMessageStatus(m.id, "read"),
-          className: "px-3 py-1 border border-white text-white hover:bg-white hover:text-[#0A0A0A] text-[0.65rem] font-bold uppercase transition-all"
-        },
-        "Mark Read"
-      ), m.status !== "replied" && /* @__PURE__ */ React8.createElement(
-        "button",
-        {
-          onClick: () => handleUpdateMessageStatus(m.id, "replied"),
-          className: "px-3 py-1 border border-[#50e3c2] text-[#50e3c2] hover:bg-[#50e3c2] hover:text-[#0A0A0A] text-[0.65rem] font-bold uppercase transition-all"
-        },
-        "Replied"
-      ))))))))),
-      activeTab === "menu" && /* @__PURE__ */ React8.createElement("div", null, /* @__PURE__ */ React8.createElement("h1", { className: "font-sans font-[900] text-6xl uppercase tracking-[-0.05em] mb-12 border-b border-[#333] pb-4" }, "MENU_OVERRIDE"), /* @__PURE__ */ React8.createElement("div", { className: "border border-[#333] p-8 mb-12" }, /* @__PURE__ */ React8.createElement("h2", { className: "font-sans font-[900] text-xl uppercase tracking-wider mb-6 text-[#FF3300]" }, "Add New Item"), /* @__PURE__ */ React8.createElement("form", { onSubmit: handleAddMenuItem, className: "flex flex-col gap-6" }, /* @__PURE__ */ React8.createElement("div", { className: "grid grid-cols-1 md:grid-cols-3 gap-6" }, /* @__PURE__ */ React8.createElement("div", { className: "flex flex-col gap-2" }, /* @__PURE__ */ React8.createElement("label", { className: "text-[0.65rem] text-[#666] uppercase font-bold" }, "Item Name"), /* @__PURE__ */ React8.createElement(
-        "input",
-        {
-          type: "text",
-          placeholder: "e.g. Suya Tacos",
-          value: newItem.name,
-          onChange: (e) => setNewItem({ ...newItem, name: e.target.value }),
-          className: "bg-transparent border-b border-[#333] text-white text-xs py-2 outline-none focus:border-[#FF3300]"
-        }
-      )), /* @__PURE__ */ React8.createElement("div", { className: "flex flex-col gap-2" }, /* @__PURE__ */ React8.createElement("label", { className: "text-[0.65rem] text-[#666] uppercase font-bold" }, "Price ($)"), /* @__PURE__ */ React8.createElement(
-        "input",
-        {
-          type: "text",
-          placeholder: "e.g. 24",
-          value: newItem.price,
-          onChange: (e) => setNewItem({ ...newItem, price: e.target.value }),
-          className: "bg-transparent border-b border-[#333] text-white text-xs py-2 outline-none focus:border-[#FF3300]"
-        }
-      )), /* @__PURE__ */ React8.createElement("div", { className: "flex flex-col gap-2" }, /* @__PURE__ */ React8.createElement("label", { className: "text-[0.65rem] text-[#666] uppercase font-bold" }, "Category"), /* @__PURE__ */ React8.createElement(
-        "select",
-        {
-          value: newItem.category,
-          onChange: (e) => setNewItem({ ...newItem, category: e.target.value }),
-          className: "bg-[#0A0A0A] border-b border-[#333] text-[#888] text-xs py-2 outline-none focus:border-[#FF3300] cursor-pointer"
-        },
-        /* @__PURE__ */ React8.createElement("option", { value: "starters" }, "Starters"),
-        /* @__PURE__ */ React8.createElement("option", { value: "mains" }, "Mains"),
-        /* @__PURE__ */ React8.createElement("option", { value: "desserts" }, "Desserts"),
-        /* @__PURE__ */ React8.createElement("option", { value: "drinks" }, "Drinks")
-      ))), /* @__PURE__ */ React8.createElement("div", { className: "flex flex-col gap-2" }, /* @__PURE__ */ React8.createElement("label", { className: "text-[0.65rem] text-[#666] uppercase font-bold" }, "Description"), /* @__PURE__ */ React8.createElement(
-        "input",
-        {
-          type: "text",
-          placeholder: "Brief dish description...",
-          value: newItem.description,
-          onChange: (e) => setNewItem({ ...newItem, description: e.target.value }),
-          className: "bg-transparent border-b border-[#333] text-white text-xs py-2 outline-none focus:border-[#FF3300]"
-        }
-      )), /* @__PURE__ */ React8.createElement(
-        "button",
-        {
-          type: "submit",
-          className: "align-self-start px-6 py-3 border border-[#FF3300] text-[#FF3300] hover:bg-[#FF3300] hover:text-[#0A0A0A] text-xs font-bold uppercase transition-all flex items-center gap-2"
-        },
-        /* @__PURE__ */ React8.createElement(CirclePlus, { size: 14 }),
-        " Inject into DB"
-      ))), /* @__PURE__ */ React8.createElement("div", { className: "border border-[#333] overflow-x-auto" }, /* @__PURE__ */ React8.createElement("table", { className: "w-full text-left border-collapse" }, /* @__PURE__ */ React8.createElement("thead", null, /* @__PURE__ */ React8.createElement("tr", { className: "border-b border-[#333] text-[0.7rem] uppercase text-[#666]" }, /* @__PURE__ */ React8.createElement("th", { className: "p-4 font-normal" }, "ID"), /* @__PURE__ */ React8.createElement("th", { className: "p-4 font-normal" }, "Name"), /* @__PURE__ */ React8.createElement("th", { className: "p-4 font-normal" }, "Category"), /* @__PURE__ */ React8.createElement("th", { className: "p-4 font-normal" }, "Price"), /* @__PURE__ */ React8.createElement("th", { className: "p-4 font-normal text-right" }, "Action"))), /* @__PURE__ */ React8.createElement("tbody", { className: "text-xs" }, menuItems.map((m) => /* @__PURE__ */ React8.createElement("tr", { key: m.id, className: "border-b border-[#222] hover:bg-[rgba(255,255,255,0.01)] transition-colors" }, /* @__PURE__ */ React8.createElement("td", { className: "p-4 text-[#666] font-mono" }, m.id.substring(0, 8).toUpperCase()), /* @__PURE__ */ React8.createElement("td", { className: "p-4" }, /* @__PURE__ */ React8.createElement("div", { className: "font-bold text-white uppercase" }, m.name), /* @__PURE__ */ React8.createElement("div", { className: "text-[0.7rem] text-[#666] mt-0.5" }, m.description || "No description provided.")), /* @__PURE__ */ React8.createElement("td", { className: "p-4 font-mono text-[#888] uppercase" }, m.category), /* @__PURE__ */ React8.createElement("td", { className: "p-4 font-bold text-white" }, "$", m.price.toFixed(2)), /* @__PURE__ */ React8.createElement("td", { className: "p-4 text-right" }, /* @__PURE__ */ React8.createElement(
-        "button",
-        {
-          onClick: () => handleDeleteMenuItem(m.id),
-          className: "px-2 py-1 border border-[#666] text-[#666] hover:border-[#FF3300] hover:text-[#FF3300] transition-colors"
-        },
-        /* @__PURE__ */ React8.createElement(Trash2, { size: 12 })
-      ))))))))
-    ))));
-  }
-  var React8;
-  var init_admin_dashboard = __esm({
-    "components/admin-dashboard.tsx"() {
-      React8 = __toESM(require_react());
-      init_es3();
-      init_lucide_react();
-      init_utils();
-      init_supabase();
-    }
-  });
-
-  // components/user-dashboard.tsx
-  function UserDashboard() {
-    const [activeTab, setActiveTab] = React9.useState("cart");
-    const [loading, setLoading] = React9.useState(true);
-    const [error, setError] = React9.useState(null);
-    const [cart, setCart] = React9.useState([]);
-    const [menuItems, setMenuItems] = React9.useState([]);
-    const [orders, setOrders] = React9.useState([]);
-    const [reservations, setReservations] = React9.useState([]);
-    const [addresses, setAddresses] = React9.useState([]);
-    const [favourites, setFavourites] = React9.useState([]);
-    const [profile, setProfile] = React9.useState({
-      firstName: "",
-      lastName: "",
-      avatarUrl: "",
-      email: ""
-    });
-    const [passwordState, setPasswordState] = React9.useState({
-      currentPassword: "",
-      newPassword: "",
-      confirmPassword: ""
-    });
-    const [newAddress, setNewAddress] = React9.useState({
-      addressLine1: "",
-      addressLine2: "",
-      city: "",
-      stateProvince: "",
-      postalCode: "",
-      country: "Canada",
-      isDefault: false
-    });
-    const [newRes, setNewRes] = React9.useState({
-      name: "",
-      email: "",
-      phone: "",
-      date: "",
-      time: "",
-      guests: "2",
-      notes: ""
-    });
-    const [orderNotes, setOrderNotes] = React9.useState("");
-    const [checkoutSuccess, setCheckoutSuccess] = React9.useState(false);
-    const loadCart = () => {
+      ).subscribe();
+      return () => {
+        supabase.removeChannel(channel);
+      };
+    }, [session?.user?.id]);
+    React8.useEffect(() => {
+      const isAdmin2 = profile && ["admin", "manager", "super_admin"].includes(profile.role);
+      if (!isAdmin2) return;
+      fetchAdminOrders();
+      fetchMenuItems();
+      const channel = supabase.channel("realtime-admin-orders").on("postgres_changes", { event: "*", schema: "public", table: "orders" }, () => {
+        fetchAdminOrders();
+      }).on("postgres_changes", { event: "*", schema: "public", table: "order_items" }, () => {
+        fetchAdminOrders();
+      }).subscribe();
+      return () => {
+        supabase.removeChannel(channel);
+      };
+    }, [profile?.role]);
+    const fetchCustomerOrders = async () => {
+      if (!session?.user?.id) return;
       try {
-        const items2 = JSON.parse(localStorage.getItem("ltk-cart") || "[]");
-        setCart(items2);
-      } catch (_) {
-        setCart([]);
+        const { data, error } = await supabase.from("orders").select("*, order_items(*)").eq("user_id", session.user.id).order("created_at", { ascending: false });
+        if (error) throw error;
+        setCustomerOrders(data || []);
+      } catch (e) {
+        console.error("[Sidebar] Fetch customer orders error:", e);
       }
     };
-    const fetchData = async () => {
-      setLoading(true);
-      setError(null);
+    const fetchAdminOrders = async () => {
       try {
-        loadCart();
-        const { data: menuData, error: menuErr } = await supabase.from("menu").select("*");
-        if (menuErr) throw menuErr;
-        setMenuItems((menuData || []).map((m) => ({
-          id: m.id,
-          name: m.name,
-          price: Number(m.price)
-        })));
-        const { data: { session }, error: sessionErr } = await supabase.auth.getSession();
-        if (sessionErr) throw sessionErr;
-        if (!session || !session.user) throw new Error("No active session");
-        const { data: profileData, error: profileErr } = await supabase.from("profiles").select("*").eq("id", session.user.id).single();
-        const userObj = profileData || {};
-        setProfile({
-          firstName: userObj.first_name || "",
-          lastName: userObj.last_name || "",
-          avatarUrl: userObj.avatar_url || "",
-          email: session.user.email || ""
-        });
-        setNewRes((prev) => ({
-          ...prev,
-          name: `${userObj.first_name || ""} ${userObj.last_name || ""}`.trim(),
-          email: session.user.email || ""
-        }));
-        const { data: ordersData, error: ordersErr } = await supabase.from("orders").select("*, order_items(*)").eq("user_id", session.user.id).order("created_at", { ascending: false });
-        if (ordersErr) throw ordersErr;
-        const mappedOrders = (ordersData || []).map((o) => ({
-          id: o.id,
-          user_id: o.user_id || "",
-          status: o.status || "pending",
-          total_amount: Number(o.total || 0),
-          notes: o.notes || null,
-          created_at: o.created_at,
-          items: (o.order_items || []).map((oi) => ({
-            id: oi.id,
-            menu_id: oi.id,
-            menu_name: oi.menu_name || "",
-            quantity: Number(oi.quantity || 1),
-            price_at_sale: Number(oi.price || 0)
-          }))
-        }));
-        setOrders(mappedOrders);
-        const { data: resData, error: resErr } = await supabase.from("reservations").select("*").eq("user_id", session.user.id).order("created_at", { ascending: false });
-        if (resErr) throw resErr;
-        setReservations(resData || []);
-        const { data: addrData, error: addrErr } = await supabase.from("addresses").select("*").eq("user_id", session.user.id).order("created_at", { ascending: false });
-        if (addrErr) throw addrErr;
-        setAddresses((addrData || []).map((a) => ({
-          id: a.id,
-          address_line1: a.address_line1,
-          address_line2: a.address_line2 || null,
-          city: a.city,
-          state_province: a.state_province,
-          postal_code: a.postal_code,
-          country: a.country,
-          is_default: a.is_default ? 1 : 0
-        })));
-        const { data: favData } = await supabase.from("favourites").select("menu_name").eq("user_id", session.user.id);
-        setFavourites((favData || []).map((f) => f.menu_name));
-      } catch (err) {
-        setError(err.message || "Failed to sync customer profile metrics.");
+        const { data, error } = await supabase.from("orders").select("*, profiles(first_name, last_name, email, phone), order_items(*)").order("created_at", { ascending: false });
+        if (error) throw error;
+        setAllOrders(data || []);
+      } catch (e) {
+        console.error("[Sidebar] Fetch admin orders error:", e);
+      }
+    };
+    const fetchMenuItems = async () => {
+      try {
+        const { data, error } = await supabase.from("menu").select("*");
+        if (error) throw error;
+        setMenuItems(data || []);
+      } catch (e) {
+        console.error("[Sidebar] Fetch menu items error:", e);
+      }
+    };
+    const handleUpdateStatus = async (orderId, status) => {
+      try {
+        const { error } = await supabase.from("orders").update({ status }).eq("id", orderId);
+        if (error) throw error;
+      } catch (e) {
+        alert("Error updating order status: " + e.message);
+      }
+    };
+    const toggleExpandOrder = (id3) => {
+      setExpandedOrders((prev) => ({ ...prev, [id3]: !prev[id3] }));
+    };
+    const handleLogout = async () => {
+      try {
+        setLoading(true);
+        await supabase.auth.signOut();
+        localStorage.removeItem("ltk-user");
+        setIsOpen(false);
+      } catch (e) {
+        console.warn("Logout failed", e);
       } finally {
         setLoading(false);
       }
     };
-    React9.useEffect(() => {
-      fetchData();
-    }, []);
-    const handleToggleFavourite = async (menuName) => {
-      try {
-        const { data: { session } } = await supabase.auth.getSession();
-        if (!session || !session.user) return;
-        const isFav = favourites.includes(menuName);
-        if (isFav) {
-          const { error: error2 } = await supabase.from("favourites").delete().eq("user_id", session.user.id).eq("menu_name", menuName);
-          if (error2) throw error2;
-          setFavourites(favourites.filter((f) => f !== menuName));
-        } else {
-          const { error: error2 } = await supabase.from("favourites").insert({
-            user_id: session.user.id,
-            menu_name: menuName
-          });
-          if (error2) throw error2;
-          setFavourites([...favourites, menuName]);
+    const stats = React8.useMemo(() => {
+      const todayStr = (/* @__PURE__ */ new Date()).toISOString().split("T")[0];
+      const todayOrders = allOrders.filter((o) => o.created_at.startsWith(todayStr));
+      const paidOrders = allOrders.filter((o) => o.status !== "cancelled");
+      const todaySales = todayOrders.reduce((sum, o) => sum + Number(o.total || 0), 0);
+      const totalRevenue = paidOrders.reduce((sum, o) => sum + Number(o.total || 0), 0);
+      const averageOrderValue = paidOrders.length > 0 ? totalRevenue / paidOrders.length : 0;
+      const pendingCount = allOrders.filter((o) => o.status === "pending").length;
+      const preparingCount = allOrders.filter((o) => o.status === "preparing").length;
+      const completedCount = allOrders.filter((o) => o.status === "delivered").length;
+      const cancelledCount = allOrders.filter((o) => o.status === "cancelled").length;
+      const customerMap = {};
+      allOrders.forEach((o) => {
+        if (!o.user_id) return;
+        const name = o.profiles ? `${o.profiles.first_name} ${o.profiles.last_name}`.trim() : "Anonymous";
+        const email = o.profiles?.email || "No Email";
+        if (!customerMap[o.user_id]) {
+          customerMap[o.user_id] = { name, email, total: 0 };
         }
-      } catch (err) {
-        alert("Error toggling favourite: " + err.message);
-      }
-    };
-    const groupedCart = React9.useMemo(() => {
-      const map = {};
-      cart.forEach((item) => {
-        if (map[item.name]) {
-          map[item.name].quantity++;
-        } else {
-          const resolved = menuItems.find((m) => m.name.toLowerCase() === item.name.toLowerCase());
-          map[item.name] = {
-            name: item.name,
-            price: item.price,
-            quantity: 1,
-            menuId: resolved?.id
-          };
-        }
+        customerMap[o.user_id].total += Number(o.total || 0);
       });
-      return Object.values(map);
-    }, [cart, menuItems]);
-    const cartTotal = cart.reduce((sum, item) => sum + item.price, 0);
-    const updateCartItemQuantity = (name, diff) => {
-      let newCart = [...cart];
-      if (diff > 0) {
-        const target = cart.find((item) => item.name === name);
-        if (target) {
-          newCart.push({ name: target.name, price: target.price });
-        }
-      } else {
-        const index = newCart.findIndex((item) => item.name === name);
-        if (index !== -1) {
-          newCart.splice(index, 1);
-        }
-      }
-      localStorage.setItem("ltk-cart", JSON.stringify(newCart));
-      setCart(newCart);
-      const badges = document.querySelectorAll("#cartCountBadge");
-      badges.forEach((b) => b.textContent = String(newCart.length));
-    };
-    const removeCartItem = (name) => {
-      const newCart = cart.filter((item) => item.name !== name);
-      localStorage.setItem("ltk-cart", JSON.stringify(newCart));
-      setCart(newCart);
-      const badges = document.querySelectorAll("#cartCountBadge");
-      badges.forEach((b) => b.textContent = String(newCart.length));
-    };
-    const handleCheckout = async () => {
-      if (groupedCart.length === 0) return;
-      try {
-        const { data: { session } } = await supabase.auth.getSession();
-        if (!session || !session.user) throw new Error("No active session");
-        const { data: order, error: orderErr } = await supabase.from("orders").insert({
-          user_id: session.user.id,
-          total: cartTotal,
-          notes: orderNotes,
-          payment_method: "card",
-          status: "pending"
-        }).select().single();
-        if (orderErr) throw orderErr;
-        const itemsPayload = groupedCart.map((item) => ({
-          order_id: order.id,
-          menu_name: item.name,
-          quantity: item.quantity,
-          price: item.price,
-          subtotal: item.price * item.quantity
-        }));
-        const { error: itemsErr } = await supabase.from("order_items").insert(itemsPayload);
-        if (itemsErr) throw itemsErr;
-        localStorage.setItem("ltk-cart", "[]");
-        setCart([]);
-        setOrderNotes("");
-        setCheckoutSuccess(true);
-        const { data: ordersData } = await supabase.from("orders").select("*, order_items(*)").eq("user_id", session.user.id).order("created_at", { ascending: false });
-        const mappedOrders = (ordersData || []).map((o) => ({
-          id: o.id,
-          user_id: o.user_id || "",
-          status: o.status || "pending",
-          total_amount: Number(o.total || 0),
-          notes: o.notes || null,
-          created_at: o.created_at,
-          items: (o.order_items || []).map((oi) => ({
-            id: oi.id,
-            menu_id: oi.id,
-            menu_name: oi.menu_name || "",
-            quantity: Number(oi.quantity || 1),
-            price_at_sale: Number(oi.price || 0)
-          }))
-        }));
-        setOrders(mappedOrders);
-        const badges = document.querySelectorAll("#cartCountBadge");
-        badges.forEach((b) => b.textContent = "0");
-        setTimeout(() => setCheckoutSuccess(false), 5e3);
-      } catch (err) {
-        alert("Error placing order: " + err.message);
-      }
-    };
-    const handleBookTable = async (e) => {
-      e.preventDefault();
-      if (!newRes.date || !newRes.time || !newRes.guests) {
-        alert("Please choose date, time and guest count.");
-        return;
-      }
-      try {
-        const { data: { session } } = await supabase.auth.getSession();
-        const datetime = `${newRes.date}T${newRes.time}:00`;
-        const { data, error: error2 } = await supabase.from("reservations").insert({
-          user_id: session?.user?.id || null,
-          name: newRes.name,
-          email: newRes.email,
-          phone: newRes.phone || null,
-          reservation_time: datetime,
-          guest_count: parseInt(newRes.guests, 10),
-          special_requests: newRes.notes || null,
-          status: "upcoming"
-        }).select().single();
-        if (error2) throw error2;
-        setReservations([data, ...reservations]);
-        setNewRes((prev) => ({ ...prev, date: "", time: "", notes: "", phone: "" }));
-        alert("Reservation scheduled successfully!");
-      } catch (err) {
-        alert("Error booking reservation: " + err.message);
-      }
-    };
-    const handleCancelReservation = async (resId) => {
-      if (!confirm("Are you sure you want to cancel this table booking?")) return;
-      try {
-        const { error: error2 } = await supabase.from("reservations").update({ status: "cancelled" }).eq("id", resId);
-        if (error2) throw error2;
-        setReservations(reservations.map((r2) => r2.id === resId ? { ...r2, status: "cancelled" } : r2));
-      } catch (err) {
-        alert("Error cancelling reservation: " + err.message);
-      }
-    };
-    const handleAddAddress = async (e) => {
-      e.preventDefault();
-      if (!newAddress.addressLine1 || !newAddress.city || !newAddress.stateProvince || !newAddress.postalCode) {
-        alert("Please fill all required address fields.");
-        return;
-      }
-      try {
-        const { data: { session } } = await supabase.auth.getSession();
-        if (!session || !session.user) throw new Error("No active session");
-        if (newAddress.isDefault) {
-          await supabase.from("addresses").update({ is_default: false }).eq("user_id", session.user.id);
-        }
-        const { data, error: error2 } = await supabase.from("addresses").insert({
-          user_id: session.user.id,
-          address_line1: newAddress.addressLine1,
-          address_line2: newAddress.addressLine2 || null,
-          city: newAddress.city,
-          state_province: newAddress.stateProvince,
-          postal_code: newAddress.postalCode,
-          country: newAddress.country,
-          is_default: newAddress.isDefault
-        }).select().single();
-        if (error2) throw error2;
-        const created = {
-          id: data.id,
-          address_line1: data.address_line1,
-          address_line2: data.address_line2 || null,
-          city: data.city,
-          state_province: data.state_province,
-          postal_code: data.postal_code,
-          country: data.country,
-          is_default: data.is_default ? 1 : 0
-        };
-        setAddresses([created, ...addresses.map((a) => newAddress.isDefault ? { ...a, is_default: 0 } : a)]);
-        setNewAddress({
-          addressLine1: "",
-          addressLine2: "",
-          city: "",
-          stateProvince: "",
-          postalCode: "",
-          country: "Canada",
-          isDefault: false
+      const bestCustomers = Object.values(customerMap).sort((a, b) => b.total - a.total).slice(0, 5);
+      const productMap = {};
+      allOrders.forEach((o) => {
+        o.order_items?.forEach((item) => {
+          productMap[item.menu_name] = (productMap[item.menu_name] || 0) + item.quantity;
         });
-      } catch (err) {
-        alert("Error saving address: " + err.message);
+      });
+      const topProducts = Object.entries(productMap).map(([name, quantity]) => ({ name, quantity })).sort((a, b) => b.quantity - a.quantity).slice(0, 5);
+      return {
+        todaySales,
+        todayOrdersCount: todayOrders.length,
+        totalRevenue,
+        averageOrderValue,
+        pendingCount,
+        preparingCount,
+        completedCount,
+        cancelledCount,
+        bestCustomers,
+        topProducts,
+        totalCustomers: Object.keys(customerMap).length
+      };
+    }, [allOrders]);
+    const filteredOrders = React8.useMemo(() => {
+      return allOrders.filter((o) => {
+        const customerName = o.profiles ? `${o.profiles.first_name} ${o.profiles.last_name}`.toLowerCase() : "";
+        const customerEmail = o.profiles?.email?.toLowerCase() || "";
+        const matchesSearch = customerName.includes(searchQuery.toLowerCase()) || customerEmail.includes(searchQuery.toLowerCase()) || o.id.toLowerCase().includes(searchQuery.toLowerCase());
+        const matchesStatus = statusFilter === "all" || o.status === statusFilter;
+        return matchesSearch && matchesStatus;
+      });
+    }, [allOrders, searchQuery, statusFilter]);
+    const getProviderName = () => {
+      if (!session?.user) return "Email";
+      const identities = session.user.identities || [];
+      if (identities.length > 0) {
+        return identities[0].provider_name || identities[0].provider || "Email";
       }
+      return "Email";
     };
-    const handleUpdateProfile = async (e) => {
-      e.preventDefault();
-      try {
-        const { data: { session } } = await supabase.auth.getSession();
-        if (!session || !session.user) throw new Error("No active session");
-        const { error: error2 } = await supabase.from("profiles").update({
-          first_name: profile.firstName,
-          last_name: profile.lastName,
-          avatar_url: profile.avatarUrl
-        }).eq("id", session.user.id);
-        if (error2) throw error2;
-        alert("Profile details updated successfully!");
-      } catch (err) {
-        alert("Error updating profile: " + err.message);
-      }
-    };
-    const handleUpdatePassword = async (e) => {
-      e.preventDefault();
-      if (passwordState.newPassword !== passwordState.confirmPassword) {
-        alert("New passwords do not match!");
-        return;
-      }
-      try {
-        const { error: error2 } = await supabase.auth.updateUser({
-          password: passwordState.newPassword
-        });
-        if (error2) throw error2;
-        setPasswordState({ currentPassword: "", newPassword: "", confirmPassword: "" });
-        alert("Password updated successfully!");
-      } catch (err) {
-        alert("Error updating password: " + err.message);
-      }
-    };
-    return /* @__PURE__ */ React9.createElement("div", { className: "flex min-h-screen text-[#E0E0E0] bg-[#111111] font-mono select-none", style: {
-      backgroundImage: `
-        linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px)
-      `,
-      backgroundSize: "20px 20px"
-    } }, /* @__PURE__ */ React9.createElement("aside", { className: "w-[280px] border-r border-[#222] p-8 flex flex-col justify-between bg-[rgba(17,17,17,0.8)] backdrop-blur-md sticky top-0 h-screen" }, /* @__PURE__ */ React9.createElement("div", { className: "flex flex-col" }, /* @__PURE__ */ React9.createElement("div", { className: "font-sans font-[900] text-[1.5rem] tracking-[-0.04em] mb-16 text-white" }, "LTK", /* @__PURE__ */ React9.createElement("span", { className: "text-[#D4A520]" }, "_"), "USER"), /* @__PURE__ */ React9.createElement("nav", { className: "flex flex-col gap-2" }, [
-      { id: "cart", label: "01 // Active Cart" },
-      { id: "orders", label: "02 // Order Archive" },
-      { id: "reservations", label: "03 // Table Bookings" },
-      { id: "addresses", label: "04 // Saved Addresses" },
-      { id: "favourites", label: "05 // Saved Favourites" },
-      { id: "settings", label: "06 // Settings" }
-    ].map((tab) => /* @__PURE__ */ React9.createElement(
-      "button",
-      {
-        key: tab.id,
-        onClick: () => setActiveTab(tab.id),
-        className: cn(
-          "text-left py-4 text-xs font-bold uppercase tracking-wider border-b border-[#222] transition-all hover:text-white hover:pl-2",
-          activeTab === tab.id ? "text-white pl-2 border-[#D4A520]" : "text-[#888]"
-        )
-      },
-      tab.label
-    )))), /* @__PURE__ */ React9.createElement(
-      "button",
-      {
-        onClick: () => {
-          window.location.href = "index.html";
-        },
-        className: "text-left text-[#555] uppercase text-[0.8rem] font-bold flex items-center gap-2 hover:text-[#D4A520] transition-colors"
-      },
-      "\u2190 Back to Site"
-    )), /* @__PURE__ */ React9.createElement("main", { className: "flex-1 p-16 overflow-y-auto" }, /* @__PURE__ */ React9.createElement(AnimatePresence, { mode: "wait" }, loading ? /* @__PURE__ */ React9.createElement(
+    const isAdmin = profile && ["admin", "manager", "super_admin"].includes(profile.role);
+    return /* @__PURE__ */ React8.createElement(AnimatePresence, null, isOpen && /* @__PURE__ */ React8.createElement(React8.Fragment, null, /* @__PURE__ */ React8.createElement(
       motion.div,
       {
-        key: "loading",
         initial: { opacity: 0 },
         animate: { opacity: 1 },
         exit: { opacity: 0 },
-        className: "flex flex-col items-center justify-center h-[60vh] text-center"
-      },
-      /* @__PURE__ */ React9.createElement("div", { className: "w-12 h-12 border-2 border-t-[#D4A520] border-r-transparent border-l-transparent border-b-transparent rounded-full animate-spin mb-4" }),
-      /* @__PURE__ */ React9.createElement("div", { className: "uppercase tracking-widest text-[#666]" }, "Decrypting session manifest...")
-    ) : error ? /* @__PURE__ */ React9.createElement(
+        onClick: () => setIsOpen(false),
+        className: "fixed inset-0 bg-black/85 backdrop-blur-[10px] z-[9998]"
+      }
+    ), /* @__PURE__ */ React8.createElement(
       motion.div,
       {
-        key: "error",
-        initial: { opacity: 0 },
-        animate: { opacity: 1 },
-        exit: { opacity: 0 },
-        className: "border border-[#D4A520] p-8 text-center bg-[rgba(212,165,32,0.05)]"
+        initial: { x: "100%" },
+        animate: { x: 0 },
+        exit: { x: "100%" },
+        transition: { type: "spring", damping: 28, stiffness: 220 },
+        className: "fixed top-0 right-0 h-screen w-full md:w-[480px] bg-[#090B09] border-l border-white/5 shadow-[0_0_80px_rgba(0,0,0,0.9)] z-[9999] flex flex-col font-mono text-[#E0E0E0] select-none",
+        style: {
+          backgroundImage: `
+                linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px)
+              `,
+          backgroundSize: "20px 20px"
+        }
       },
-      /* @__PURE__ */ React9.createElement("div", { className: "text-[#D4A520] uppercase font-bold tracking-widest mb-4" }, "Pipeline Fault"),
-      /* @__PURE__ */ React9.createElement("p", { className: "text-xs" }, error),
-      /* @__PURE__ */ React9.createElement(
+      /* @__PURE__ */ React8.createElement("div", { className: "p-8 border-b border-white/5 flex justify-between items-center bg-[#070907] backdrop-blur-md" }, /* @__PURE__ */ React8.createElement("div", null, /* @__PURE__ */ React8.createElement("span", { className: "font-sans font-[900] text-[1.4rem] tracking-[-0.04em] text-white" }, "LTK", /* @__PURE__ */ React8.createElement("span", { className: "text-[#D4A520]" }, "_"), isAdmin ? "ADMIN" : "CONSOLE"), /* @__PURE__ */ React8.createElement("div", { className: "text-[0.62rem] text-[#666] tracking-[0.15em] uppercase mt-1" }, "System.active // authenticated")), /* @__PURE__ */ React8.createElement(
         "button",
         {
-          onClick: fetchData,
-          className: "mt-6 px-4 py-2 border border-[#D4A520] text-[#D4A520] text-xs uppercase hover:bg-[#D4A520] hover:text-[#0A0A0A] transition-colors"
+          onClick: () => setIsOpen(false),
+          className: "p-2 border border-white/10 hover:border-white/20 rounded-lg text-[#888] hover:text-white transition-colors"
         },
-        "Sync Data Feed"
-      )
-    ) : /* @__PURE__ */ React9.createElement(
-      motion.div,
-      {
-        key: activeTab,
-        initial: { opacity: 0, y: 10, skewX: 2 },
-        animate: { opacity: 1, y: 0, skewX: 0 },
-        exit: { opacity: 0, y: -10, skewX: -2 },
-        transition: { duration: 0.25 },
-        className: "w-full"
-      },
-      activeTab === "cart" && /* @__PURE__ */ React9.createElement("div", null, /* @__PURE__ */ React9.createElement("h1", { className: "font-sans font-[900] text-6xl uppercase tracking-[-0.05em] mb-12 border-b border-[#222] pb-4" }, "ACTIVE_CART"), checkoutSuccess ? /* @__PURE__ */ React9.createElement(
-        motion.div,
-        {
-          initial: { opacity: 0, scale: 0.95 },
-          animate: { opacity: 1, scale: 1 },
-          className: "border border-[#50e3c2] p-8 bg-[rgba(80,227,194,0.03)] text-center mb-12"
-        },
-        /* @__PURE__ */ React9.createElement("h2", { className: "text-[#50e3c2] text-xl font-bold uppercase tracking-wider mb-2" }, "Order Confirmed! \u{1F35B}"),
-        /* @__PURE__ */ React9.createElement("p", { className: "text-xs text-[#888]" }, "Your checkout payload was compiled and injected into the pipeline."),
-        /* @__PURE__ */ React9.createElement("p", { className: "text-xs text-[#888] mt-1" }, 'Review status logs under "Order Archive" to track kitchen preparation.')
-      ) : null, /* @__PURE__ */ React9.createElement("div", { className: "border border-[#222] overflow-x-auto bg-[rgba(0,0,0,0.2)]" }, /* @__PURE__ */ React9.createElement("table", { className: "w-full text-left border-collapse" }, /* @__PURE__ */ React9.createElement("thead", null, /* @__PURE__ */ React9.createElement("tr", { className: "border-b border-[#222] text-[0.7rem] uppercase text-[#666]" }, /* @__PURE__ */ React9.createElement("th", { className: "p-4 font-normal" }, "Item"), /* @__PURE__ */ React9.createElement("th", { className: "p-4 font-normal" }, "Qty"), /* @__PURE__ */ React9.createElement("th", { className: "p-4 font-normal" }, "Subtotal"), /* @__PURE__ */ React9.createElement("th", { className: "p-4 font-normal text-right" }, "Action"))), /* @__PURE__ */ React9.createElement("tbody", { className: "text-xs" }, groupedCart.length === 0 ? /* @__PURE__ */ React9.createElement("tr", null, /* @__PURE__ */ React9.createElement("td", { colSpan: 4, className: "p-12 text-center text-[#666] uppercase" }, "Your cart is empty. Slide items from the menu to populate.")) : groupedCart.map((item) => /* @__PURE__ */ React9.createElement("tr", { key: item.name, className: "border-b border-[#222] hover:bg-[rgba(255,255,255,0.01)] transition-colors" }, /* @__PURE__ */ React9.createElement("td", { className: "p-4" }, /* @__PURE__ */ React9.createElement("div", { className: "font-sans font-semibold text-white uppercase text-sm" }, item.name)), /* @__PURE__ */ React9.createElement("td", { className: "p-4" }, /* @__PURE__ */ React9.createElement("div", { className: "flex items-center gap-2" }, /* @__PURE__ */ React9.createElement(
+        /* @__PURE__ */ React8.createElement(X, { size: 18 })
+      )),
+      /* @__PURE__ */ React8.createElement("div", { className: "flex-1 overflow-y-auto p-8 space-y-8 scrollbar-thin" }, loading ? /* @__PURE__ */ React8.createElement("div", { className: "h-full flex flex-col items-center justify-center gap-4 py-20" }, /* @__PURE__ */ React8.createElement(LoaderCircle, { className: "animate-spin text-[#D4A520]", size: 32 }), /* @__PURE__ */ React8.createElement("span", { className: "text-xs uppercase tracking-widest text-[#666]" }, "Decrypting logs...")) : !session ? /* @__PURE__ */ React8.createElement("div", { className: "h-full flex flex-col items-center justify-center text-center p-8 border border-dashed border-white/10 rounded-2xl py-20" }, /* @__PURE__ */ React8.createElement("div", { className: "w-12 h-12 rounded-xl bg-white/5 flex items-center justify-center text-[#D4A520] mb-4" }, /* @__PURE__ */ React8.createElement(Shield, { size: 24 })), /* @__PURE__ */ React8.createElement("h3", { className: "font-sans font-bold text-white uppercase text-base" }, "Authentication Required"), /* @__PURE__ */ React8.createElement("p", { className: "text-xs text-[#888] mt-2 max-w-[280px]" }, "Please sign in to the platform to access your personal console dashboard."), /* @__PURE__ */ React8.createElement(
         "button",
         {
-          onClick: () => updateCartItemQuantity(item.name, -1),
-          className: "p-1 border border-[#333] hover:border-white text-white transition-colors"
-        },
-        /* @__PURE__ */ React9.createElement(Minus, { size: 10 })
-      ), /* @__PURE__ */ React9.createElement("span", { className: "font-bold text-white min-w-[20px] text-center" }, item.quantity), /* @__PURE__ */ React9.createElement(
-        "button",
-        {
-          onClick: () => updateCartItemQuantity(item.name, 1),
-          className: "p-1 border border-[#333] hover:border-white text-white transition-colors"
-        },
-        /* @__PURE__ */ React9.createElement(Plus, { size: 10 })
-      ))), /* @__PURE__ */ React9.createElement("td", { className: "p-4 font-bold text-white" }, "$", (item.price * item.quantity).toFixed(2)), /* @__PURE__ */ React9.createElement("td", { className: "p-4 text-right" }, /* @__PURE__ */ React9.createElement(
-        "button",
-        {
-          onClick: () => removeCartItem(item.name),
-          className: "px-2 py-1 border border-[#ff3300] text-[#ff3300] hover:bg-[#ff3300] hover:text-[#0A0A0A] text-[0.65rem] transition-colors"
-        },
-        "Remove"
-      ))))))), groupedCart.length > 0 && /* @__PURE__ */ React9.createElement("div", { className: "mt-8 flex flex-col md:flex-row gap-6" }, /* @__PURE__ */ React9.createElement("div", { className: "flex-1 flex flex-col gap-2" }, /* @__PURE__ */ React9.createElement("label", { className: "text-[0.65rem] text-[#666] uppercase font-bold" }, "Chef notes / instructions"), /* @__PURE__ */ React9.createElement(
-        "textarea",
-        {
-          rows: 3,
-          placeholder: "e.g. Extra spicy, packaging preferences...",
-          value: orderNotes,
-          onChange: (e) => setOrderNotes(e.target.value),
-          className: "bg-transparent border border-[#222] p-4 text-xs text-white outline-none focus:border-[#D4A520] resize-none"
-        }
-      )), /* @__PURE__ */ React9.createElement("div", { className: "border border-[#222] p-8 flex flex-col justify-between bg-[rgba(0,0,0,0.3)] md:w-[320px]" }, /* @__PURE__ */ React9.createElement("div", null, /* @__PURE__ */ React9.createElement("div", { className: "text-[0.7rem] text-[#666] uppercase" }, "Total Estimated"), /* @__PURE__ */ React9.createElement("div", { className: "font-sans font-[900] text-4xl text-[#D4A520] mt-1" }, "$", cartTotal.toFixed(2))), /* @__PURE__ */ React9.createElement(
-        "button",
-        {
-          onClick: handleCheckout,
-          className: "mt-6 w-full py-4 bg-[#D4A520] text-[#0A0A0A] font-bold text-xs uppercase hover:bg-white hover:text-black transition-all flex items-center justify-center gap-2"
-        },
-        /* @__PURE__ */ React9.createElement(CreditCard, { size: 14 }),
-        " Checkout_Now"
-      )))),
-      activeTab === "orders" && /* @__PURE__ */ React9.createElement("div", null, /* @__PURE__ */ React9.createElement("h1", { className: "font-sans font-[900] text-6xl uppercase tracking-[-0.05em] mb-12 border-b border-[#222] pb-4" }, "ORDER_ARCHIVE"), /* @__PURE__ */ React9.createElement("div", { className: "border border-[#222] overflow-x-auto bg-[rgba(0,0,0,0.2)]" }, /* @__PURE__ */ React9.createElement("table", { className: "w-full text-left border-collapse" }, /* @__PURE__ */ React9.createElement("thead", null, /* @__PURE__ */ React9.createElement("tr", { className: "border-b border-[#222] text-[0.7rem] uppercase text-[#666]" }, /* @__PURE__ */ React9.createElement("th", { className: "p-4 font-normal" }, "Order ID"), /* @__PURE__ */ React9.createElement("th", { className: "p-4 font-normal" }, "Dishes Summary"), /* @__PURE__ */ React9.createElement("th", { className: "p-4 font-normal" }, "Receipt Price"), /* @__PURE__ */ React9.createElement("th", { className: "p-4 font-normal" }, "Date Requested"), /* @__PURE__ */ React9.createElement("th", { className: "p-4 font-normal text-right" }, "Status"))), /* @__PURE__ */ React9.createElement("tbody", { className: "text-xs" }, orders.length === 0 ? /* @__PURE__ */ React9.createElement("tr", null, /* @__PURE__ */ React9.createElement("td", { colSpan: 5, className: "p-12 text-center text-[#666] uppercase" }, "No order logs in archive file.")) : orders.map((o) => /* @__PURE__ */ React9.createElement("tr", { key: o.id, className: "border-b border-[#222] hover:bg-[rgba(255,255,255,0.01)] transition-colors" }, /* @__PURE__ */ React9.createElement("td", { className: "p-4 font-bold text-white font-mono" }, o.id.substring(0, 8).toUpperCase()), /* @__PURE__ */ React9.createElement("td", { className: "p-4" }, /* @__PURE__ */ React9.createElement("div", { className: "flex flex-col gap-1 max-w-[300px]" }, o.items?.map((it) => /* @__PURE__ */ React9.createElement("div", { key: it.id, className: "text-white text-[0.75rem]" }, it.menu_name || "Unknown dish", " ", /* @__PURE__ */ React9.createElement("span", { className: "text-[#666]" }, "x", it.quantity))), o.notes && /* @__PURE__ */ React9.createElement("div", { className: "text-[0.65rem] text-[#f5a623] italic mt-1 font-mono" }, 'note: "', o.notes, '"'))), /* @__PURE__ */ React9.createElement("td", { className: "p-4 font-bold text-white" }, "$", o.total_amount.toFixed(2)), /* @__PURE__ */ React9.createElement("td", { className: "p-4 text-[#888]" }, new Date(o.created_at).toLocaleString()), /* @__PURE__ */ React9.createElement("td", { className: "p-4 text-right" }, /* @__PURE__ */ React9.createElement("span", { className: cn(
-        "border px-2 py-0.5 text-[0.65rem] font-bold uppercase",
-        o.status === "completed" || o.status === "delivered" ? "border-[#50e3c2] text-[#50e3c2]" : o.status === "cancelled" ? "border-[#ff3300] text-[#ff3300]" : "border-[#f5a623] text-[#f5a623]"
-      ) }, o.status)))))))),
-      activeTab === "reservations" && /* @__PURE__ */ React9.createElement("div", null, /* @__PURE__ */ React9.createElement("h1", { className: "font-sans font-[900] text-6xl uppercase tracking-[-0.05em] mb-12 border-b border-[#222] pb-4" }, "TABLE_BOOKINGS"), /* @__PURE__ */ React9.createElement("div", { className: "border border-[#222] p-8 mb-12" }, /* @__PURE__ */ React9.createElement("h2", { className: "font-sans font-[900] text-xl uppercase tracking-wider mb-6 text-[#D4A520]" }, "Schedule Table Booking"), /* @__PURE__ */ React9.createElement("form", { onSubmit: handleBookTable, className: "flex flex-col gap-6" }, /* @__PURE__ */ React9.createElement("div", { className: "grid grid-cols-1 md:grid-cols-3 gap-6" }, /* @__PURE__ */ React9.createElement("div", { className: "flex flex-col gap-2" }, /* @__PURE__ */ React9.createElement("label", { className: "text-[0.65rem] text-[#666] uppercase font-bold" }, "Select Date"), /* @__PURE__ */ React9.createElement(
-        "input",
-        {
-          type: "date",
-          value: newRes.date,
-          onChange: (e) => setNewRes({ ...newRes, date: e.target.value }),
-          className: "bg-transparent border-b border-[#222] text-white text-xs py-2 outline-none focus:border-[#D4A520] cursor-pointer"
-        }
-      )), /* @__PURE__ */ React9.createElement("div", { className: "flex flex-col gap-2" }, /* @__PURE__ */ React9.createElement("label", { className: "text-[0.65rem] text-[#666] uppercase font-bold" }, "Select Time"), /* @__PURE__ */ React9.createElement(
-        "input",
-        {
-          type: "time",
-          value: newRes.time,
-          onChange: (e) => setNewRes({ ...newRes, time: e.target.value }),
-          className: "bg-transparent border-b border-[#222] text-white text-xs py-2 outline-none focus:border-[#D4A520] cursor-pointer"
-        }
-      )), /* @__PURE__ */ React9.createElement("div", { className: "flex flex-col gap-2" }, /* @__PURE__ */ React9.createElement("label", { className: "text-[0.65rem] text-[#666] uppercase font-bold" }, "Number of Guests"), /* @__PURE__ */ React9.createElement(
-        "select",
-        {
-          value: newRes.guests,
-          onChange: (e) => setNewRes({ ...newRes, guests: e.target.value }),
-          className: "bg-[#111] border-b border-[#222] text-[#888] text-xs py-2 outline-none focus:border-[#D4A520] cursor-pointer"
-        },
-        [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => /* @__PURE__ */ React9.createElement("option", { key: n, value: n }, n, " covers"))
-      ))), /* @__PURE__ */ React9.createElement("div", { className: "grid grid-cols-1 md:grid-cols-2 gap-6" }, /* @__PURE__ */ React9.createElement("div", { className: "flex flex-col gap-2" }, /* @__PURE__ */ React9.createElement("label", { className: "text-[0.65rem] text-[#666] uppercase font-bold" }, "Phone Connection"), /* @__PURE__ */ React9.createElement(
-        "input",
-        {
-          type: "tel",
-          placeholder: "+1 (647) 000-0000",
-          value: newRes.phone,
-          onChange: (e) => setNewRes({ ...newRes, phone: e.target.value }),
-          className: "bg-transparent border-b border-[#222] text-white text-xs py-2 outline-none focus:border-[#D4A520]"
-        }
-      )), /* @__PURE__ */ React9.createElement("div", { className: "flex flex-col gap-2" }, /* @__PURE__ */ React9.createElement("label", { className: "text-[0.65rem] text-[#666] uppercase font-bold" }, "Special Requests"), /* @__PURE__ */ React9.createElement(
-        "input",
-        {
-          type: "text",
-          placeholder: "Allergies, high chair, window seat preference...",
-          value: newRes.notes,
-          onChange: (e) => setNewRes({ ...newRes, notes: e.target.value }),
-          className: "bg-transparent border-b border-[#222] text-white text-xs py-2 outline-none focus:border-[#D4A520]"
-        }
-      ))), /* @__PURE__ */ React9.createElement(
-        "button",
-        {
-          type: "submit",
-          className: "align-self-start px-6 py-3 border border-[#D4A520] text-[#D4A520] hover:bg-[#D4A520] hover:text-[#0A0A0A] text-xs font-bold uppercase transition-all flex items-center gap-2"
-        },
-        /* @__PURE__ */ React9.createElement(Calendar, { size: 14 }),
-        " Book Table Now"
-      ))), /* @__PURE__ */ React9.createElement("h2", { className: "font-sans font-[900] text-xl uppercase tracking-wider mb-6 text-white" }, "Scheduled Bookings"), /* @__PURE__ */ React9.createElement("div", { className: "border border-[#222] overflow-x-auto bg-[rgba(0,0,0,0.2)]" }, /* @__PURE__ */ React9.createElement("table", { className: "w-full text-left border-collapse" }, /* @__PURE__ */ React9.createElement("thead", null, /* @__PURE__ */ React9.createElement("tr", { className: "border-b border-[#222] text-[0.7rem] uppercase text-[#666]" }, /* @__PURE__ */ React9.createElement("th", { className: "p-4 font-normal" }, "Covers"), /* @__PURE__ */ React9.createElement("th", { className: "p-4 font-normal" }, "Reservation Time"), /* @__PURE__ */ React9.createElement("th", { className: "p-4 font-normal" }, "Created On"), /* @__PURE__ */ React9.createElement("th", { className: "p-4 font-normal" }, "Status"), /* @__PURE__ */ React9.createElement("th", { className: "p-4 font-normal text-right" }, "Action"))), /* @__PURE__ */ React9.createElement("tbody", { className: "text-xs" }, reservations.length === 0 ? /* @__PURE__ */ React9.createElement("tr", null, /* @__PURE__ */ React9.createElement("td", { colSpan: 5, className: "p-8 text-center text-[#666] uppercase" }, "No active bookings.")) : reservations.map((r2) => /* @__PURE__ */ React9.createElement("tr", { key: r2.id, className: "border-b border-[#222] hover:bg-[rgba(255,255,255,0.01)] transition-colors" }, /* @__PURE__ */ React9.createElement("td", { className: "p-4 font-bold text-white" }, r2.guest_count, " covers", r2.special_requests && /* @__PURE__ */ React9.createElement("div", { className: "text-[0.65rem] text-[#f5a623] font-normal mt-1 lowercase" }, 'note: "', r2.special_requests, '"')), /* @__PURE__ */ React9.createElement("td", { className: "p-4 text-white" }, new Date(r2.reservation_time).toLocaleString()), /* @__PURE__ */ React9.createElement("td", { className: "p-4 text-[#666]" }, new Date(r2.created_at).toLocaleDateString()), /* @__PURE__ */ React9.createElement("td", { className: "p-4" }, /* @__PURE__ */ React9.createElement("span", { className: cn(
-        "border px-2 py-0.5 text-[0.65rem] font-bold uppercase",
-        r2.status === "completed" ? "border-[#50e3c2] text-[#50e3c2]" : r2.status === "cancelled" ? "border-[#ff3300] text-[#ff3300]" : "border-[#f5a623] text-[#f5a623]"
-      ) }, r2.status)), /* @__PURE__ */ React9.createElement("td", { className: "p-4 text-right" }, r2.status === "upcoming" && /* @__PURE__ */ React9.createElement(
-        "button",
-        {
-          onClick: () => handleCancelReservation(r2.id),
-          className: "px-2 py-1 border border-[#ff3300] text-[#ff3300] hover:bg-[#ff3300] hover:text-[#0A0A0A] text-[0.65rem] transition-colors"
-        },
-        "Cancel"
-      )))))))),
-      activeTab === "addresses" && /* @__PURE__ */ React9.createElement("div", null, /* @__PURE__ */ React9.createElement("h1", { className: "font-sans font-[900] text-6xl uppercase tracking-[-0.05em] mb-12 border-b border-[#222] pb-4" }, "SAVED_ADDRESSES"), /* @__PURE__ */ React9.createElement("div", { className: "border border-[#222] p-8 mb-12" }, /* @__PURE__ */ React9.createElement("h2", { className: "font-sans font-[900] text-xl uppercase tracking-wider mb-6 text-[#D4A520]" }, "Add New Address"), /* @__PURE__ */ React9.createElement("form", { onSubmit: handleAddAddress, className: "flex flex-col gap-6" }, /* @__PURE__ */ React9.createElement("div", { className: "grid grid-cols-1 md:grid-cols-2 gap-6" }, /* @__PURE__ */ React9.createElement("div", { className: "flex flex-col gap-2" }, /* @__PURE__ */ React9.createElement("label", { className: "text-[0.65rem] text-[#666] uppercase font-bold" }, "Address Line 1"), /* @__PURE__ */ React9.createElement(
-        "input",
-        {
-          type: "text",
-          placeholder: "e.g. 100 Bay St",
-          value: newAddress.addressLine1,
-          onChange: (e) => setNewAddress({ ...newAddress, addressLine1: e.target.value }),
-          className: "bg-transparent border-b border-[#222] text-white text-xs py-2 outline-none focus:border-[#D4A520]"
-        }
-      )), /* @__PURE__ */ React9.createElement("div", { className: "flex flex-col gap-2" }, /* @__PURE__ */ React9.createElement("label", { className: "text-[0.65rem] text-[#666] uppercase font-bold" }, "Address Line 2 (Optional)"), /* @__PURE__ */ React9.createElement(
-        "input",
-        {
-          type: "text",
-          placeholder: "Apt, Suite, Unit...",
-          value: newAddress.addressLine2,
-          onChange: (e) => setNewAddress({ ...newAddress, addressLine2: e.target.value }),
-          className: "bg-transparent border-b border-[#222] text-white text-xs py-2 outline-none focus:border-[#D4A520]"
-        }
-      ))), /* @__PURE__ */ React9.createElement("div", { className: "grid grid-cols-1 md:grid-cols-4 gap-6" }, /* @__PURE__ */ React9.createElement("div", { className: "flex flex-col gap-2" }, /* @__PURE__ */ React9.createElement("label", { className: "text-[0.65rem] text-[#666] uppercase font-bold" }, "City"), /* @__PURE__ */ React9.createElement(
-        "input",
-        {
-          type: "text",
-          placeholder: "e.g. Toronto",
-          value: newAddress.city,
-          onChange: (e) => setNewAddress({ ...newAddress, city: e.target.value }),
-          className: "bg-transparent border-b border-[#222] text-white text-xs py-2 outline-none focus:border-[#D4A520]"
-        }
-      )), /* @__PURE__ */ React9.createElement("div", { className: "flex flex-col gap-2" }, /* @__PURE__ */ React9.createElement("label", { className: "text-[0.65rem] text-[#666] uppercase font-bold" }, "State / Province"), /* @__PURE__ */ React9.createElement(
-        "input",
-        {
-          type: "text",
-          placeholder: "e.g. ON",
-          value: newAddress.stateProvince,
-          onChange: (e) => setNewAddress({ ...newAddress, stateProvince: e.target.value }),
-          className: "bg-transparent border-b border-[#222] text-white text-xs py-2 outline-none focus:border-[#D4A520]"
-        }
-      )), /* @__PURE__ */ React9.createElement("div", { className: "flex flex-col gap-2" }, /* @__PURE__ */ React9.createElement("label", { className: "text-[0.65rem] text-[#666] uppercase font-bold" }, "Postal Code"), /* @__PURE__ */ React9.createElement(
-        "input",
-        {
-          type: "text",
-          placeholder: "e.g. M5J 2T2",
-          value: newAddress.postalCode,
-          onChange: (e) => setNewAddress({ ...newAddress, postalCode: e.target.value }),
-          className: "bg-transparent border-b border-[#222] text-white text-xs py-2 outline-none focus:border-[#D4A520]"
-        }
-      )), /* @__PURE__ */ React9.createElement("div", { className: "flex flex-col gap-2" }, /* @__PURE__ */ React9.createElement("label", { className: "text-[0.65rem] text-[#666] uppercase font-bold" }, "Country"), /* @__PURE__ */ React9.createElement(
-        "input",
-        {
-          type: "text",
-          value: newAddress.country,
-          onChange: (e) => setNewAddress({ ...newAddress, country: e.target.value }),
-          className: "bg-transparent border-b border-[#222] text-white text-xs py-2 outline-none focus:border-[#D4A520]"
-        }
-      ))), /* @__PURE__ */ React9.createElement("div", { className: "flex items-center gap-2" }, /* @__PURE__ */ React9.createElement(
-        "input",
-        {
-          type: "checkbox",
-          id: "defaultAddrCheck",
-          checked: newAddress.isDefault,
-          onChange: (e) => setNewAddress({ ...newAddress, isDefault: e.target.checked }),
-          className: "accent-[#D4A520]"
-        }
-      ), /* @__PURE__ */ React9.createElement("label", { htmlFor: "defaultAddrCheck", className: "text-xs text-[#888] cursor-pointer" }, "Set as default shipping/billing address")), /* @__PURE__ */ React9.createElement(
-        "button",
-        {
-          type: "submit",
-          className: "align-self-start px-6 py-3 border border-[#D4A520] text-[#D4A520] hover:bg-[#D4A520] hover:text-[#0A0A0A] text-xs font-bold uppercase transition-all flex items-center gap-2"
-        },
-        /* @__PURE__ */ React9.createElement(MapPin, { size: 14 }),
-        " Add Address"
-      ))), /* @__PURE__ */ React9.createElement("h2", { className: "font-sans font-[900] text-xl uppercase tracking-wider mb-6 text-white" }, "Addresses Catalog"), /* @__PURE__ */ React9.createElement("div", { className: "grid grid-cols-1 md:grid-cols-2 gap-6" }, addresses.length === 0 ? /* @__PURE__ */ React9.createElement("div", { className: "text-xs text-[#666] uppercase py-4 col-span-2" }, "No addresses cataloged in database file.") : addresses.map((a) => /* @__PURE__ */ React9.createElement("div", { key: a.id, className: "border border-[#222] p-6 flex flex-col justify-between relative bg-[rgba(0,0,0,0.1)]" }, /* @__PURE__ */ React9.createElement("div", null, /* @__PURE__ */ React9.createElement("div", { className: "flex justify-between items-start mb-4" }, /* @__PURE__ */ React9.createElement("span", { className: "text-[0.65rem] uppercase text-[#666] font-mono" }, "ADDR // ID: ", a.id.substring(0, 8).toUpperCase()), a.is_default === 1 && /* @__PURE__ */ React9.createElement("span", { className: "border border-[#50e3c2] text-[#50e3c2] text-[0.6rem] px-2 py-0.5 uppercase font-bold" }, "Default")), /* @__PURE__ */ React9.createElement("div", { className: "text-white text-sm font-sans font-semibold uppercase" }, a.address_line1), a.address_line2 && /* @__PURE__ */ React9.createElement("div", { className: "text-xs text-[#888] mt-1" }, a.address_line2), /* @__PURE__ */ React9.createElement("div", { className: "text-xs text-[#888] mt-1" }, a.city, ", ", a.state_province, " ", a.postal_code), /* @__PURE__ */ React9.createElement("div", { className: "text-xs text-[#666] mt-1 uppercase font-bold" }, a.country)))))),
-      activeTab === "favourites" && /* @__PURE__ */ React9.createElement("section", { className: "space-y-6" }, /* @__PURE__ */ React9.createElement("div", null, /* @__PURE__ */ React9.createElement("h1", { className: "font-sans font-[900] text-[2.5rem] tracking-[-0.04em] uppercase border-b border-[#222] pb-4 mb-8 text-white" }, "Saved_Favourites"), /* @__PURE__ */ React9.createElement("p", { className: "text-xs text-[#888] uppercase tracking-wider mb-6" }, "Toggle favourites for dishes on the menu")), /* @__PURE__ */ React9.createElement("div", { className: "grid grid-cols-1 md:grid-cols-2 gap-4" }, menuItems.map((item) => {
-        const isFav = favourites.includes(item.name);
-        return /* @__PURE__ */ React9.createElement(
-          "div",
-          {
-            key: item.id,
-            className: "border border-[#222] p-6 bg-[rgba(0,0,0,0.2)] flex justify-between items-center hover:border-[#D4A520] transition-colors"
+          onClick: () => {
+            setIsOpen(false);
+            window.dispatchEvent(new CustomEvent("ltk-auth-open"));
           },
-          /* @__PURE__ */ React9.createElement("div", null, /* @__PURE__ */ React9.createElement("div", { className: "font-sans font-bold text-lg text-white" }, item.name)),
-          /* @__PURE__ */ React9.createElement(
+          className: "mt-6 px-6 py-3 bg-[#D4A520] text-black font-bold uppercase text-xs rounded-xl hover:bg-[#F5E060] transition-colors"
+        },
+        "Authenticate Now"
+      )) : isAdmin ? (
+        /* ─── ADMIN DASHBOARD RENDER ────────────────────────────────── */
+        /* @__PURE__ */ React8.createElement("div", { className: "space-y-6" }, /* @__PURE__ */ React8.createElement("div", { className: "flex gap-2 border-b border-white/5 pb-4" }, [
+          { id: "overview", label: "Overview" },
+          { id: "orders", label: "Orders" },
+          { id: "analytics", label: "Analytics" }
+        ].map((tab) => /* @__PURE__ */ React8.createElement(
+          "button",
+          {
+            key: tab.id,
+            onClick: () => setAdminSubTab(tab.id),
+            className: cn(
+              "px-4 py-2 border text-[0.7rem] uppercase font-bold tracking-wider rounded-lg transition-colors",
+              adminSubTab === tab.id ? "bg-[#D4A520] text-black border-[#D4A520]" : "border-white/5 text-[#888] hover:border-white/20 hover:text-white"
+            )
+          },
+          tab.label
+        ))), adminSubTab === "overview" && /* @__PURE__ */ React8.createElement("div", { className: "space-y-6" }, /* @__PURE__ */ React8.createElement("div", { className: "grid grid-cols-2 gap-4" }, /* @__PURE__ */ React8.createElement("div", { className: "border border-white/5 p-4 rounded-xl bg-white/[0.01]" }, /* @__PURE__ */ React8.createElement("div", { className: "text-[0.62rem] text-[#666] uppercase font-bold tracking-wider" }, "Today's Sales"), /* @__PURE__ */ React8.createElement("div", { className: "text-lg font-bold text-[#D4A520] mt-1" }, "$", stats.todaySales.toFixed(2))), /* @__PURE__ */ React8.createElement("div", { className: "border border-white/5 p-4 rounded-xl bg-white/[0.01]" }, /* @__PURE__ */ React8.createElement("div", { className: "text-[0.62rem] text-[#666] uppercase font-bold tracking-wider" }, "Today's Orders"), /* @__PURE__ */ React8.createElement("div", { className: "text-lg font-bold text-white mt-1" }, stats.todayOrdersCount)), /* @__PURE__ */ React8.createElement("div", { className: "border border-white/5 p-4 rounded-xl bg-white/[0.01]" }, /* @__PURE__ */ React8.createElement("div", { className: "text-[0.62rem] text-[#666] uppercase font-bold tracking-wider" }, "Total Revenue"), /* @__PURE__ */ React8.createElement("div", { className: "text-lg font-bold text-[#D4A520] mt-1" }, "$", stats.totalRevenue.toFixed(2))), /* @__PURE__ */ React8.createElement("div", { className: "border border-white/5 p-4 rounded-xl bg-white/[0.01]" }, /* @__PURE__ */ React8.createElement("div", { className: "text-[0.62rem] text-[#666] uppercase font-bold tracking-wider" }, "AOV"), /* @__PURE__ */ React8.createElement("div", { className: "text-lg font-bold text-white mt-1" }, "$", stats.averageOrderValue.toFixed(2)))), /* @__PURE__ */ React8.createElement("div", { className: "border border-white/5 p-4 rounded-xl bg-white/[0.01]" }, /* @__PURE__ */ React8.createElement("div", { className: "text-[0.62rem] text-[#666] uppercase font-bold tracking-wider mb-4 flex justify-between items-center" }, /* @__PURE__ */ React8.createElement("span", null, "Live Order Trend"), /* @__PURE__ */ React8.createElement("span", { className: "text-emerald-500 flex items-center gap-1" }, /* @__PURE__ */ React8.createElement(TrendingUp, { size: 10 }), " Active")), /* @__PURE__ */ React8.createElement("svg", { className: "w-full h-16", viewBox: "0 0 100 30", preserveAspectRatio: "none" }, /* @__PURE__ */ React8.createElement(
+          "path",
+          {
+            d: "M 0,25 Q 15,10 30,22 T 60,8 T 80,18 T 100,5",
+            fill: "none",
+            stroke: "#D4A520",
+            strokeWidth: "1.5"
+          }
+        ))), /* @__PURE__ */ React8.createElement("div", { className: "border border-white/5 p-4 rounded-xl bg-white/[0.01] space-y-3" }, /* @__PURE__ */ React8.createElement("div", { className: "text-[0.62rem] text-[#666] uppercase font-bold tracking-wider border-b border-white/5 pb-2" }, "Pipeline Telemetry"), /* @__PURE__ */ React8.createElement("div", { className: "flex justify-between text-xs" }, /* @__PURE__ */ React8.createElement("span", { className: "text-amber-500" }, "Pending Validation"), /* @__PURE__ */ React8.createElement("span", { className: "font-bold text-white" }, stats.pendingCount)), /* @__PURE__ */ React8.createElement("div", { className: "flex justify-between text-xs" }, /* @__PURE__ */ React8.createElement("span", { className: "text-blue-400" }, "In Preparation"), /* @__PURE__ */ React8.createElement("span", { className: "font-bold text-white" }, stats.preparingCount)), /* @__PURE__ */ React8.createElement("div", { className: "flex justify-between text-xs" }, /* @__PURE__ */ React8.createElement("span", { className: "text-emerald-500" }, "Dispatched/Completed"), /* @__PURE__ */ React8.createElement("span", { className: "font-bold text-white" }, stats.completedCount)))), adminSubTab === "orders" && /* @__PURE__ */ React8.createElement("div", { className: "space-y-4" }, /* @__PURE__ */ React8.createElement("div", { className: "flex gap-2" }, /* @__PURE__ */ React8.createElement("div", { className: "flex-1 relative" }, /* @__PURE__ */ React8.createElement(Search, { className: "absolute left-3 top-3 text-[#555]", size: 14 }), /* @__PURE__ */ React8.createElement(
+          "input",
+          {
+            type: "text",
+            placeholder: "Search by customer, email...",
+            value: searchQuery,
+            onChange: (e) => setSearchQuery(e.target.value),
+            className: "w-full h-10 border border-white/5 bg-white/[0.01] rounded-lg pl-9 pr-3 text-xs outline-none focus:border-[#D4A520] transition-colors"
+          }
+        )), /* @__PURE__ */ React8.createElement(
+          "select",
+          {
+            value: statusFilter,
+            onChange: (e) => setStatusFilter(e.target.value),
+            className: "h-10 border border-white/5 bg-white/[0.02] text-[#888] text-xs px-3 rounded-lg outline-none"
+          },
+          /* @__PURE__ */ React8.createElement("option", { value: "all" }, "All Status"),
+          /* @__PURE__ */ React8.createElement("option", { value: "pending" }, "Pending"),
+          /* @__PURE__ */ React8.createElement("option", { value: "preparing" }, "Preparing"),
+          /* @__PURE__ */ React8.createElement("option", { value: "delivered" }, "Delivered"),
+          /* @__PURE__ */ React8.createElement("option", { value: "cancelled" }, "Cancelled")
+        )), /* @__PURE__ */ React8.createElement("div", { className: "space-y-3" }, filteredOrders.length === 0 ? /* @__PURE__ */ React8.createElement("div", { className: "text-center py-10 text-xs text-[#555] uppercase tracking-wider" }, "No matching logs found") : filteredOrders.map((o) => {
+          const name = o.profiles ? `${o.profiles.first_name} ${o.profiles.last_name}`.trim() : "Guest Customer";
+          const isExpanded = !!expandedOrders[o.id];
+          return /* @__PURE__ */ React8.createElement("div", { key: o.id, className: "border border-white/5 rounded-xl bg-white/[0.01] overflow-hidden" }, /* @__PURE__ */ React8.createElement(
+            "div",
+            {
+              onClick: () => toggleExpandOrder(o.id),
+              className: "p-4 cursor-pointer hover:bg-white/[0.01] flex justify-between items-start"
+            },
+            /* @__PURE__ */ React8.createElement("div", null, /* @__PURE__ */ React8.createElement("div", { className: "font-bold text-xs text-white uppercase" }, name), /* @__PURE__ */ React8.createElement("div", { className: "text-[0.62rem] text-[#666] mt-1" }, "ID: ", o.id.substring(0, 8), "... \xB7 ", new Date(o.created_at).toLocaleDateString())),
+            /* @__PURE__ */ React8.createElement("div", { className: "text-right" }, /* @__PURE__ */ React8.createElement("div", { className: "text-xs font-bold text-[#D4A520]" }, "$", Number(o.total).toFixed(2)), /* @__PURE__ */ React8.createElement("span", { className: cn(
+              "inline-block text-[0.55rem] uppercase font-extrabold px-2 py-0.5 rounded mt-1.5",
+              o.status === "delivered" && "bg-emerald-950 text-emerald-400",
+              o.status === "preparing" && "bg-blue-950 text-blue-400",
+              o.status === "pending" && "bg-amber-950 text-amber-400",
+              o.status === "cancelled" && "bg-rose-950 text-rose-400"
+            ) }, o.status))
+          ), isExpanded && /* @__PURE__ */ React8.createElement("div", { className: "px-4 pb-4 pt-2 border-t border-white/5 bg-black/20 space-y-3" }, /* @__PURE__ */ React8.createElement("div", { className: "space-y-1.5" }, (o.order_items || []).map((item, idx) => /* @__PURE__ */ React8.createElement("div", { key: idx, className: "flex justify-between text-xs text-[#aaa]" }, /* @__PURE__ */ React8.createElement("span", null, item.menu_name, " x", item.quantity), /* @__PURE__ */ React8.createElement("span", null, "$", Number(item.price * item.quantity).toFixed(2))))), /* @__PURE__ */ React8.createElement("div", { className: "flex gap-2 pt-2" }, o.status === "pending" && /* @__PURE__ */ React8.createElement(
             "button",
             {
-              onClick: () => handleToggleFavourite(item.name),
-              className: cn(
-                "px-4 py-2 border text-xs font-bold uppercase transition-all tracking-wider",
-                isFav ? "bg-[#D4A520] text-black border-[#D4A520]" : "border-[#444] text-[#888] hover:border-white hover:text-white"
-              )
+              onClick: () => handleUpdateStatus(o.id, "preparing"),
+              className: "flex-1 py-2 bg-blue-900/40 border border-blue-800 text-blue-300 text-[0.62rem] uppercase font-bold rounded-lg hover:bg-blue-800 hover:text-white transition-colors"
             },
-            isFav ? "Saved" : "Save dish"
-          )
-        );
-      }))),
-      activeTab === "settings" && /* @__PURE__ */ React9.createElement("div", null, /* @__PURE__ */ React9.createElement("h1", { className: "font-sans font-[900] text-6xl uppercase tracking-[-0.05em] mb-12 border-b border-[#222] pb-4" }, "SETTINGS"), /* @__PURE__ */ React9.createElement("div", { className: "grid grid-cols-1 lg:grid-cols-2 gap-12" }, /* @__PURE__ */ React9.createElement("div", { className: "border border-[#222] p-8" }, /* @__PURE__ */ React9.createElement("h2", { className: "font-sans font-[900] text-xl uppercase tracking-wider mb-6 text-[#D4A520] flex items-center gap-2" }, /* @__PURE__ */ React9.createElement(User, { size: 18 }), " Update Profile"), /* @__PURE__ */ React9.createElement("form", { onSubmit: handleUpdateProfile, className: "flex flex-col gap-6" }, /* @__PURE__ */ React9.createElement("div", { className: "flex flex-col gap-2" }, /* @__PURE__ */ React9.createElement("label", { className: "text-[0.65rem] text-[#666] uppercase font-bold" }, "Email (Non-Editable)"), /* @__PURE__ */ React9.createElement(
-        "input",
-        {
-          type: "text",
-          value: profile.email,
-          disabled: true,
-          className: "bg-transparent border-b border-[#222] text-[#555] text-xs py-2 outline-none"
-        }
-      )), /* @__PURE__ */ React9.createElement("div", { className: "grid grid-cols-1 md:grid-cols-2 gap-6" }, /* @__PURE__ */ React9.createElement("div", { className: "flex flex-col gap-2" }, /* @__PURE__ */ React9.createElement("label", { className: "text-[0.65rem] text-[#666] uppercase font-bold" }, "First Name"), /* @__PURE__ */ React9.createElement(
-        "input",
-        {
-          type: "text",
-          value: profile.firstName,
-          onChange: (e) => setProfile({ ...profile, firstName: e.target.value }),
-          className: "bg-transparent border-b border-[#222] text-white text-xs py-2 outline-none focus:border-[#D4A520]"
-        }
-      )), /* @__PURE__ */ React9.createElement("div", { className: "flex flex-col gap-2" }, /* @__PURE__ */ React9.createElement("label", { className: "text-[0.65rem] text-[#666] uppercase font-bold" }, "Last Name"), /* @__PURE__ */ React9.createElement(
-        "input",
-        {
-          type: "text",
-          value: profile.lastName,
-          onChange: (e) => setProfile({ ...profile, lastName: e.target.value }),
-          className: "bg-transparent border-b border-[#222] text-white text-xs py-2 outline-none focus:border-[#D4A520]"
-        }
-      ))), /* @__PURE__ */ React9.createElement("div", { className: "flex flex-col gap-2" }, /* @__PURE__ */ React9.createElement("label", { className: "text-[0.65rem] text-[#666] uppercase font-bold" }, "Avatar URL"), /* @__PURE__ */ React9.createElement(
-        "input",
-        {
-          type: "text",
-          placeholder: "https://example.com/avatar.jpg",
-          value: profile.avatarUrl,
-          onChange: (e) => setProfile({ ...profile, avatarUrl: e.target.value }),
-          className: "bg-transparent border-b border-[#222] text-white text-xs py-2 outline-none focus:border-[#D4A520]"
-        }
-      )), /* @__PURE__ */ React9.createElement(
+            "Prepare"
+          ), (o.status === "pending" || o.status === "preparing") && /* @__PURE__ */ React8.createElement(
+            "button",
+            {
+              onClick: () => handleUpdateStatus(o.id, "delivered"),
+              className: "flex-1 py-2 bg-emerald-900/40 border border-emerald-800 text-emerald-300 text-[0.62rem] uppercase font-bold rounded-lg hover:bg-emerald-800 hover:text-white transition-colors"
+            },
+            "Complete"
+          ), o.status !== "cancelled" && o.status !== "delivered" && /* @__PURE__ */ React8.createElement(
+            "button",
+            {
+              onClick: () => handleUpdateStatus(o.id, "cancelled"),
+              className: "px-3 py-2 bg-rose-900/20 border border-rose-900 text-rose-400 text-[0.62rem] uppercase font-bold rounded-lg hover:bg-rose-900 hover:text-white transition-colors"
+            },
+            "Cancel"
+          ))));
+        }))), adminSubTab === "analytics" && /* @__PURE__ */ React8.createElement("div", { className: "space-y-6" }, /* @__PURE__ */ React8.createElement("div", { className: "border border-white/5 p-4 rounded-xl bg-white/[0.01] space-y-3" }, /* @__PURE__ */ React8.createElement("div", { className: "text-[0.62rem] text-[#666] uppercase font-bold tracking-wider border-b border-white/5 pb-2" }, "Top Selling Products"), stats.topProducts.map((p, idx) => /* @__PURE__ */ React8.createElement("div", { key: idx, className: "flex justify-between text-xs" }, /* @__PURE__ */ React8.createElement("span", { className: "text-white" }, p.name), /* @__PURE__ */ React8.createElement("span", { className: "text-[#888] font-bold" }, "x", p.quantity, " sold")))), /* @__PURE__ */ React8.createElement("div", { className: "border border-white/5 p-4 rounded-xl bg-white/[0.01] space-y-3" }, /* @__PURE__ */ React8.createElement("div", { className: "text-[0.62rem] text-[#666] uppercase font-bold tracking-wider border-b border-white/5 pb-2" }, "Top Valued Customers"), stats.bestCustomers.map((c, idx) => /* @__PURE__ */ React8.createElement("div", { key: idx, className: "flex justify-between text-xs" }, /* @__PURE__ */ React8.createElement("div", null, /* @__PURE__ */ React8.createElement("div", { className: "text-white font-bold" }, c.name), /* @__PURE__ */ React8.createElement("div", { className: "text-[0.62rem] text-[#555]" }, c.email)), /* @__PURE__ */ React8.createElement("span", { className: "text-[#D4A520] font-bold" }, "$", c.total.toFixed(2)))))))
+      ) : (
+        /* ─── CUSTOMER DASHBOARD RENDER ──────────────────────────────── */
+        /* @__PURE__ */ React8.createElement("div", { className: "space-y-8" }, /* @__PURE__ */ React8.createElement("div", { className: "flex items-center gap-4 border border-white/5 p-5 rounded-2xl bg-white/[0.01]" }, /* @__PURE__ */ React8.createElement("div", { className: "w-12 h-12 rounded-xl bg-[#D4A520]/12 color-[#D4A520] border border-[#D4A520]/30 flex items-center justify-center text-lg font-bold text-[#D4A520]" }, (profile?.first_name || session.user.email).charAt(0).toUpperCase()), /* @__PURE__ */ React8.createElement("div", null, /* @__PURE__ */ React8.createElement("div", { className: "font-bold text-white text-base" }, profile?.first_name ? `${profile.first_name} ${profile.last_name || ""}`.trim() : session.user.email.split("@")[0]), /* @__PURE__ */ React8.createElement("div", { className: "text-[0.65rem] text-[#666] mt-1" }, session.user.email), /* @__PURE__ */ React8.createElement("div", { className: "text-[0.55rem] text-[#444] uppercase font-bold mt-2" }, "Provider: ", getProviderName()))), /* @__PURE__ */ React8.createElement("div", { className: "space-y-4" }, /* @__PURE__ */ React8.createElement("h3", { className: "font-sans font-[900] text-sm uppercase tracking-wider text-white border-b border-white/5 pb-2" }, "My Orders"), customerOrders.length === 0 ? /* @__PURE__ */ React8.createElement("div", { className: "text-center py-10 border border-dashed border-white/5 rounded-2xl space-y-4" }, /* @__PURE__ */ React8.createElement("p", { className: "text-xs text-[#555] uppercase tracking-wider" }, "You haven't placed any orders yet."), /* @__PURE__ */ React8.createElement(
+          "button",
+          {
+            onClick: () => setIsOpen(false),
+            className: "px-4 py-2 border border-white/10 hover:border-white/20 text-[#888] hover:text-white rounded-lg text-[0.65rem] uppercase font-bold tracking-wider transition-colors"
+          },
+          "Continue Shopping"
+        )) : /* @__PURE__ */ React8.createElement("div", { className: "space-y-3" }, customerOrders.map((o) => {
+          const isExpanded = !!expandedOrders[o.id];
+          return /* @__PURE__ */ React8.createElement("div", { key: o.id, className: "border border-white/5 rounded-xl bg-white/[0.01] overflow-hidden" }, /* @__PURE__ */ React8.createElement(
+            "div",
+            {
+              onClick: () => toggleExpandOrder(o.id),
+              className: "p-4 cursor-pointer hover:bg-white/[0.01] flex justify-between items-start"
+            },
+            /* @__PURE__ */ React8.createElement("div", null, /* @__PURE__ */ React8.createElement("div", { className: "text-xs font-bold text-white" }, "Order #", o.id.substring(0, 8)), /* @__PURE__ */ React8.createElement("div", { className: "text-[0.62rem] text-[#666] mt-1" }, new Date(o.created_at).toLocaleDateString())),
+            /* @__PURE__ */ React8.createElement("div", { className: "text-right" }, /* @__PURE__ */ React8.createElement("div", { className: "text-xs font-bold text-[#D4A520]" }, "$", Number(o.total).toFixed(2)), /* @__PURE__ */ React8.createElement("span", { className: cn(
+              "inline-block text-[0.52rem] uppercase font-extrabold px-1.5 py-0.5 rounded mt-1.5",
+              o.status === "delivered" && "bg-emerald-950 text-emerald-400",
+              o.status === "preparing" && "bg-blue-950 text-blue-400",
+              o.status === "pending" && "bg-amber-950 text-amber-400",
+              o.status === "cancelled" && "bg-rose-950 text-rose-400"
+            ) }, o.status))
+          ), isExpanded && /* @__PURE__ */ React8.createElement("div", { className: "px-4 pb-4 pt-2 border-t border-white/5 bg-black/20 space-y-2" }, /* @__PURE__ */ React8.createElement("div", { className: "text-[0.62rem] text-[#666] uppercase tracking-wider mb-2" }, "Items Ordered:"), (o.order_items || []).map((item, idx) => /* @__PURE__ */ React8.createElement("div", { key: idx, className: "flex justify-between text-xs text-[#aaa]" }, /* @__PURE__ */ React8.createElement("span", null, item.menu_name, " x", item.quantity), /* @__PURE__ */ React8.createElement("span", null, "$", Number(item.price * item.quantity).toFixed(2)))), o.notes && /* @__PURE__ */ React8.createElement("div", { className: "mt-3 pt-2 border-t border-white/5 text-[0.65rem] text-[#666]" }, /* @__PURE__ */ React8.createElement("span", { className: "font-bold uppercase text-[#888]" }, "Notes:"), " ", o.notes)));
+        }))))
+      )),
+      session && /* @__PURE__ */ React8.createElement("div", { className: "p-8 border-t border-white/5 bg-[#070907]/90 flex gap-4" }, /* @__PURE__ */ React8.createElement(
         "button",
         {
-          type: "submit",
-          className: "align-self-start px-6 py-3 border border-[#D4A520] text-[#D4A520] hover:bg-[#D4A520] hover:text-[#0A0A0A] text-xs font-bold uppercase transition-all"
+          onClick: handleLogout,
+          className: "w-full h-12 border border-rose-900/30 hover:border-rose-900 bg-rose-950/10 text-rose-400 font-bold uppercase text-xs rounded-xl flex items-center justify-center gap-2 transition-colors cursor-none"
         },
-        "Save Changes"
-      ))), /* @__PURE__ */ React9.createElement("div", { className: "border border-[#222] p-8" }, /* @__PURE__ */ React9.createElement("h2", { className: "font-sans font-[900] text-xl uppercase tracking-wider mb-6 text-[#D4A520] flex items-center gap-2" }, /* @__PURE__ */ React9.createElement(Lock, { size: 18 }), " Update Password"), /* @__PURE__ */ React9.createElement("form", { onSubmit: handleUpdatePassword, className: "flex flex-col gap-6" }, /* @__PURE__ */ React9.createElement("div", { className: "flex flex-col gap-2" }, /* @__PURE__ */ React9.createElement("label", { className: "text-[0.65rem] text-[#666] uppercase font-bold" }, "Current Password"), /* @__PURE__ */ React9.createElement(
-        "input",
-        {
-          type: "password",
-          value: passwordState.currentPassword,
-          onChange: (e) => setPasswordState({ ...passwordState, currentPassword: e.target.value }),
-          className: "bg-transparent border-b border-[#222] text-white text-xs py-2 outline-none focus:border-[#D4A520]"
-        }
-      )), /* @__PURE__ */ React9.createElement("div", { className: "flex flex-col gap-2" }, /* @__PURE__ */ React9.createElement("label", { className: "text-[0.65rem] text-[#666] uppercase font-bold" }, "New Password"), /* @__PURE__ */ React9.createElement(
-        "input",
-        {
-          type: "password",
-          value: passwordState.newPassword,
-          onChange: (e) => setPasswordState({ ...passwordState, newPassword: e.target.value }),
-          className: "bg-transparent border-b border-[#222] text-white text-xs py-2 outline-none focus:border-[#D4A520]"
-        }
-      )), /* @__PURE__ */ React9.createElement("div", { className: "flex flex-col gap-2" }, /* @__PURE__ */ React9.createElement("label", { className: "text-[0.65rem] text-[#666] uppercase font-bold" }, "Confirm New Password"), /* @__PURE__ */ React9.createElement(
-        "input",
-        {
-          type: "password",
-          value: passwordState.confirmPassword,
-          onChange: (e) => setPasswordState({ ...passwordState, confirmPassword: e.target.value }),
-          className: "bg-transparent border-b border-[#222] text-white text-xs py-2 outline-none focus:border-[#D4A520]"
-        }
-      )), /* @__PURE__ */ React9.createElement(
-        "button",
-        {
-          type: "submit",
-          className: "align-self-start px-6 py-3 border border-[#D4A520] text-[#D4A520] hover:bg-[#D4A520] hover:text-[#0A0A0A] text-xs font-bold uppercase transition-all"
-        },
-        "Change Password"
-      )))))
-    ))));
+        /* @__PURE__ */ React8.createElement(LogOut, { size: 14 }),
+        " Sign Out"
+      ))
+    )));
   }
-  var React9;
-  var init_user_dashboard = __esm({
-    "components/user-dashboard.tsx"() {
-      React9 = __toESM(require_react());
+  var React8;
+  var init_sidebar_portal = __esm({
+    "components/sidebar-portal.tsx"() {
+      React8 = __toESM(require_react());
       init_es3();
       init_lucide_react();
       init_utils();
@@ -57995,8 +56977,7 @@ ${suffix}`;
       init_travel_card();
       init_faq_section();
       init_focus_rail();
-      init_admin_dashboard();
-      init_user_dashboard();
+      init_sidebar_portal();
       var dcards = document.querySelectorAll(".dcard");
       dcards.forEach((card) => {
         const addSlide = card.querySelector(".add-slide");
@@ -58112,16 +57093,14 @@ ${suffix}`;
         const root = (0, import_client.createRoot)(focusRailNode);
         root.render(/* @__PURE__ */ import_react28.default.createElement(FocusRail, { items: focusRailItems, autoPlay: true }));
       }
-      var adminNode = document.getElementById("admin-root");
-      if (adminNode) {
-        const root = (0, import_client.createRoot)(adminNode);
-        root.render(/* @__PURE__ */ import_react28.default.createElement(AdminDashboard, null));
+      var sidebarNode = document.getElementById("ltk-sidebar-root");
+      if (!sidebarNode) {
+        sidebarNode = document.createElement("div");
+        sidebarNode.id = "ltk-sidebar-root";
+        document.body.appendChild(sidebarNode);
       }
-      var userNode = document.getElementById("user-root");
-      if (userNode) {
-        const root = (0, import_client.createRoot)(userNode);
-        root.render(/* @__PURE__ */ import_react28.default.createElement(UserDashboard, null));
-      }
+      var sidebarRoot = (0, import_client.createRoot)(sidebarNode);
+      sidebarRoot.render(/* @__PURE__ */ import_react28.default.createElement(SidebarPortal, null));
     }
   });
   require_mount();
@@ -58181,26 +57160,16 @@ lucide-react/dist/esm/shared/src/utils/hasA11yProp.mjs:
 lucide-react/dist/esm/context.mjs:
 lucide-react/dist/esm/Icon.mjs:
 lucide-react/dist/esm/createLucideIcon.mjs:
-lucide-react/dist/esm/icons/activity.mjs:
 lucide-react/dist/esm/icons/arrow-up-right.mjs:
-lucide-react/dist/esm/icons/calendar.mjs:
 lucide-react/dist/esm/icons/chevron-down.mjs:
 lucide-react/dist/esm/icons/chevron-left.mjs:
 lucide-react/dist/esm/icons/chevron-right.mjs:
-lucide-react/dist/esm/icons/circle-check-big.mjs:
-lucide-react/dist/esm/icons/circle-plus.mjs:
-lucide-react/dist/esm/icons/credit-card.mjs:
-lucide-react/dist/esm/icons/dollar-sign.mjs:
-lucide-react/dist/esm/icons/lock.mjs:
+lucide-react/dist/esm/icons/loader-circle.mjs:
 lucide-react/dist/esm/icons/log-out.mjs:
-lucide-react/dist/esm/icons/map-pin.mjs:
-lucide-react/dist/esm/icons/minus.mjs:
-lucide-react/dist/esm/icons/plus.mjs:
 lucide-react/dist/esm/icons/search.mjs:
-lucide-react/dist/esm/icons/shopping-bag.mjs:
-lucide-react/dist/esm/icons/trash-2.mjs:
-lucide-react/dist/esm/icons/user.mjs:
-lucide-react/dist/esm/icons/users.mjs:
+lucide-react/dist/esm/icons/shield.mjs:
+lucide-react/dist/esm/icons/trending-up.mjs:
+lucide-react/dist/esm/icons/x.mjs:
 lucide-react/dist/esm/lucide-react.mjs:
   (**
    * @license lucide-react v1.20.0 - ISC
