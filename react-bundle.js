@@ -25030,92 +25030,252 @@
     }
   });
 
+  // node_modules/lucide-react/dist/esm/icons/activity.mjs
+  var __iconNode, Activity;
+  var init_activity = __esm({
+    "node_modules/lucide-react/dist/esm/icons/activity.mjs"() {
+      init_createLucideIcon();
+      __iconNode = [
+        [
+          "path",
+          {
+            d: "M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2",
+            key: "169zse"
+          }
+        ]
+      ];
+      Activity = createLucideIcon("activity", __iconNode);
+    }
+  });
+
+  // node_modules/lucide-react/dist/esm/icons/arrow-right.mjs
+  var __iconNode2, ArrowRight;
+  var init_arrow_right = __esm({
+    "node_modules/lucide-react/dist/esm/icons/arrow-right.mjs"() {
+      init_createLucideIcon();
+      __iconNode2 = [
+        ["path", { d: "M5 12h14", key: "1ays0h" }],
+        ["path", { d: "m12 5 7 7-7 7", key: "xquz4c" }]
+      ];
+      ArrowRight = createLucideIcon("arrow-right", __iconNode2);
+    }
+  });
+
   // node_modules/lucide-react/dist/esm/icons/arrow-up-right.mjs
-  var __iconNode, ArrowUpRight;
+  var __iconNode3, ArrowUpRight;
   var init_arrow_up_right = __esm({
     "node_modules/lucide-react/dist/esm/icons/arrow-up-right.mjs"() {
       init_createLucideIcon();
-      __iconNode = [
+      __iconNode3 = [
         ["path", { d: "M7 7h10v10", key: "1tivn9" }],
         ["path", { d: "M7 17 17 7", key: "1vkiza" }]
       ];
-      ArrowUpRight = createLucideIcon("arrow-up-right", __iconNode);
+      ArrowUpRight = createLucideIcon("arrow-up-right", __iconNode3);
+    }
+  });
+
+  // node_modules/lucide-react/dist/esm/icons/bell.mjs
+  var __iconNode4, Bell;
+  var init_bell = __esm({
+    "node_modules/lucide-react/dist/esm/icons/bell.mjs"() {
+      init_createLucideIcon();
+      __iconNode4 = [
+        ["path", { d: "M10.268 21a2 2 0 0 0 3.464 0", key: "vwvbt9" }],
+        [
+          "path",
+          {
+            d: "M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326",
+            key: "11g9vi"
+          }
+        ]
+      ];
+      Bell = createLucideIcon("bell", __iconNode4);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/chevron-down.mjs
-  var __iconNode2, ChevronDown;
+  var __iconNode5, ChevronDown;
   var init_chevron_down = __esm({
     "node_modules/lucide-react/dist/esm/icons/chevron-down.mjs"() {
       init_createLucideIcon();
-      __iconNode2 = [["path", { d: "m6 9 6 6 6-6", key: "qrunsl" }]];
-      ChevronDown = createLucideIcon("chevron-down", __iconNode2);
+      __iconNode5 = [["path", { d: "m6 9 6 6 6-6", key: "qrunsl" }]];
+      ChevronDown = createLucideIcon("chevron-down", __iconNode5);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/chevron-left.mjs
-  var __iconNode3, ChevronLeft;
+  var __iconNode6, ChevronLeft;
   var init_chevron_left = __esm({
     "node_modules/lucide-react/dist/esm/icons/chevron-left.mjs"() {
       init_createLucideIcon();
-      __iconNode3 = [["path", { d: "m15 18-6-6 6-6", key: "1wnfg3" }]];
-      ChevronLeft = createLucideIcon("chevron-left", __iconNode3);
+      __iconNode6 = [["path", { d: "m15 18-6-6 6-6", key: "1wnfg3" }]];
+      ChevronLeft = createLucideIcon("chevron-left", __iconNode6);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/chevron-right.mjs
-  var __iconNode4, ChevronRight;
+  var __iconNode7, ChevronRight;
   var init_chevron_right = __esm({
     "node_modules/lucide-react/dist/esm/icons/chevron-right.mjs"() {
       init_createLucideIcon();
-      __iconNode4 = [["path", { d: "m9 18 6-6-6-6", key: "mthhwq" }]];
-      ChevronRight = createLucideIcon("chevron-right", __iconNode4);
+      __iconNode7 = [["path", { d: "m9 18 6-6-6-6", key: "mthhwq" }]];
+      ChevronRight = createLucideIcon("chevron-right", __iconNode7);
+    }
+  });
+
+  // node_modules/lucide-react/dist/esm/icons/circle-question-mark.mjs
+  var __iconNode8, CircleQuestionMark;
+  var init_circle_question_mark = __esm({
+    "node_modules/lucide-react/dist/esm/icons/circle-question-mark.mjs"() {
+      init_createLucideIcon();
+      __iconNode8 = [
+        ["circle", { cx: "12", cy: "12", r: "10", key: "1mglay" }],
+        ["path", { d: "M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3", key: "1u773s" }],
+        ["path", { d: "M12 17h.01", key: "p32p05" }]
+      ];
+      CircleQuestionMark = createLucideIcon("circle-question-mark", __iconNode8);
+    }
+  });
+
+  // node_modules/lucide-react/dist/esm/icons/dollar-sign.mjs
+  var __iconNode9, DollarSign;
+  var init_dollar_sign = __esm({
+    "node_modules/lucide-react/dist/esm/icons/dollar-sign.mjs"() {
+      init_createLucideIcon();
+      __iconNode9 = [
+        ["line", { x1: "12", x2: "12", y1: "2", y2: "22", key: "7eqyqh" }],
+        ["path", { d: "M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6", key: "1b0p4s" }]
+      ];
+      DollarSign = createLucideIcon("dollar-sign", __iconNode9);
+    }
+  });
+
+  // node_modules/lucide-react/dist/esm/icons/globe.mjs
+  var __iconNode10, Globe;
+  var init_globe = __esm({
+    "node_modules/lucide-react/dist/esm/icons/globe.mjs"() {
+      init_createLucideIcon();
+      __iconNode10 = [
+        ["circle", { cx: "12", cy: "12", r: "10", key: "1mglay" }],
+        ["path", { d: "M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20", key: "13o1zl" }],
+        ["path", { d: "M2 12h20", key: "9i4pu4" }]
+      ];
+      Globe = createLucideIcon("globe", __iconNode10);
+    }
+  });
+
+  // node_modules/lucide-react/dist/esm/icons/heart.mjs
+  var __iconNode11, Heart;
+  var init_heart = __esm({
+    "node_modules/lucide-react/dist/esm/icons/heart.mjs"() {
+      init_createLucideIcon();
+      __iconNode11 = [
+        [
+          "path",
+          {
+            d: "M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5",
+            key: "mvr1a0"
+          }
+        ]
+      ];
+      Heart = createLucideIcon("heart", __iconNode11);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/loader-circle.mjs
-  var __iconNode5, LoaderCircle;
+  var __iconNode12, LoaderCircle;
   var init_loader_circle = __esm({
     "node_modules/lucide-react/dist/esm/icons/loader-circle.mjs"() {
       init_createLucideIcon();
-      __iconNode5 = [["path", { d: "M21 12a9 9 0 1 1-6.219-8.56", key: "13zald" }]];
-      LoaderCircle = createLucideIcon("loader-circle", __iconNode5);
+      __iconNode12 = [["path", { d: "M21 12a9 9 0 1 1-6.219-8.56", key: "13zald" }]];
+      LoaderCircle = createLucideIcon("loader-circle", __iconNode12);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/log-out.mjs
-  var __iconNode6, LogOut;
+  var __iconNode13, LogOut;
   var init_log_out = __esm({
     "node_modules/lucide-react/dist/esm/icons/log-out.mjs"() {
       init_createLucideIcon();
-      __iconNode6 = [
+      __iconNode13 = [
         ["path", { d: "m16 17 5-5-5-5", key: "1bji2h" }],
         ["path", { d: "M21 12H9", key: "dn1m92" }],
         ["path", { d: "M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4", key: "1uf3rs" }]
       ];
-      LogOut = createLucideIcon("log-out", __iconNode6);
+      LogOut = createLucideIcon("log-out", __iconNode13);
+    }
+  });
+
+  // node_modules/lucide-react/dist/esm/icons/mail.mjs
+  var __iconNode14, Mail;
+  var init_mail = __esm({
+    "node_modules/lucide-react/dist/esm/icons/mail.mjs"() {
+      init_createLucideIcon();
+      __iconNode14 = [
+        ["path", { d: "m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7", key: "132q7q" }],
+        ["rect", { x: "2", y: "4", width: "20", height: "16", rx: "2", key: "izxlao" }]
+      ];
+      Mail = createLucideIcon("mail", __iconNode14);
+    }
+  });
+
+  // node_modules/lucide-react/dist/esm/icons/map-pin.mjs
+  var __iconNode15, MapPin;
+  var init_map_pin = __esm({
+    "node_modules/lucide-react/dist/esm/icons/map-pin.mjs"() {
+      init_createLucideIcon();
+      __iconNode15 = [
+        [
+          "path",
+          {
+            d: "M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0",
+            key: "1r0f0z"
+          }
+        ],
+        ["circle", { cx: "12", cy: "10", r: "3", key: "ilqhr7" }]
+      ];
+      MapPin = createLucideIcon("map-pin", __iconNode15);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/search.mjs
-  var __iconNode7, Search;
+  var __iconNode16, Search;
   var init_search = __esm({
     "node_modules/lucide-react/dist/esm/icons/search.mjs"() {
       init_createLucideIcon();
-      __iconNode7 = [
+      __iconNode16 = [
         ["path", { d: "m21 21-4.34-4.34", key: "14j7rj" }],
         ["circle", { cx: "11", cy: "11", r: "8", key: "4ej97u" }]
       ];
-      Search = createLucideIcon("search", __iconNode7);
+      Search = createLucideIcon("search", __iconNode16);
+    }
+  });
+
+  // node_modules/lucide-react/dist/esm/icons/settings.mjs
+  var __iconNode17, Settings;
+  var init_settings = __esm({
+    "node_modules/lucide-react/dist/esm/icons/settings.mjs"() {
+      init_createLucideIcon();
+      __iconNode17 = [
+        [
+          "path",
+          {
+            d: "M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915",
+            key: "1i5ecw"
+          }
+        ],
+        ["circle", { cx: "12", cy: "12", r: "3", key: "1v7zrd" }]
+      ];
+      Settings = createLucideIcon("settings", __iconNode17);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/shield.mjs
-  var __iconNode8, Shield;
+  var __iconNode18, Shield;
   var init_shield = __esm({
     "node_modules/lucide-react/dist/esm/icons/shield.mjs"() {
       init_createLucideIcon();
-      __iconNode8 = [
+      __iconNode18 = [
         [
           "path",
           {
@@ -25124,33 +25284,103 @@
           }
         ]
       ];
-      Shield = createLucideIcon("shield", __iconNode8);
+      Shield = createLucideIcon("shield", __iconNode18);
+    }
+  });
+
+  // node_modules/lucide-react/dist/esm/icons/shopping-bag.mjs
+  var __iconNode19, ShoppingBag;
+  var init_shopping_bag = __esm({
+    "node_modules/lucide-react/dist/esm/icons/shopping-bag.mjs"() {
+      init_createLucideIcon();
+      __iconNode19 = [
+        ["path", { d: "M16 10a4 4 0 0 1-8 0", key: "1ltviw" }],
+        ["path", { d: "M3.103 6.034h17.794", key: "awc11p" }],
+        [
+          "path",
+          {
+            d: "M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z",
+            key: "o988cm"
+          }
+        ]
+      ];
+      ShoppingBag = createLucideIcon("shopping-bag", __iconNode19);
+    }
+  });
+
+  // node_modules/lucide-react/dist/esm/icons/sparkles.mjs
+  var __iconNode20, Sparkles;
+  var init_sparkles = __esm({
+    "node_modules/lucide-react/dist/esm/icons/sparkles.mjs"() {
+      init_createLucideIcon();
+      __iconNode20 = [
+        [
+          "path",
+          {
+            d: "M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z",
+            key: "1s2grr"
+          }
+        ],
+        ["path", { d: "M20 2v4", key: "1rf3ol" }],
+        ["path", { d: "M22 4h-4", key: "gwowj6" }],
+        ["circle", { cx: "4", cy: "20", r: "2", key: "6kqj1y" }]
+      ];
+      Sparkles = createLucideIcon("sparkles", __iconNode20);
+    }
+  });
+
+  // node_modules/lucide-react/dist/esm/icons/trash-2.mjs
+  var __iconNode21, Trash2;
+  var init_trash_2 = __esm({
+    "node_modules/lucide-react/dist/esm/icons/trash-2.mjs"() {
+      init_createLucideIcon();
+      __iconNode21 = [
+        ["path", { d: "M10 11v6", key: "nco0om" }],
+        ["path", { d: "M14 11v6", key: "outv1u" }],
+        ["path", { d: "M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6", key: "miytrc" }],
+        ["path", { d: "M3 6h18", key: "d0wm0j" }],
+        ["path", { d: "M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2", key: "e791ji" }]
+      ];
+      Trash2 = createLucideIcon("trash-2", __iconNode21);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/trending-up.mjs
-  var __iconNode9, TrendingUp;
+  var __iconNode22, TrendingUp;
   var init_trending_up = __esm({
     "node_modules/lucide-react/dist/esm/icons/trending-up.mjs"() {
       init_createLucideIcon();
-      __iconNode9 = [
+      __iconNode22 = [
         ["path", { d: "M16 7h6v6", key: "box55l" }],
         ["path", { d: "m22 7-8.5 8.5-5-5L2 17", key: "1t1m79" }]
       ];
-      TrendingUp = createLucideIcon("trending-up", __iconNode9);
+      TrendingUp = createLucideIcon("trending-up", __iconNode22);
+    }
+  });
+
+  // node_modules/lucide-react/dist/esm/icons/user.mjs
+  var __iconNode23, User;
+  var init_user = __esm({
+    "node_modules/lucide-react/dist/esm/icons/user.mjs"() {
+      init_createLucideIcon();
+      __iconNode23 = [
+        ["path", { d: "M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2", key: "975kel" }],
+        ["circle", { cx: "12", cy: "7", r: "4", key: "17ys0d" }]
+      ];
+      User = createLucideIcon("user", __iconNode23);
     }
   });
 
   // node_modules/lucide-react/dist/esm/icons/x.mjs
-  var __iconNode10, X;
+  var __iconNode24, X;
   var init_x = __esm({
     "node_modules/lucide-react/dist/esm/icons/x.mjs"() {
       init_createLucideIcon();
-      __iconNode10 = [
+      __iconNode24 = [
         ["path", { d: "M18 6 6 18", key: "1bl5f8" }],
         ["path", { d: "m6 6 12 12", key: "d8bk6v" }]
       ];
-      X = createLucideIcon("x", __iconNode10);
+      X = createLucideIcon("x", __iconNode24);
     }
   });
 
@@ -25158,15 +25388,29 @@
   var init_lucide_react = __esm({
     "node_modules/lucide-react/dist/esm/lucide-react.mjs"() {
       "use strict";
+      init_circle_question_mark();
       init_loader_circle();
+      init_sparkles();
+      init_activity();
+      init_arrow_right();
       init_arrow_up_right();
+      init_bell();
       init_chevron_down();
       init_chevron_left();
       init_chevron_right();
+      init_dollar_sign();
+      init_globe();
+      init_heart();
       init_log_out();
+      init_mail();
+      init_map_pin();
       init_search();
+      init_settings();
       init_shield();
+      init_shopping_bag();
+      init_trash_2();
       init_trending_up();
+      init_user();
       init_x();
     }
   });
@@ -56602,13 +56846,54 @@ ${suffix}`;
     const [session, setSession] = React8.useState(null);
     const [profile, setProfile] = React8.useState(null);
     const [loading, setLoading] = React8.useState(false);
+    const [activeTab, setActiveTab] = React8.useState("overview");
+    const [isAdminMode, setIsAdminMode] = React8.useState(false);
     const [customerOrders, setCustomerOrders] = React8.useState([]);
+    const [purchasedProducts, setPurchasedProducts] = React8.useState([]);
+    const [wishlist, setWishlist] = React8.useState([]);
+    const [addresses, setAddresses] = React8.useState([]);
+    const [notifications, setNotifications] = React8.useState([]);
     const [expandedOrders, setExpandedOrders] = React8.useState({});
+    const [firstName, setFirstName] = React8.useState("");
+    const [lastName, setLastName] = React8.useState("");
+    const [phone, setPhone] = React8.useState("");
+    const [newPassword, setNewPassword] = React8.useState("");
+    const [supportSubject, setSupportSubject] = React8.useState("");
+    const [supportMessage, setSupportMessage] = React8.useState("");
+    const [supportSuccess, setSupportSuccess] = React8.useState(false);
+    const [showAddressForm, setShowAddressForm] = React8.useState(false);
+    const [addrLine1, setAddrLine1] = React8.useState("");
+    const [addrLine2, setAddrLine2] = React8.useState("");
+    const [addrCity, setAddrCity] = React8.useState("");
+    const [addrState, setAddrState] = React8.useState("");
+    const [addrZip, setAddrZip] = React8.useState("");
+    const [addrCountry, setAddrCountry] = React8.useState("Canada");
+    const [addrDefault, setAddrDefault] = React8.useState(false);
     const [allOrders, setAllOrders] = React8.useState([]);
     const [adminSubTab, setAdminSubTab] = React8.useState("overview");
     const [searchQuery, setSearchQuery] = React8.useState("");
     const [statusFilter, setStatusFilter] = React8.useState("all");
     const [menuItems, setMenuItems] = React8.useState([]);
+    React8.useEffect(() => {
+      const savedTab = localStorage.getItem("ltk-active-tab");
+      if (savedTab) {
+        setActiveTab(savedTab);
+      }
+    }, []);
+    const handleTabChange = (tab) => {
+      setActiveTab(tab);
+      localStorage.setItem("ltk-active-tab", tab);
+    };
+    React8.useEffect(() => {
+      if (isOpen) {
+        document.body.style.overflow = "hidden";
+      } else {
+        document.body.style.overflow = "";
+      }
+      return () => {
+        document.body.style.overflow = "";
+      };
+    }, [isOpen]);
     React8.useEffect(() => {
       const handleOpen = () => setIsOpen(true);
       const handleClose = () => setIsOpen(false);
@@ -56618,16 +56903,24 @@ ${suffix}`;
         setSession(session2);
         if (session2?.user) {
           fetchUserProfile(session2.user.id);
+          fetchCustomerData(session2.user.id);
         }
       });
       const { data: { subscription } } = supabase.auth.onAuthStateChange((event, newSession) => {
         setSession(newSession);
         if (newSession?.user) {
           fetchUserProfile(newSession.user.id);
+          fetchCustomerData(newSession.user.id);
         } else {
           setProfile(null);
           setCustomerOrders([]);
+          setPurchasedProducts([]);
+          setWishlist([]);
+          setAddresses([]);
+          setNotifications([]);
           setAllOrders([]);
+          localStorage.removeItem("ltk-active-tab");
+          setActiveTab("overview");
         }
       });
       const handleKeyDown = (e) => {
@@ -56645,19 +56938,42 @@ ${suffix}`;
       try {
         const { data, error } = await supabase.from("profiles").select("*").eq("id", userId).single();
         if (error && error.code !== "PGRST116") throw error;
-        setProfile(data);
+        if (data) {
+          setProfile(data);
+          setFirstName(data.first_name || "");
+          setLastName(data.last_name || "");
+          setPhone(data.phone || "");
+        }
       } catch (e) {
         console.warn("[Sidebar] Profile fetch error:", e);
       }
     };
     React8.useEffect(() => {
       if (!session?.user?.id) return;
-      fetchCustomerOrders();
+      fetchCustomerData(session.user.id);
       const channel = supabase.channel(`realtime-customer-${session.user.id}`).on(
         "postgres_changes",
         { event: "*", schema: "public", table: "orders", filter: `user_id=eq.${session.user.id}` },
         () => {
-          fetchCustomerOrders();
+          fetchCustomerOrders(session.user.id);
+        }
+      ).on(
+        "postgres_changes",
+        { event: "*", schema: "public", table: "favourites", filter: `user_id=eq.${session.user.id}` },
+        () => {
+          fetchWishlist(session.user.id);
+        }
+      ).on(
+        "postgres_changes",
+        { event: "*", schema: "public", table: "addresses", filter: `user_id=eq.${session.user.id}` },
+        () => {
+          fetchAddresses(session.user.id);
+        }
+      ).on(
+        "postgres_changes",
+        { event: "*", schema: "public", table: "notifications", filter: `user_id=eq.${session.user.id}` },
+        () => {
+          fetchNotifications(session.user.id);
         }
       ).subscribe();
       return () => {
@@ -56678,14 +56994,75 @@ ${suffix}`;
         supabase.removeChannel(channel);
       };
     }, [profile?.role]);
-    const fetchCustomerOrders = async () => {
-      if (!session?.user?.id) return;
+    React8.useEffect(() => {
+      fetchMenuItems();
+    }, []);
+    const fetchCustomerData = (userId) => {
+      fetchCustomerOrders(userId);
+      fetchWishlist(userId);
+      fetchAddresses(userId);
+      fetchNotifications(userId);
+    };
+    const fetchCustomerOrders = async (userId) => {
       try {
-        const { data, error } = await supabase.from("orders").select("*, order_items(*)").eq("user_id", session.user.id).order("created_at", { ascending: false });
+        const { data, error } = await supabase.from("orders").select("*, order_items(*)").eq("user_id", userId).order("created_at", { ascending: false });
         if (error) throw error;
         setCustomerOrders(data || []);
+        const productsList = [];
+        const nonCancelled = (data || []).filter((o) => o.status !== "cancelled");
+        nonCancelled.forEach((order) => {
+          order.order_items?.forEach((item) => {
+            productsList.push({
+              id: item.id,
+              order_id: order.id,
+              name: item.menu_name,
+              price: item.price,
+              quantity: item.quantity,
+              purchaseDate: order.created_at,
+              status: order.status
+            });
+          });
+        });
+        setPurchasedProducts(productsList);
       } catch (e) {
         console.error("[Sidebar] Fetch customer orders error:", e);
+      }
+    };
+    const fetchWishlist = async (userId) => {
+      try {
+        const { data, error } = await supabase.from("favourites").select("*").eq("user_id", userId).order("created_at", { ascending: false });
+        if (error) throw error;
+        const items2 = (data || []).map((fav) => {
+          const item = menuItems.find((m) => m.name === fav.menu_name);
+          return {
+            id: fav.id,
+            name: fav.menu_name,
+            price: item ? item.price : 45,
+            category: item ? item.category : "Delicacy",
+            description: item ? item.description : "Premium Nigerian Specialty dish."
+          };
+        });
+        setWishlist(items2);
+      } catch (e) {
+        console.error("[Sidebar] Fetch wishlist error:", e);
+      }
+    };
+    const fetchAddresses = async (userId) => {
+      try {
+        const { data, error } = await supabase.from("addresses").select("*").eq("user_id", userId).order("is_default", { ascending: false });
+        if (error) throw error;
+        setAddresses(data || []);
+      } catch (e) {
+        console.error("[Sidebar] Fetch addresses error:", e);
+      }
+    };
+    const fetchNotifications = async (userId) => {
+      try {
+        const { data, error } = await supabase.from("notifications").select("*").eq("user_id", userId).order("created_at", { ascending: false });
+        if (error) throw error;
+        setNotifications(data || []);
+      } catch (e) {
+        console.error("[Sidebar] Fetch notifications error:", e);
       }
     };
     const fetchAdminOrders = async () => {
@@ -56722,11 +57099,148 @@ ${suffix}`;
         setLoading(true);
         await supabase.auth.signOut();
         localStorage.removeItem("ltk-user");
+        localStorage.removeItem("ltk-active-tab");
         setIsOpen(false);
       } catch (e) {
         console.warn("Logout failed", e);
       } finally {
         setLoading(false);
+      }
+    };
+    const handleUpdateProfile = async (e) => {
+      e.preventDefault();
+      if (!session?.user?.id) return;
+      try {
+        setLoading(true);
+        const { error } = await supabase.from("profiles").update({
+          first_name: firstName,
+          last_name: lastName,
+          phone,
+          updated_at: (/* @__PURE__ */ new Date()).toISOString()
+        }).eq("id", session.user.id);
+        if (error) throw error;
+        alert("Profile updated successfully!");
+        fetchUserProfile(session.user.id);
+      } catch (e2) {
+        alert("Profile update failed: " + e2.message);
+      } finally {
+        setLoading(false);
+      }
+    };
+    const handleUpdatePassword = async (e) => {
+      e.preventDefault();
+      if (!newPassword) return;
+      try {
+        setLoading(true);
+        const { error } = await supabase.auth.updateUser({ password: newPassword });
+        if (error) throw error;
+        alert("Password updated successfully!");
+        setNewPassword("");
+      } catch (e2) {
+        alert("Password update failed: " + e2.message);
+      } finally {
+        setLoading(false);
+      }
+    };
+    const handleAddAddress = async (e) => {
+      e.preventDefault();
+      if (!session?.user?.id || !addrLine1 || !addrCity || !addrState || !addrZip) return;
+      try {
+        setLoading(true);
+        if (addrDefault) {
+          await supabase.from("addresses").update({ is_default: false }).eq("user_id", session.user.id);
+        }
+        const { error } = await supabase.from("addresses").insert({
+          user_id: session.user.id,
+          address_line1: addrLine1,
+          address_line2: addrLine2 || null,
+          city: addrCity,
+          state_province: addrState,
+          postal_code: addrZip,
+          country: addrCountry,
+          is_default: addrDefault
+        });
+        if (error) throw error;
+        setAddrLine1("");
+        setAddrLine2("");
+        setAddrCity("");
+        setAddrState("");
+        setAddrZip("");
+        setAddrCountry("Canada");
+        setAddrDefault(false);
+        setShowAddressForm(false);
+        fetchAddresses(session.user.id);
+      } catch (e2) {
+        alert("Failed to add address: " + e2.message);
+      } finally {
+        setLoading(false);
+      }
+    };
+    const handleDeleteAddress = async (id3) => {
+      if (!confirm("Are you sure you want to delete this address?")) return;
+      try {
+        setLoading(true);
+        const { error } = await supabase.from("addresses").delete().eq("id", id3);
+        if (error) throw error;
+        if (session?.user?.id) fetchAddresses(session.user.id);
+      } catch (e) {
+        alert("Delete failed: " + e.message);
+      } finally {
+        setLoading(false);
+      }
+    };
+    const handleSetDefaultAddress = async (id3) => {
+      if (!session?.user?.id) return;
+      try {
+        setLoading(true);
+        await supabase.from("addresses").update({ is_default: false }).eq("user_id", session.user.id);
+        const { error } = await supabase.from("addresses").update({ is_default: true }).eq("id", id3);
+        if (error) throw error;
+        fetchAddresses(session.user.id);
+      } catch (e) {
+        alert("Failed to set default: " + e.message);
+      } finally {
+        setLoading(false);
+      }
+    };
+    const handleRemoveWishlist = async (id3) => {
+      try {
+        const { error } = await supabase.from("favourites").delete().eq("id", id3);
+        if (error) throw error;
+        if (session?.user?.id) fetchWishlist(session.user.id);
+      } catch (e) {
+        console.error(e.message);
+      }
+    };
+    const handleSendSupportMessage = async (e) => {
+      e.preventDefault();
+      if (!session?.user?.id || !supportSubject || !supportMessage) return;
+      try {
+        setLoading(true);
+        const name = profile ? `${profile.first_name} ${profile.last_name}`.trim() : "Customer";
+        const { error } = await supabase.from("messages").insert({
+          name: name || "Customer",
+          email: session.user.email,
+          subject: supportSubject,
+          message: supportMessage
+        });
+        if (error) throw error;
+        setSupportSuccess(true);
+        setSupportSubject("");
+        setSupportMessage("");
+        setTimeout(() => setSupportSuccess(false), 5e3);
+      } catch (e2) {
+        alert("Failed to send message: " + e2.message);
+      } finally {
+        setLoading(false);
+      }
+    };
+    const handleMarkNotificationRead = async (id3) => {
+      try {
+        await supabase.from("notifications").update({ is_read: true }).eq("id", id3);
+        if (session?.user?.id) fetchNotifications(session.user.id);
+      } catch (e) {
+        console.error(e);
       }
     };
     const stats = React8.useMemo(() => {
@@ -56772,6 +57286,20 @@ ${suffix}`;
         totalCustomers: Object.keys(customerMap).length
       };
     }, [allOrders]);
+    const customerStats = React8.useMemo(() => {
+      const validOrders = customerOrders.filter((o) => o.status !== "cancelled");
+      const totalOrdersCount = customerOrders.length;
+      const totalSpent = validOrders.reduce((sum, o) => sum + Number(o.total || 0), 0);
+      const currentYear = (/* @__PURE__ */ new Date()).getFullYear();
+      const spentThisYear = validOrders.filter((o) => new Date(o.created_at).getFullYear() === currentYear).reduce((sum, o) => sum + Number(o.total || 0), 0);
+      const loyaltyPoints = Math.floor(totalSpent * 0.05);
+      return {
+        totalOrdersCount,
+        totalSpent,
+        spentThisYear,
+        loyaltyPoints
+      };
+    }, [customerOrders]);
     const filteredOrders = React8.useMemo(() => {
       return allOrders.filter((o) => {
         const customerName = o.profiles ? `${o.profiles.first_name} ${o.profiles.last_name}`.toLowerCase() : "";
@@ -56781,15 +57309,65 @@ ${suffix}`;
         return matchesSearch && matchesStatus;
       });
     }, [allOrders, searchQuery, statusFilter]);
-    const getProviderName = () => {
-      if (!session?.user) return "Email";
+    const getProviderDetails = () => {
+      if (!session?.user) return { name: "Email Account", icon: Mail };
       const identities = session.user.identities || [];
       if (identities.length > 0) {
-        return identities[0].provider_name || identities[0].provider || "Email";
+        const provider = identities[0].provider_name || identities[0].provider || "email";
+        if (provider === "google") {
+          return { name: "Google Account", icon: Globe };
+        } else if (provider === "apple") {
+          return { name: "Apple Account", icon: Shield };
+        }
       }
-      return "Email";
+      return { name: "Email Account", icon: Mail };
     };
+    const getInitials = () => {
+      if (profile?.first_name) {
+        const f = profile.first_name.charAt(0);
+        const l = profile.last_name ? profile.last_name.charAt(0) : "";
+        return (f + l).toUpperCase();
+      }
+      if (session?.user?.email) {
+        return session.user.email.substring(0, 2).toUpperCase();
+      }
+      return "LT";
+    };
+    const getProductImage = (name) => {
+      const item = menuItems.find((m) => m.name.toLowerCase() === name.toLowerCase());
+      return item?.image_url || null;
+    };
+    const formatCurrency = (val) => {
+      return `\u20A6${val.toLocaleString()}`;
+    };
+    const getMemberSince = () => {
+      if (profile?.created_at) {
+        return new Date(profile.created_at).toLocaleDateString("en-US", {
+          month: "long",
+          day: "numeric",
+          year: "numeric"
+        });
+      }
+      if (session?.user?.created_at) {
+        return new Date(session.user.created_at).toLocaleDateString("en-US", {
+          month: "long",
+          day: "numeric",
+          year: "numeric"
+        });
+      }
+      return "N/A";
+    };
+    const providerInfo = getProviderDetails();
     const isAdmin = profile && ["admin", "manager", "super_admin"].includes(profile.role);
+    const sidebarTabs = [
+      { id: "overview", label: "Overview", icon: Activity },
+      { id: "orders", label: "My Orders", icon: ShoppingBag },
+      { id: "wishlist", label: "Wishlist", icon: Heart },
+      { id: "addresses", label: "Addresses", icon: MapPin },
+      { id: "account", label: "Details", icon: Settings },
+      { id: "notifications", label: "Alerts", icon: Bell },
+      { id: "support", label: "Support", icon: CircleQuestionMark }
+    ];
     return /* @__PURE__ */ React8.createElement(AnimatePresence, null, isOpen && /* @__PURE__ */ React8.createElement(React8.Fragment, null, /* @__PURE__ */ React8.createElement(
       motion.div,
       {
@@ -56797,7 +57375,7 @@ ${suffix}`;
         animate: { opacity: 1 },
         exit: { opacity: 0 },
         onClick: () => setIsOpen(false),
-        className: "fixed inset-0 bg-black/85 backdrop-blur-[10px] z-[9998]"
+        className: "fixed inset-0 bg-black/55 backdrop-blur-[8px] z-[9998]"
       }
     ), /* @__PURE__ */ React8.createElement(
       motion.div,
@@ -56805,37 +57383,82 @@ ${suffix}`;
         initial: { x: "100%" },
         animate: { x: 0 },
         exit: { x: "100%" },
-        transition: { type: "spring", damping: 28, stiffness: 220 },
-        className: "fixed top-0 right-0 h-screen w-full md:w-[480px] bg-[#090B09] border-l border-white/5 shadow-[0_0_80px_rgba(0,0,0,0.9)] z-[9999] flex flex-col font-mono text-[#E0E0E0] select-none",
-        style: {
-          backgroundImage: `
-                linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px)
-              `,
-          backgroundSize: "20px 20px"
-        }
+        transition: { type: "tween", duration: 0.35, ease: [0.16, 1, 0.3, 1] },
+        className: "fixed top-0 right-0 h-screen w-[92vw] sm:w-[480px] md:w-[500px] bg-[#0E0E0E] border-l border-[#252525] shadow-[0_0_80px_rgba(0,0,0,0.85)] z-[9999] flex rounded-l-2xl overflow-hidden font-sans text-white select-none"
       },
-      /* @__PURE__ */ React8.createElement("div", { className: "p-8 border-b border-white/5 flex justify-between items-center bg-[#070907] backdrop-blur-md" }, /* @__PURE__ */ React8.createElement("div", null, /* @__PURE__ */ React8.createElement("span", { className: "font-sans font-[900] text-[1.4rem] tracking-[-0.04em] text-white" }, "LTK", /* @__PURE__ */ React8.createElement("span", { className: "text-[#D4A520]" }, "_"), isAdmin ? "ADMIN" : "CONSOLE"), /* @__PURE__ */ React8.createElement("div", { className: "text-[0.62rem] text-[#666] tracking-[0.15em] uppercase mt-1" }, "System.active // authenticated")), /* @__PURE__ */ React8.createElement(
-        "button",
-        {
-          onClick: () => setIsOpen(false),
-          className: "p-2 border border-white/10 hover:border-white/20 rounded-lg text-[#888] hover:text-white transition-colors"
-        },
-        /* @__PURE__ */ React8.createElement(X, { size: 18 })
-      )),
-      /* @__PURE__ */ React8.createElement("div", { className: "flex-1 overflow-y-auto p-8 space-y-8 scrollbar-thin" }, loading ? /* @__PURE__ */ React8.createElement("div", { className: "h-full flex flex-col items-center justify-center gap-4 py-20" }, /* @__PURE__ */ React8.createElement(LoaderCircle, { className: "animate-spin text-[#D4A520]", size: 32 }), /* @__PURE__ */ React8.createElement("span", { className: "text-xs uppercase tracking-widest text-[#666]" }, "Decrypting logs...")) : !session ? /* @__PURE__ */ React8.createElement("div", { className: "h-full flex flex-col items-center justify-center text-center p-8 border border-dashed border-white/10 rounded-2xl py-20" }, /* @__PURE__ */ React8.createElement("div", { className: "w-12 h-12 rounded-xl bg-white/5 flex items-center justify-center text-[#D4A520] mb-4" }, /* @__PURE__ */ React8.createElement(Shield, { size: 24 })), /* @__PURE__ */ React8.createElement("h3", { className: "font-sans font-bold text-white uppercase text-base" }, "Authentication Required"), /* @__PURE__ */ React8.createElement("p", { className: "text-xs text-[#888] mt-2 max-w-[280px]" }, "Please sign in to the platform to access your personal console dashboard."), /* @__PURE__ */ React8.createElement(
+      /* @__PURE__ */ React8.createElement("div", { className: "w-[68px] sm:w-[76px] bg-[#0A0A0A] border-r border-[#252525] flex flex-col justify-between items-center py-6" }, /* @__PURE__ */ React8.createElement("div", { className: "w-full flex flex-col items-center" }, /* @__PURE__ */ React8.createElement("div", { className: "font-serif font-black text-lg text-[#D4A017] tracking-wider mb-8" }, "LTK"), /* @__PURE__ */ React8.createElement("div", { className: "w-full flex flex-col gap-1" }, (!isAdminMode ? sidebarTabs : [
+        { id: "overview", label: "Overview", icon: Activity },
+        { id: "orders", label: "Orders", icon: ShoppingBag },
+        { id: "support", label: "Switch", icon: User }
+      ]).map((tab) => {
+        const isTabActive = activeTab === tab.id;
+        return /* @__PURE__ */ React8.createElement("div", { key: tab.id, className: "relative w-full" }, /* @__PURE__ */ React8.createElement(
+          "button",
+          {
+            onClick: () => {
+              if (isAdminMode && tab.id === "support") {
+                setIsAdminMode(false);
+                handleTabChange("overview");
+              } else {
+                handleTabChange(tab.id);
+              }
+            },
+            className: cn(
+              "w-full py-4 flex flex-col items-center justify-center gap-1 border-r-2 transition-all duration-300 relative",
+              isTabActive && !isAdminMode ? "border-[#D4A017] text-white bg-[#151515]" : "border-transparent text-[#8A8A8A] hover:text-white hover:bg-white/[0.01]"
+            )
+          },
+          /* @__PURE__ */ React8.createElement(tab.icon, { size: 16, className: isTabActive && !isAdminMode ? "text-[#D4A017]" : "text-[#8A8A8A]" }),
+          /* @__PURE__ */ React8.createElement("span", { className: "text-[7px] sm:text-[8px] uppercase tracking-widest mt-1 text-center font-semibold scale-90" }, isAdminMode && tab.id === "support" ? "Customer" : tab.label),
+          tab.id === "wishlist" && wishlist.length > 0 && /* @__PURE__ */ React8.createElement("span", { className: "absolute top-2 right-2 sm:right-3 bg-[#D4A017] text-[#0E0E0E] text-[8px] font-bold px-1 rounded-full min-w-[12px] text-center" }, wishlist.length),
+          tab.id === "notifications" && notifications.filter((n) => !n.is_read).length > 0 && /* @__PURE__ */ React8.createElement("span", { className: "absolute top-2 right-2 sm:right-3 bg-red-500 text-white text-[8px] font-bold px-1 rounded-full min-w-[12px] text-center" }, notifications.filter((n) => !n.is_read).length)
+        ));
+      }))), /* @__PURE__ */ React8.createElement("div", { className: "w-full flex flex-col items-center gap-4" }, isAdmin && /* @__PURE__ */ React8.createElement(
         "button",
         {
           onClick: () => {
-            setIsOpen(false);
-            window.dispatchEvent(new CustomEvent("ltk-auth-open"));
+            setIsAdminMode(!isAdminMode);
+            handleTabChange("overview");
           },
-          className: "mt-6 px-6 py-3 bg-[#D4A520] text-black font-bold uppercase text-xs rounded-xl hover:bg-[#F5E060] transition-colors"
+          className: cn(
+            "w-10 h-10 rounded-xl flex items-center justify-center border transition-all duration-300",
+            isAdminMode ? "bg-[#D4A017]/10 border-[#D4A017] text-[#D4A017]" : "border-[#252525] text-[#8A8A8A] hover:text-white"
+          ),
+          title: "Toggle Admin Mode"
         },
-        "Authenticate Now"
-      )) : isAdmin ? (
+        /* @__PURE__ */ React8.createElement(Shield, { size: 16 })
+      ), session && /* @__PURE__ */ React8.createElement(
+        "button",
+        {
+          onClick: handleLogout,
+          className: "w-full py-4 flex flex-col items-center justify-center gap-1 text-[#EF4444] hover:text-red-400 transition-colors"
+        },
+        /* @__PURE__ */ React8.createElement(LogOut, { size: 16 }),
+        /* @__PURE__ */ React8.createElement("span", { className: "text-[7px] sm:text-[8px] uppercase tracking-widest mt-1 text-center font-semibold scale-90" }, "Exit")
+      ))),
+      /* @__PURE__ */ React8.createElement("div", { className: "flex-1 flex flex-col h-full bg-[#0E0E0E] overflow-hidden" }, /* @__PURE__ */ React8.createElement("div", { className: "px-6 py-5 border-b border-[#252525] flex justify-between items-center bg-[#0E0E0E]/80 backdrop-blur-md z-10" }, /* @__PURE__ */ React8.createElement("div", null, /* @__PURE__ */ React8.createElement("span", { className: "font-serif font-bold text-sm tracking-wide text-white uppercase" }, isAdminMode ? "LTK // Admin Panel" : `LTK // ${activeTab}`), /* @__PURE__ */ React8.createElement("div", { className: "text-[9px] text-[#8A8A8A] tracking-widest uppercase mt-0.5" }, session ? "SESSION // ESTABLISHED" : "SESSION // ANONYMOUS")), /* @__PURE__ */ React8.createElement(
+        "button",
+        {
+          onClick: () => setIsOpen(false),
+          className: "p-1.5 border border-[#252525] hover:border-[#8A8A8A] rounded-lg text-[#8A8A8A] hover:text-white transition-all duration-300"
+        },
+        /* @__PURE__ */ React8.createElement(X, { size: 16 })
+      )), /* @__PURE__ */ React8.createElement("div", { className: "flex-1 overflow-y-auto p-6 space-y-6 scrollbar-thin" }, loading ? /* @__PURE__ */ React8.createElement("div", { className: "h-full flex flex-col items-center justify-center gap-3 py-24" }, /* @__PURE__ */ React8.createElement(LoaderCircle, { className: "animate-spin text-[#D4A017]", size: 28 }), /* @__PURE__ */ React8.createElement("span", { className: "text-[10px] uppercase tracking-widest text-[#8A8A8A]" }, "Processing telemetry...")) : !session ? (
+        /* Authentication Prompt */
+        /* @__PURE__ */ React8.createElement("div", { className: "h-full flex flex-col items-center justify-center text-center p-6 border border-dashed border-[#252525] rounded-2xl py-24" }, /* @__PURE__ */ React8.createElement("div", { className: "w-12 h-12 rounded-xl bg-white/5 flex items-center justify-center text-[#D4A017] mb-4" }, /* @__PURE__ */ React8.createElement(Shield, { size: 20 })), /* @__PURE__ */ React8.createElement("h3", { className: "font-bold text-white uppercase text-sm tracking-wider" }, "Verification Required"), /* @__PURE__ */ React8.createElement("p", { className: "text-xs text-[#8A8A8A] mt-2 max-w-[240px]" }, "Kindly sign in to access your luxury account dashboard dashboard drawer."), /* @__PURE__ */ React8.createElement(
+          "button",
+          {
+            onClick: () => {
+              setIsOpen(false);
+              window.dispatchEvent(new CustomEvent("ltk-auth-open"));
+            },
+            className: "mt-6 px-5 py-2.5 bg-[#D4A017] text-black font-bold uppercase text-[10px] tracking-wider rounded-lg hover:bg-[#F2B91C] transition-colors"
+          },
+          "Verify Credentials"
+        ))
+      ) : isAdminMode ? (
         /* ─── ADMIN DASHBOARD RENDER ────────────────────────────────── */
-        /* @__PURE__ */ React8.createElement("div", { className: "space-y-6" }, /* @__PURE__ */ React8.createElement("div", { className: "flex gap-2 border-b border-white/5 pb-4" }, [
+        /* @__PURE__ */ React8.createElement("div", { className: "space-y-6" }, /* @__PURE__ */ React8.createElement("div", { className: "flex gap-2 border-b border-[#252525] pb-4" }, [
           { id: "overview", label: "Overview" },
           { id: "orders", label: "Orders" },
           { id: "analytics", label: "Analytics" }
@@ -56845,117 +57468,353 @@ ${suffix}`;
             key: tab.id,
             onClick: () => setAdminSubTab(tab.id),
             className: cn(
-              "px-4 py-2 border text-[0.7rem] uppercase font-bold tracking-wider rounded-lg transition-colors",
-              adminSubTab === tab.id ? "bg-[#D4A520] text-black border-[#D4A520]" : "border-white/5 text-[#888] hover:border-white/20 hover:text-white"
+              "px-3 py-1.5 border text-[9px] uppercase font-bold tracking-wider rounded-lg transition-colors",
+              adminSubTab === tab.id ? "bg-[#D4A017] text-black border-[#D4A017]" : "border-[#252525] text-[#8A8A8A] hover:border-white/20 hover:text-white"
             )
           },
           tab.label
-        ))), adminSubTab === "overview" && /* @__PURE__ */ React8.createElement("div", { className: "space-y-6" }, /* @__PURE__ */ React8.createElement("div", { className: "grid grid-cols-2 gap-4" }, /* @__PURE__ */ React8.createElement("div", { className: "border border-white/5 p-4 rounded-xl bg-white/[0.01]" }, /* @__PURE__ */ React8.createElement("div", { className: "text-[0.62rem] text-[#666] uppercase font-bold tracking-wider" }, "Today's Sales"), /* @__PURE__ */ React8.createElement("div", { className: "text-lg font-bold text-[#D4A520] mt-1" }, "$", stats.todaySales.toFixed(2))), /* @__PURE__ */ React8.createElement("div", { className: "border border-white/5 p-4 rounded-xl bg-white/[0.01]" }, /* @__PURE__ */ React8.createElement("div", { className: "text-[0.62rem] text-[#666] uppercase font-bold tracking-wider" }, "Today's Orders"), /* @__PURE__ */ React8.createElement("div", { className: "text-lg font-bold text-white mt-1" }, stats.todayOrdersCount)), /* @__PURE__ */ React8.createElement("div", { className: "border border-white/5 p-4 rounded-xl bg-white/[0.01]" }, /* @__PURE__ */ React8.createElement("div", { className: "text-[0.62rem] text-[#666] uppercase font-bold tracking-wider" }, "Total Revenue"), /* @__PURE__ */ React8.createElement("div", { className: "text-lg font-bold text-[#D4A520] mt-1" }, "$", stats.totalRevenue.toFixed(2))), /* @__PURE__ */ React8.createElement("div", { className: "border border-white/5 p-4 rounded-xl bg-white/[0.01]" }, /* @__PURE__ */ React8.createElement("div", { className: "text-[0.62rem] text-[#666] uppercase font-bold tracking-wider" }, "AOV"), /* @__PURE__ */ React8.createElement("div", { className: "text-lg font-bold text-white mt-1" }, "$", stats.averageOrderValue.toFixed(2)))), /* @__PURE__ */ React8.createElement("div", { className: "border border-white/5 p-4 rounded-xl bg-white/[0.01]" }, /* @__PURE__ */ React8.createElement("div", { className: "text-[0.62rem] text-[#666] uppercase font-bold tracking-wider mb-4 flex justify-between items-center" }, /* @__PURE__ */ React8.createElement("span", null, "Live Order Trend"), /* @__PURE__ */ React8.createElement("span", { className: "text-emerald-500 flex items-center gap-1" }, /* @__PURE__ */ React8.createElement(TrendingUp, { size: 10 }), " Active")), /* @__PURE__ */ React8.createElement("svg", { className: "w-full h-16", viewBox: "0 0 100 30", preserveAspectRatio: "none" }, /* @__PURE__ */ React8.createElement(
+        ))), adminSubTab === "overview" && /* @__PURE__ */ React8.createElement("div", { className: "space-y-6" }, /* @__PURE__ */ React8.createElement("div", { className: "grid grid-cols-2 gap-4" }, /* @__PURE__ */ React8.createElement("div", { className: "border border-[#252525] p-4 rounded-2xl bg-[#151515] hover:border-[#D4A017]/20 transition-all duration-300" }, /* @__PURE__ */ React8.createElement("div", { className: "text-[9px] text-[#8A8A8A] uppercase font-bold tracking-wider" }, "Today's Sales"), /* @__PURE__ */ React8.createElement("div", { className: "text-base font-bold text-[#D4A017] mt-1" }, "$", stats.todaySales.toFixed(2))), /* @__PURE__ */ React8.createElement("div", { className: "border border-[#252525] p-4 rounded-2xl bg-[#151515] hover:border-[#D4A017]/20 transition-all duration-300" }, /* @__PURE__ */ React8.createElement("div", { className: "text-[9px] text-[#8A8A8A] uppercase font-bold tracking-wider" }, "Today's Orders"), /* @__PURE__ */ React8.createElement("div", { className: "text-base font-bold text-white mt-1" }, stats.todayOrdersCount)), /* @__PURE__ */ React8.createElement("div", { className: "border border-[#252525] p-4 rounded-2xl bg-[#151515] hover:border-[#D4A017]/20 transition-all duration-300" }, /* @__PURE__ */ React8.createElement("div", { className: "text-[9px] text-[#8A8A8A] uppercase font-bold tracking-wider" }, "Total Revenue"), /* @__PURE__ */ React8.createElement("div", { className: "text-base font-bold text-[#D4A017] mt-1" }, "$", stats.totalRevenue.toFixed(2))), /* @__PURE__ */ React8.createElement("div", { className: "border border-[#252525] p-4 rounded-2xl bg-[#151515] hover:border-[#D4A017]/20 transition-all duration-300" }, /* @__PURE__ */ React8.createElement("div", { className: "text-[9px] text-[#8A8A8A] uppercase font-bold tracking-wider" }, "AOV"), /* @__PURE__ */ React8.createElement("div", { className: "text-base font-bold text-white mt-1" }, "$", stats.averageOrderValue.toFixed(2)))), /* @__PURE__ */ React8.createElement("div", { className: "border border-[#252525] p-4 rounded-2xl bg-[#151515]" }, /* @__PURE__ */ React8.createElement("div", { className: "text-[9px] text-[#8A8A8A] uppercase font-bold tracking-wider mb-4 flex justify-between items-center" }, /* @__PURE__ */ React8.createElement("span", null, "Live Order Trend"), /* @__PURE__ */ React8.createElement("span", { className: "text-[#22C55E] flex items-center gap-1" }, /* @__PURE__ */ React8.createElement(TrendingUp, { size: 10 }), " Active")), /* @__PURE__ */ React8.createElement("svg", { className: "w-full h-14", viewBox: "0 0 100 30", preserveAspectRatio: "none" }, /* @__PURE__ */ React8.createElement(
           "path",
           {
             d: "M 0,25 Q 15,10 30,22 T 60,8 T 80,18 T 100,5",
             fill: "none",
-            stroke: "#D4A520",
+            stroke: "#D4A017",
             strokeWidth: "1.5"
           }
-        ))), /* @__PURE__ */ React8.createElement("div", { className: "border border-white/5 p-4 rounded-xl bg-white/[0.01] space-y-3" }, /* @__PURE__ */ React8.createElement("div", { className: "text-[0.62rem] text-[#666] uppercase font-bold tracking-wider border-b border-white/5 pb-2" }, "Pipeline Telemetry"), /* @__PURE__ */ React8.createElement("div", { className: "flex justify-between text-xs" }, /* @__PURE__ */ React8.createElement("span", { className: "text-amber-500" }, "Pending Validation"), /* @__PURE__ */ React8.createElement("span", { className: "font-bold text-white" }, stats.pendingCount)), /* @__PURE__ */ React8.createElement("div", { className: "flex justify-between text-xs" }, /* @__PURE__ */ React8.createElement("span", { className: "text-blue-400" }, "In Preparation"), /* @__PURE__ */ React8.createElement("span", { className: "font-bold text-white" }, stats.preparingCount)), /* @__PURE__ */ React8.createElement("div", { className: "flex justify-between text-xs" }, /* @__PURE__ */ React8.createElement("span", { className: "text-emerald-500" }, "Dispatched/Completed"), /* @__PURE__ */ React8.createElement("span", { className: "font-bold text-white" }, stats.completedCount)))), adminSubTab === "orders" && /* @__PURE__ */ React8.createElement("div", { className: "space-y-4" }, /* @__PURE__ */ React8.createElement("div", { className: "flex gap-2" }, /* @__PURE__ */ React8.createElement("div", { className: "flex-1 relative" }, /* @__PURE__ */ React8.createElement(Search, { className: "absolute left-3 top-3 text-[#555]", size: 14 }), /* @__PURE__ */ React8.createElement(
+        ))), /* @__PURE__ */ React8.createElement("div", { className: "border border-[#252525] p-4 rounded-2xl bg-[#151515] space-y-3" }, /* @__PURE__ */ React8.createElement("div", { className: "text-[9px] text-[#8A8A8A] uppercase font-bold tracking-wider border-b border-[#252525] pb-2" }, "Pipeline Telemetry"), /* @__PURE__ */ React8.createElement("div", { className: "flex justify-between text-xs" }, /* @__PURE__ */ React8.createElement("span", { className: "text-[#F59E0B]" }, "Pending Validation"), /* @__PURE__ */ React8.createElement("span", { className: "font-bold text-white" }, stats.pendingCount)), /* @__PURE__ */ React8.createElement("div", { className: "flex justify-between text-xs" }, /* @__PURE__ */ React8.createElement("span", { className: "text-blue-400" }, "In Preparation"), /* @__PURE__ */ React8.createElement("span", { className: "font-bold text-white" }, stats.preparingCount)), /* @__PURE__ */ React8.createElement("div", { className: "flex justify-between text-xs" }, /* @__PURE__ */ React8.createElement("span", { className: "text-[#22C55E]" }, "Dispatched/Completed"), /* @__PURE__ */ React8.createElement("span", { className: "font-bold text-white" }, stats.completedCount)))), adminSubTab === "orders" && /* @__PURE__ */ React8.createElement("div", { className: "space-y-4" }, /* @__PURE__ */ React8.createElement("div", { className: "flex gap-2" }, /* @__PURE__ */ React8.createElement("div", { className: "flex-1 relative" }, /* @__PURE__ */ React8.createElement(Search, { className: "absolute left-2.5 top-2.5 text-[#555]", size: 12 }), /* @__PURE__ */ React8.createElement(
           "input",
           {
             type: "text",
-            placeholder: "Search by customer, email...",
+            placeholder: "Search logs...",
             value: searchQuery,
             onChange: (e) => setSearchQuery(e.target.value),
-            className: "w-full h-10 border border-white/5 bg-white/[0.01] rounded-lg pl-9 pr-3 text-xs outline-none focus:border-[#D4A520] transition-colors"
+            className: "w-full h-8 border border-[#252525] bg-[#151515] rounded-lg pl-8 pr-3 text-[10px] outline-none focus:border-[#D4A017] transition-all"
           }
         )), /* @__PURE__ */ React8.createElement(
           "select",
           {
             value: statusFilter,
             onChange: (e) => setStatusFilter(e.target.value),
-            className: "h-10 border border-white/5 bg-white/[0.02] text-[#888] text-xs px-3 rounded-lg outline-none"
+            className: "h-8 border border-[#252525] bg-[#151515] text-[#8A8A8A] text-[10px] px-2 rounded-lg outline-none"
           },
-          /* @__PURE__ */ React8.createElement("option", { value: "all" }, "All Status"),
+          /* @__PURE__ */ React8.createElement("option", { value: "all" }, "All"),
           /* @__PURE__ */ React8.createElement("option", { value: "pending" }, "Pending"),
           /* @__PURE__ */ React8.createElement("option", { value: "preparing" }, "Preparing"),
           /* @__PURE__ */ React8.createElement("option", { value: "delivered" }, "Delivered"),
           /* @__PURE__ */ React8.createElement("option", { value: "cancelled" }, "Cancelled")
-        )), /* @__PURE__ */ React8.createElement("div", { className: "space-y-3" }, filteredOrders.length === 0 ? /* @__PURE__ */ React8.createElement("div", { className: "text-center py-10 text-xs text-[#555] uppercase tracking-wider" }, "No matching logs found") : filteredOrders.map((o) => {
-          const name = o.profiles ? `${o.profiles.first_name} ${o.profiles.last_name}`.trim() : "Guest Customer";
+        )), /* @__PURE__ */ React8.createElement("div", { className: "space-y-3" }, filteredOrders.length === 0 ? /* @__PURE__ */ React8.createElement("div", { className: "text-center py-8 text-[10px] text-[#8A8A8A] uppercase tracking-wider" }, "No matching logs") : filteredOrders.map((o) => {
+          const name = o.profiles ? `${o.profiles.first_name} ${o.profiles.last_name}`.trim() : "Guest User";
           const isExpanded = !!expandedOrders[o.id];
-          return /* @__PURE__ */ React8.createElement("div", { key: o.id, className: "border border-white/5 rounded-xl bg-white/[0.01] overflow-hidden" }, /* @__PURE__ */ React8.createElement(
+          return /* @__PURE__ */ React8.createElement("div", { key: o.id, className: "border border-[#252525] rounded-2xl bg-[#151515] overflow-hidden" }, /* @__PURE__ */ React8.createElement(
             "div",
             {
               onClick: () => toggleExpandOrder(o.id),
               className: "p-4 cursor-pointer hover:bg-white/[0.01] flex justify-between items-start"
             },
-            /* @__PURE__ */ React8.createElement("div", null, /* @__PURE__ */ React8.createElement("div", { className: "font-bold text-xs text-white uppercase" }, name), /* @__PURE__ */ React8.createElement("div", { className: "text-[0.62rem] text-[#666] mt-1" }, "ID: ", o.id.substring(0, 8), "... \xB7 ", new Date(o.created_at).toLocaleDateString())),
-            /* @__PURE__ */ React8.createElement("div", { className: "text-right" }, /* @__PURE__ */ React8.createElement("div", { className: "text-xs font-bold text-[#D4A520]" }, "$", Number(o.total).toFixed(2)), /* @__PURE__ */ React8.createElement("span", { className: cn(
-              "inline-block text-[0.55rem] uppercase font-extrabold px-2 py-0.5 rounded mt-1.5",
-              o.status === "delivered" && "bg-emerald-950 text-emerald-400",
-              o.status === "preparing" && "bg-blue-950 text-blue-400",
-              o.status === "pending" && "bg-amber-950 text-amber-400",
-              o.status === "cancelled" && "bg-rose-950 text-rose-400"
+            /* @__PURE__ */ React8.createElement("div", null, /* @__PURE__ */ React8.createElement("div", { className: "font-bold text-xs text-white uppercase" }, name), /* @__PURE__ */ React8.createElement("div", { className: "text-[9px] text-[#8A8A8A] mt-1" }, "ID: ", o.id.substring(0, 8), "... \xB7 ", new Date(o.created_at).toLocaleDateString())),
+            /* @__PURE__ */ React8.createElement("div", { className: "text-right" }, /* @__PURE__ */ React8.createElement("div", { className: "text-xs font-bold text-[#D4A017]" }, "$", Number(o.total).toFixed(2)), /* @__PURE__ */ React8.createElement("span", { className: cn(
+              "inline-block text-[8px] uppercase font-extrabold px-1.5 py-0.5 rounded mt-1.5",
+              o.status === "delivered" && "bg-emerald-950/40 text-[#22C55E] border border-emerald-900/30",
+              o.status === "preparing" && "bg-blue-950/40 text-blue-400 border border-blue-900/30",
+              o.status === "pending" && "bg-amber-950/40 text-[#F59E0B] border border-amber-900/30",
+              o.status === "cancelled" && "bg-rose-950/40 text-[#EF4444] border border-rose-900/30"
             ) }, o.status))
-          ), isExpanded && /* @__PURE__ */ React8.createElement("div", { className: "px-4 pb-4 pt-2 border-t border-white/5 bg-black/20 space-y-3" }, /* @__PURE__ */ React8.createElement("div", { className: "space-y-1.5" }, (o.order_items || []).map((item, idx) => /* @__PURE__ */ React8.createElement("div", { key: idx, className: "flex justify-between text-xs text-[#aaa]" }, /* @__PURE__ */ React8.createElement("span", null, item.menu_name, " x", item.quantity), /* @__PURE__ */ React8.createElement("span", null, "$", Number(item.price * item.quantity).toFixed(2))))), /* @__PURE__ */ React8.createElement("div", { className: "flex gap-2 pt-2" }, o.status === "pending" && /* @__PURE__ */ React8.createElement(
+          ), isExpanded && /* @__PURE__ */ React8.createElement("div", { className: "px-4 pb-4 pt-2 border-t border-[#252525] bg-black/25 space-y-3" }, /* @__PURE__ */ React8.createElement("div", { className: "space-y-1.5" }, (o.order_items || []).map((item, idx) => /* @__PURE__ */ React8.createElement("div", { key: idx, className: "flex justify-between text-xs text-[#8A8A8A]" }, /* @__PURE__ */ React8.createElement("span", null, item.menu_name, " x", item.quantity), /* @__PURE__ */ React8.createElement("span", null, "$", Number(item.price * item.quantity).toFixed(2))))), /* @__PURE__ */ React8.createElement("div", { className: "flex gap-2 pt-2" }, o.status === "pending" && /* @__PURE__ */ React8.createElement(
             "button",
             {
               onClick: () => handleUpdateStatus(o.id, "preparing"),
-              className: "flex-1 py-2 bg-blue-900/40 border border-blue-800 text-blue-300 text-[0.62rem] uppercase font-bold rounded-lg hover:bg-blue-800 hover:text-white transition-colors"
+              className: "flex-1 py-1.5 bg-blue-900/20 border border-blue-800 text-blue-400 text-[9px] uppercase font-bold rounded-lg hover:bg-blue-800 hover:text-white transition-all"
             },
             "Prepare"
           ), (o.status === "pending" || o.status === "preparing") && /* @__PURE__ */ React8.createElement(
             "button",
             {
               onClick: () => handleUpdateStatus(o.id, "delivered"),
-              className: "flex-1 py-2 bg-emerald-900/40 border border-emerald-800 text-emerald-300 text-[0.62rem] uppercase font-bold rounded-lg hover:bg-emerald-800 hover:text-white transition-colors"
+              className: "flex-1 py-1.5 bg-emerald-900/20 border border-emerald-800 text-[#22C55E] text-[9px] uppercase font-bold rounded-lg hover:bg-emerald-800 hover:text-white transition-all"
             },
             "Complete"
           ), o.status !== "cancelled" && o.status !== "delivered" && /* @__PURE__ */ React8.createElement(
             "button",
             {
               onClick: () => handleUpdateStatus(o.id, "cancelled"),
-              className: "px-3 py-2 bg-rose-900/20 border border-rose-900 text-rose-400 text-[0.62rem] uppercase font-bold rounded-lg hover:bg-rose-900 hover:text-white transition-colors"
+              className: "px-2.5 py-1.5 bg-rose-900/10 border border-[#rose-900] text-[#EF4444] text-[9px] uppercase font-bold rounded-lg hover:bg-[#EF4444] hover:text-white transition-all"
             },
             "Cancel"
           ))));
-        }))), adminSubTab === "analytics" && /* @__PURE__ */ React8.createElement("div", { className: "space-y-6" }, /* @__PURE__ */ React8.createElement("div", { className: "border border-white/5 p-4 rounded-xl bg-white/[0.01] space-y-3" }, /* @__PURE__ */ React8.createElement("div", { className: "text-[0.62rem] text-[#666] uppercase font-bold tracking-wider border-b border-white/5 pb-2" }, "Top Selling Products"), stats.topProducts.map((p, idx) => /* @__PURE__ */ React8.createElement("div", { key: idx, className: "flex justify-between text-xs" }, /* @__PURE__ */ React8.createElement("span", { className: "text-white" }, p.name), /* @__PURE__ */ React8.createElement("span", { className: "text-[#888] font-bold" }, "x", p.quantity, " sold")))), /* @__PURE__ */ React8.createElement("div", { className: "border border-white/5 p-4 rounded-xl bg-white/[0.01] space-y-3" }, /* @__PURE__ */ React8.createElement("div", { className: "text-[0.62rem] text-[#666] uppercase font-bold tracking-wider border-b border-white/5 pb-2" }, "Top Valued Customers"), stats.bestCustomers.map((c, idx) => /* @__PURE__ */ React8.createElement("div", { key: idx, className: "flex justify-between text-xs" }, /* @__PURE__ */ React8.createElement("div", null, /* @__PURE__ */ React8.createElement("div", { className: "text-white font-bold" }, c.name), /* @__PURE__ */ React8.createElement("div", { className: "text-[0.62rem] text-[#555]" }, c.email)), /* @__PURE__ */ React8.createElement("span", { className: "text-[#D4A520] font-bold" }, "$", c.total.toFixed(2)))))))
+        }))), adminSubTab === "analytics" && /* @__PURE__ */ React8.createElement("div", { className: "space-y-6" }, /* @__PURE__ */ React8.createElement("div", { className: "border border-[#252525] p-4 rounded-2xl bg-[#151515] space-y-3" }, /* @__PURE__ */ React8.createElement("div", { className: "text-[9px] text-[#8A8A8A] uppercase font-bold tracking-wider border-b border-[#252525] pb-2" }, "Top Selling Items"), stats.topProducts.map((p, idx) => /* @__PURE__ */ React8.createElement("div", { key: idx, className: "flex justify-between text-xs" }, /* @__PURE__ */ React8.createElement("span", { className: "text-white" }, p.name), /* @__PURE__ */ React8.createElement("span", { className: "text-[#8A8A8A] font-bold" }, "x", p.quantity, " sold")))), /* @__PURE__ */ React8.createElement("div", { className: "border border-[#252525] p-4 rounded-2xl bg-[#151515] space-y-3" }, /* @__PURE__ */ React8.createElement("div", { className: "text-[9px] text-[#8A8A8A] uppercase font-bold tracking-wider border-b border-[#252525] pb-2" }, "Best Customers"), stats.bestCustomers.map((c, idx) => /* @__PURE__ */ React8.createElement("div", { key: idx, className: "flex justify-between text-xs" }, /* @__PURE__ */ React8.createElement("div", null, /* @__PURE__ */ React8.createElement("div", { className: "text-white font-bold" }, c.name), /* @__PURE__ */ React8.createElement("div", { className: "text-[9px] text-[#8A8A8A]" }, c.email)), /* @__PURE__ */ React8.createElement("span", { className: "text-[#D4A017] font-bold" }, "$", c.total.toFixed(2)))))))
       ) : (
-        /* ─── CUSTOMER DASHBOARD RENDER ──────────────────────────────── */
-        /* @__PURE__ */ React8.createElement("div", { className: "space-y-8" }, /* @__PURE__ */ React8.createElement("div", { className: "flex items-center gap-4 border border-white/5 p-5 rounded-2xl bg-white/[0.01]" }, /* @__PURE__ */ React8.createElement("div", { className: "w-12 h-12 rounded-xl bg-[#D4A520]/12 color-[#D4A520] border border-[#D4A520]/30 flex items-center justify-center text-lg font-bold text-[#D4A520]" }, (profile?.first_name || session.user.email).charAt(0).toUpperCase()), /* @__PURE__ */ React8.createElement("div", null, /* @__PURE__ */ React8.createElement("div", { className: "font-bold text-white text-base" }, profile?.first_name ? `${profile.first_name} ${profile.last_name || ""}`.trim() : session.user.email.split("@")[0]), /* @__PURE__ */ React8.createElement("div", { className: "text-[0.65rem] text-[#666] mt-1" }, session.user.email), /* @__PURE__ */ React8.createElement("div", { className: "text-[0.55rem] text-[#444] uppercase font-bold mt-2" }, "Provider: ", getProviderName()))), /* @__PURE__ */ React8.createElement("div", { className: "space-y-4" }, /* @__PURE__ */ React8.createElement("h3", { className: "font-sans font-[900] text-sm uppercase tracking-wider text-white border-b border-white/5 pb-2" }, "My Orders"), customerOrders.length === 0 ? /* @__PURE__ */ React8.createElement("div", { className: "text-center py-10 border border-dashed border-white/5 rounded-2xl space-y-4" }, /* @__PURE__ */ React8.createElement("p", { className: "text-xs text-[#555] uppercase tracking-wider" }, "You haven't placed any orders yet."), /* @__PURE__ */ React8.createElement(
+        /* ─── CUSTOMER TAB VIEWS ────────────────────────────────── */
+        /* @__PURE__ */ React8.createElement("div", null, activeTab === "overview" && /* @__PURE__ */ React8.createElement("div", { className: "space-y-6" }, /* @__PURE__ */ React8.createElement("div", { className: "flex justify-between items-start" }, /* @__PURE__ */ React8.createElement("div", null, /* @__PURE__ */ React8.createElement("span", { className: "text-[10px] text-[#8A8A8A] uppercase tracking-widest font-medium" }, "Welcome back"), /* @__PURE__ */ React8.createElement("h2", { className: "text-xl sm:text-2xl font-black text-white tracking-tight mt-0.5" }, "Welcome, ", profile?.first_name ? `${profile.first_name}` : session.user.email.split("@")[0], " \u{1F44B}"), /* @__PURE__ */ React8.createElement("p", { className: "text-xs text-[#8A8A8A] mt-1 font-medium" }, "Great to have you with us.")), /* @__PURE__ */ React8.createElement("div", { className: "relative" }, /* @__PURE__ */ React8.createElement("div", { className: "w-10 h-10 rounded-full border border-[#D4A017] bg-[#151515] flex items-center justify-center text-xs font-bold text-[#D4A017] overflow-hidden" }, profile?.avatar_url ? /* @__PURE__ */ React8.createElement("img", { src: profile.avatar_url, alt: "Profile", className: "w-full h-full object-cover" }) : getInitials()), /* @__PURE__ */ React8.createElement("span", { className: "absolute bottom-0 right-0 w-2.5 h-2.5 bg-[#22C55E] border-2 border-[#0E0E0E] rounded-full" }))), /* @__PURE__ */ React8.createElement("div", { className: "border border-[#252525] p-5 rounded-2xl bg-[#151515] flex flex-col sm:flex-row gap-5 items-center justify-between hover:border-[#D4A017]/15 transition-all duration-300 shadow-md" }, /* @__PURE__ */ React8.createElement("div", { className: "flex items-center gap-4 w-full sm:w-auto" }, /* @__PURE__ */ React8.createElement("div", { className: "relative" }, /* @__PURE__ */ React8.createElement("div", { className: "w-14 h-14 rounded-full border-2 border-[#D4A017] bg-[#0E0E0E] flex items-center justify-center text-base font-black text-[#D4A017] overflow-hidden shadow-inner" }, profile?.avatar_url ? /* @__PURE__ */ React8.createElement("img", { src: profile.avatar_url, alt: "Profile", className: "w-full h-full object-cover" }) : getInitials()), /* @__PURE__ */ React8.createElement("span", { className: "absolute bottom-0.5 right-0.5 w-3 h-3 bg-[#22C55E] border-2 border-[#151515] rounded-full" })), /* @__PURE__ */ React8.createElement("div", null, /* @__PURE__ */ React8.createElement("h4", { className: "font-bold text-white text-sm sm:text-base leading-tight" }, profile?.first_name ? `${profile.first_name} ${profile.last_name || ""}`.trim() : session.user.email.split("@")[0]), /* @__PURE__ */ React8.createElement("p", { className: "text-[11px] sm:text-xs text-[#8A8A8A] mt-0.5" }, session.user.email), /* @__PURE__ */ React8.createElement("div", { className: "flex items-center gap-1.5 mt-2 text-[9px] text-[#8A8A8A] uppercase font-bold tracking-widest bg-black/30 border border-[#252525] px-2 py-0.5 rounded-md w-fit" }, /* @__PURE__ */ React8.createElement(providerInfo.icon, { size: 10, className: "text-[#D4A017]" }), /* @__PURE__ */ React8.createElement("span", null, providerInfo.name)))), /* @__PURE__ */ React8.createElement("div", { className: "text-left sm:text-right border-t border-[#252525] sm:border-0 pt-4 sm:pt-0 w-full sm:w-auto" }, /* @__PURE__ */ React8.createElement("span", { className: "text-[9px] text-[#8A8A8A] uppercase tracking-widest font-bold" }, "Member Since"), /* @__PURE__ */ React8.createElement("div", { className: "text-xs text-white font-bold mt-1" }, getMemberSince()))), /* @__PURE__ */ React8.createElement("div", { className: "grid grid-cols-2 lg:grid-cols-4 gap-4" }, [
+          { label: "Total Orders", val: customerStats.totalOrdersCount, icon: ShoppingBag },
+          { label: "Total Spent", val: formatCurrency(customerStats.totalSpent), icon: DollarSign },
+          { label: "Spent This Year", val: formatCurrency(customerStats.spentThisYear), icon: TrendingUp },
+          { label: "Loyalty Points", val: customerStats.loyaltyPoints.toLocaleString(), icon: Sparkles }
+        ].map((stat, idx) => /* @__PURE__ */ React8.createElement(
+          "div",
+          {
+            key: idx,
+            className: "border border-[#252525] p-4 rounded-2xl bg-[#151515] flex flex-col justify-between hover:-translate-y-0.5 hover:border-[#D4A017]/25 hover:shadow-lg transition-all duration-300"
+          },
+          /* @__PURE__ */ React8.createElement("div", { className: "w-8 h-8 rounded-xl bg-[#D4A017]/10 flex items-center justify-center text-[#D4A017] mb-3" }, /* @__PURE__ */ React8.createElement(stat.icon, { size: 15 })),
+          /* @__PURE__ */ React8.createElement("div", null, /* @__PURE__ */ React8.createElement("div", { className: "text-base font-black text-white tracking-tight" }, stat.val), /* @__PURE__ */ React8.createElement("div", { className: "text-[9px] text-[#8A8A8A] uppercase tracking-wider mt-0.5 font-bold" }, stat.label))
+        ))), /* @__PURE__ */ React8.createElement("div", { className: "space-y-4" }, /* @__PURE__ */ React8.createElement("div", { className: "flex justify-between items-center border-b border-[#252525] pb-2" }, /* @__PURE__ */ React8.createElement("h3", { className: "text-xs uppercase font-extrabold tracking-widest text-white" }, "Purchased Products"), /* @__PURE__ */ React8.createElement(
+          "button",
+          {
+            onClick: () => handleTabChange("orders"),
+            className: "text-[10px] font-bold text-[#D4A017] hover:text-[#F2B91C] flex items-center gap-1 transition-colors"
+          },
+          "View All ",
+          /* @__PURE__ */ React8.createElement(ArrowRight, { size: 10 })
+        )), purchasedProducts.length === 0 ? /* @__PURE__ */ React8.createElement("div", { className: "text-center py-10 border border-dashed border-[#252525] rounded-2xl" }, /* @__PURE__ */ React8.createElement("p", { className: "text-xs text-[#8A8A8A] uppercase tracking-wider" }, "No purchased items recorded.")) : /* @__PURE__ */ React8.createElement("div", { className: "space-y-3" }, purchasedProducts.slice(0, 4).map((p, idx) => {
+          const img = getProductImage(p.name);
+          return /* @__PURE__ */ React8.createElement(
+            "div",
+            {
+              key: idx,
+              onClick: () => handleTabChange("orders"),
+              className: "border border-[#252525] p-3.5 rounded-2xl bg-[#151515] hover:border-[#D4A017]/15 hover:scale-[1.01] transition-all duration-300 flex items-center justify-between cursor-pointer"
+            },
+            /* @__PURE__ */ React8.createElement("div", { className: "flex items-center gap-3" }, /* @__PURE__ */ React8.createElement("div", { className: "w-12 h-12 rounded-xl bg-black/40 border border-[#252525] flex items-center justify-center text-lg overflow-hidden shrink-0" }, img ? /* @__PURE__ */ React8.createElement("img", { src: img, alt: p.name, className: "w-full h-full object-cover" }) : "\u{1F35B}"), /* @__PURE__ */ React8.createElement("div", null, /* @__PURE__ */ React8.createElement("h4", { className: "font-bold text-white text-xs leading-tight sm:text-sm" }, p.name), /* @__PURE__ */ React8.createElement("p", { className: "text-[9px] text-[#8A8A8A] mt-0.5 uppercase tracking-wide" }, "Order #", p.order_id.substring(0, 8)), /* @__PURE__ */ React8.createElement("p", { className: "text-[9px] text-[#8A8A8A] mt-0.5" }, new Date(p.purchaseDate).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })))),
+            /* @__PURE__ */ React8.createElement("div", { className: "flex items-center gap-3" }, /* @__PURE__ */ React8.createElement("div", { className: "text-right" }, /* @__PURE__ */ React8.createElement("div", { className: "text-xs font-black text-white" }, formatCurrency(p.price)), /* @__PURE__ */ React8.createElement("span", { className: cn(
+              "inline-block text-[8px] uppercase font-extrabold px-1.5 py-0.5 rounded mt-1",
+              p.status === "delivered" && "bg-emerald-950/40 text-[#22C55E] border border-emerald-900/30",
+              p.status === "preparing" && "bg-blue-950/40 text-blue-400 border border-blue-900/30",
+              p.status === "pending" && "bg-amber-950/40 text-[#F59E0B] border border-amber-900/30",
+              p.status === "cancelled" && "bg-rose-950/40 text-[#EF4444] border border-rose-900/30"
+            ) }, p.status)), /* @__PURE__ */ React8.createElement(ChevronRight, { size: 14, className: "text-[#8A8A8A]" }))
+          );
+        }))), /* @__PURE__ */ React8.createElement("div", { className: "pt-2" }, /* @__PURE__ */ React8.createElement(
           "button",
           {
             onClick: () => setIsOpen(false),
-            className: "px-4 py-2 border border-white/10 hover:border-white/20 text-[#888] hover:text-white rounded-lg text-[0.65rem] uppercase font-bold tracking-wider transition-colors"
+            className: "w-full py-3.5 border border-[#D4A017] bg-transparent text-[#D4A017] hover:bg-[#D4A017] hover:text-black font-extrabold uppercase text-[10px] tracking-widest rounded-xl flex items-center justify-center gap-2 transition-all duration-300"
           },
-          "Continue Shopping"
+          /* @__PURE__ */ React8.createElement(ShoppingBag, { size: 14 }),
+          " Continue Shopping"
+        ))), activeTab === "orders" && /* @__PURE__ */ React8.createElement("div", { className: "space-y-4" }, /* @__PURE__ */ React8.createElement("h3", { className: "text-xs uppercase font-extrabold tracking-widest text-white border-b border-[#252525] pb-2" }, "My Orders"), customerOrders.length === 0 ? /* @__PURE__ */ React8.createElement("div", { className: "text-center py-10 border border-dashed border-[#252525] rounded-2xl space-y-4" }, /* @__PURE__ */ React8.createElement("p", { className: "text-xs text-[#8A8A8A] uppercase tracking-wider" }, "No orders found."), /* @__PURE__ */ React8.createElement(
+          "button",
+          {
+            onClick: () => setIsOpen(false),
+            className: "px-4 py-2 border border-[#252525] hover:border-[#8A8A8A] text-[#8A8A8A] hover:text-white rounded-lg text-[9px] uppercase font-bold tracking-wider transition-all"
+          },
+          "Browse Menu"
         )) : /* @__PURE__ */ React8.createElement("div", { className: "space-y-3" }, customerOrders.map((o) => {
           const isExpanded = !!expandedOrders[o.id];
-          return /* @__PURE__ */ React8.createElement("div", { key: o.id, className: "border border-white/5 rounded-xl bg-white/[0.01] overflow-hidden" }, /* @__PURE__ */ React8.createElement(
+          return /* @__PURE__ */ React8.createElement("div", { key: o.id, className: "border border-[#252525] rounded-2xl bg-[#151515] overflow-hidden" }, /* @__PURE__ */ React8.createElement(
             "div",
             {
               onClick: () => toggleExpandOrder(o.id),
               className: "p-4 cursor-pointer hover:bg-white/[0.01] flex justify-between items-start"
             },
-            /* @__PURE__ */ React8.createElement("div", null, /* @__PURE__ */ React8.createElement("div", { className: "text-xs font-bold text-white" }, "Order #", o.id.substring(0, 8)), /* @__PURE__ */ React8.createElement("div", { className: "text-[0.62rem] text-[#666] mt-1" }, new Date(o.created_at).toLocaleDateString())),
-            /* @__PURE__ */ React8.createElement("div", { className: "text-right" }, /* @__PURE__ */ React8.createElement("div", { className: "text-xs font-bold text-[#D4A520]" }, "$", Number(o.total).toFixed(2)), /* @__PURE__ */ React8.createElement("span", { className: cn(
-              "inline-block text-[0.52rem] uppercase font-extrabold px-1.5 py-0.5 rounded mt-1.5",
-              o.status === "delivered" && "bg-emerald-950 text-emerald-400",
-              o.status === "preparing" && "bg-blue-950 text-blue-400",
-              o.status === "pending" && "bg-amber-950 text-amber-400",
-              o.status === "cancelled" && "bg-rose-950 text-rose-400"
+            /* @__PURE__ */ React8.createElement("div", null, /* @__PURE__ */ React8.createElement("div", { className: "text-xs font-bold text-white" }, "Order #", o.id.substring(0, 8)), /* @__PURE__ */ React8.createElement("div", { className: "text-[9px] text-[#8A8A8A] mt-1" }, new Date(o.created_at).toLocaleDateString())),
+            /* @__PURE__ */ React8.createElement("div", { className: "text-right" }, /* @__PURE__ */ React8.createElement("div", { className: "text-xs font-bold text-[#D4A017]" }, formatCurrency(Number(o.total))), /* @__PURE__ */ React8.createElement("span", { className: cn(
+              "inline-block text-[8px] uppercase font-extrabold px-1.5 py-0.5 rounded mt-1.5",
+              o.status === "delivered" && "bg-emerald-950/40 text-[#22C55E] border border-emerald-900/30",
+              o.status === "preparing" && "bg-blue-950/40 text-blue-400 border border-blue-900/30",
+              o.status === "pending" && "bg-amber-950/40 text-[#F59E0B] border border-amber-900/30",
+              o.status === "cancelled" && "bg-rose-950/40 text-[#EF4444] border border-rose-900/30"
             ) }, o.status))
-          ), isExpanded && /* @__PURE__ */ React8.createElement("div", { className: "px-4 pb-4 pt-2 border-t border-white/5 bg-black/20 space-y-2" }, /* @__PURE__ */ React8.createElement("div", { className: "text-[0.62rem] text-[#666] uppercase tracking-wider mb-2" }, "Items Ordered:"), (o.order_items || []).map((item, idx) => /* @__PURE__ */ React8.createElement("div", { key: idx, className: "flex justify-between text-xs text-[#aaa]" }, /* @__PURE__ */ React8.createElement("span", null, item.menu_name, " x", item.quantity), /* @__PURE__ */ React8.createElement("span", null, "$", Number(item.price * item.quantity).toFixed(2)))), o.notes && /* @__PURE__ */ React8.createElement("div", { className: "mt-3 pt-2 border-t border-white/5 text-[0.65rem] text-[#666]" }, /* @__PURE__ */ React8.createElement("span", { className: "font-bold uppercase text-[#888]" }, "Notes:"), " ", o.notes)));
-        }))))
-      )),
-      session && /* @__PURE__ */ React8.createElement("div", { className: "p-8 border-t border-white/5 bg-[#070907]/90 flex gap-4" }, /* @__PURE__ */ React8.createElement(
-        "button",
-        {
-          onClick: handleLogout,
-          className: "w-full h-12 border border-rose-900/30 hover:border-rose-900 bg-rose-950/10 text-rose-400 font-bold uppercase text-xs rounded-xl flex items-center justify-center gap-2 transition-colors cursor-none"
-        },
-        /* @__PURE__ */ React8.createElement(LogOut, { size: 14 }),
-        " Sign Out"
-      ))
+          ), isExpanded && /* @__PURE__ */ React8.createElement("div", { className: "px-4 pb-4 pt-2 border-t border-[#252525] bg-black/25 space-y-2" }, /* @__PURE__ */ React8.createElement("div", { className: "text-[9px] text-[#8A8A8A] uppercase tracking-wider mb-2" }, "Itemization:"), (o.order_items || []).map((item, idx) => /* @__PURE__ */ React8.createElement("div", { key: idx, className: "flex justify-between text-xs text-[#8A8A8A]" }, /* @__PURE__ */ React8.createElement("span", null, item.menu_name, " x", item.quantity), /* @__PURE__ */ React8.createElement("span", null, formatCurrency(Number(item.price * item.quantity))))), o.notes && /* @__PURE__ */ React8.createElement("div", { className: "mt-3 pt-2 border-t border-[#252525] text-[9px] text-[#8A8A8A]" }, /* @__PURE__ */ React8.createElement("span", { className: "font-bold uppercase text-[#888]" }, "Notes:"), " ", o.notes)));
+        }))), activeTab === "wishlist" && /* @__PURE__ */ React8.createElement("div", { className: "space-y-4" }, /* @__PURE__ */ React8.createElement("h3", { className: "text-xs uppercase font-extrabold tracking-widest text-white border-b border-[#252525] pb-2" }, "My Wishlist"), wishlist.length === 0 ? /* @__PURE__ */ React8.createElement("div", { className: "text-center py-10 border border-dashed border-[#252525] rounded-2xl" }, /* @__PURE__ */ React8.createElement("p", { className: "text-xs text-[#8A8A8A] uppercase tracking-wider" }, "Your wishlist is empty.")) : /* @__PURE__ */ React8.createElement("div", { className: "space-y-3" }, wishlist.map((item) => /* @__PURE__ */ React8.createElement("div", { key: item.id, className: "border border-[#252525] p-3.5 rounded-2xl bg-[#151515] flex items-center justify-between" }, /* @__PURE__ */ React8.createElement("div", null, /* @__PURE__ */ React8.createElement("h4", { className: "font-bold text-white text-xs sm:text-sm" }, item.name), /* @__PURE__ */ React8.createElement("p", { className: "text-[9px] text-[#D4A017] uppercase tracking-wider mt-0.5" }, item.category), /* @__PURE__ */ React8.createElement("p", { className: "text-[10px] text-[#8A8A8A] mt-1 max-w-[260px] line-clamp-1" }, item.description)), /* @__PURE__ */ React8.createElement("div", { className: "flex items-center gap-3" }, /* @__PURE__ */ React8.createElement("div", { className: "text-right" }, /* @__PURE__ */ React8.createElement("div", { className: "text-xs font-black text-white" }, formatCurrency(item.price))), /* @__PURE__ */ React8.createElement(
+          "button",
+          {
+            onClick: () => handleRemoveWishlist(item.id),
+            className: "p-1.5 border border-[#252525] hover:border-red-950 text-[#8A8A8A] hover:text-[#EF4444] rounded-lg transition-colors",
+            title: "Remove from wishlist"
+          },
+          /* @__PURE__ */ React8.createElement(Trash2, { size: 13 })
+        )))))), activeTab === "addresses" && /* @__PURE__ */ React8.createElement("div", { className: "space-y-4" }, /* @__PURE__ */ React8.createElement("div", { className: "flex justify-between items-center border-b border-[#252525] pb-2" }, /* @__PURE__ */ React8.createElement("h3", { className: "text-xs uppercase font-extrabold tracking-widest text-white" }, "Addresses"), /* @__PURE__ */ React8.createElement(
+          "button",
+          {
+            onClick: () => setShowAddressForm(!showAddressForm),
+            className: "text-[9px] uppercase font-bold text-[#D4A017] border border-[#D4A017]/30 hover:border-[#D4A017] px-2.5 py-1 rounded-lg transition-all"
+          },
+          showAddressForm ? "Cancel" : "Add Address"
+        )), showAddressForm && /* @__PURE__ */ React8.createElement("form", { onSubmit: handleAddAddress, className: "border border-[#252525] p-4 rounded-2xl bg-[#151515] space-y-3" }, /* @__PURE__ */ React8.createElement("div", { className: "text-[9px] text-[#8A8A8A] uppercase font-bold tracking-wider" }, "New Location Details"), /* @__PURE__ */ React8.createElement(
+          "input",
+          {
+            type: "text",
+            placeholder: "Address Line 1",
+            value: addrLine1,
+            onChange: (e) => setAddrLine1(e.target.value),
+            required: true,
+            className: "w-full h-9 border border-[#252525] bg-[#0E0E0E] rounded-lg px-3 text-xs outline-none focus:border-[#D4A017] text-white"
+          }
+        ), /* @__PURE__ */ React8.createElement(
+          "input",
+          {
+            type: "text",
+            placeholder: "Address Line 2 (Optional)",
+            value: addrLine2,
+            onChange: (e) => setAddrLine2(e.target.value),
+            className: "w-full h-9 border border-[#252525] bg-[#0E0E0E] rounded-lg px-3 text-xs outline-none focus:border-[#D4A017] text-white"
+          }
+        ), /* @__PURE__ */ React8.createElement("div", { className: "grid grid-cols-2 gap-2" }, /* @__PURE__ */ React8.createElement(
+          "input",
+          {
+            type: "text",
+            placeholder: "City",
+            value: addrCity,
+            onChange: (e) => setAddrCity(e.target.value),
+            required: true,
+            className: "h-9 border border-[#252525] bg-[#0E0E0E] rounded-lg px-3 text-xs outline-none focus:border-[#D4A017] text-white"
+          }
+        ), /* @__PURE__ */ React8.createElement(
+          "input",
+          {
+            type: "text",
+            placeholder: "Province / State",
+            value: addrState,
+            onChange: (e) => setAddrState(e.target.value),
+            required: true,
+            className: "h-9 border border-[#252525] bg-[#0E0E0E] rounded-lg px-3 text-xs outline-none focus:border-[#D4A017] text-white"
+          }
+        )), /* @__PURE__ */ React8.createElement("div", { className: "grid grid-cols-2 gap-2" }, /* @__PURE__ */ React8.createElement(
+          "input",
+          {
+            type: "text",
+            placeholder: "Postal Code",
+            value: addrZip,
+            onChange: (e) => setAddrZip(e.target.value),
+            required: true,
+            className: "h-9 border border-[#252525] bg-[#0E0E0E] rounded-lg px-3 text-xs outline-none focus:border-[#D4A017] text-white"
+          }
+        ), /* @__PURE__ */ React8.createElement(
+          "input",
+          {
+            type: "text",
+            placeholder: "Country",
+            value: addrCountry,
+            onChange: (e) => setAddrCountry(e.target.value),
+            required: true,
+            className: "h-9 border border-[#252525] bg-[#0E0E0E] rounded-lg px-3 text-xs outline-none focus:border-[#D4A017] text-white"
+          }
+        )), /* @__PURE__ */ React8.createElement("label", { className: "flex items-center gap-2 text-xs text-[#8A8A8A] py-1 cursor-pointer" }, /* @__PURE__ */ React8.createElement(
+          "input",
+          {
+            type: "checkbox",
+            checked: addrDefault,
+            onChange: (e) => setAddrDefault(e.target.checked),
+            className: "accent-[#D4A017]"
+          }
+        ), /* @__PURE__ */ React8.createElement("span", null, "Set as default delivery address")), /* @__PURE__ */ React8.createElement(
+          "button",
+          {
+            type: "submit",
+            disabled: loading,
+            className: "w-full h-9 bg-[#D4A017] text-black font-bold uppercase text-[9px] tracking-wider rounded-lg hover:bg-[#F2B91C] transition-colors"
+          },
+          "Save Address"
+        )), /* @__PURE__ */ React8.createElement("div", { className: "space-y-3" }, addresses.length === 0 ? /* @__PURE__ */ React8.createElement("div", { className: "text-center py-10 border border-dashed border-[#252525] rounded-2xl" }, /* @__PURE__ */ React8.createElement("p", { className: "text-xs text-[#8A8A8A] uppercase tracking-wider" }, "No saved addresses found.")) : addresses.map((addr) => /* @__PURE__ */ React8.createElement("div", { key: addr.id, className: "border border-[#252525] p-4 rounded-2xl bg-[#151515] flex flex-col justify-between gap-3" }, /* @__PURE__ */ React8.createElement("div", null, /* @__PURE__ */ React8.createElement("div", { className: "flex justify-between items-start" }, /* @__PURE__ */ React8.createElement("div", { className: "text-[11px] text-white font-bold" }, addr.address_line1, " ", addr.address_line2 ? `, ${addr.address_line2}` : ""), addr.is_default && /* @__PURE__ */ React8.createElement("span", { className: "text-[8px] uppercase tracking-widest font-extrabold text-[#D4A017] border border-[#D4A017]/30 px-2 py-0.5 rounded" }, "Default")), /* @__PURE__ */ React8.createElement("div", { className: "text-[10px] text-[#8A8A8A] mt-1" }, addr.city, ", ", addr.state_province, " \xB7 ", addr.postal_code, " \xB7 ", addr.country)), /* @__PURE__ */ React8.createElement("div", { className: "flex justify-end gap-2 border-t border-[#252525] pt-3" }, !addr.is_default && /* @__PURE__ */ React8.createElement(
+          "button",
+          {
+            onClick: () => handleSetDefaultAddress(addr.id),
+            className: "text-[9px] uppercase font-bold text-[#8A8A8A] hover:text-white px-2 py-1 transition-colors"
+          },
+          "Set Default"
+        ), /* @__PURE__ */ React8.createElement(
+          "button",
+          {
+            onClick: () => handleDeleteAddress(addr.id),
+            className: "text-[9px] uppercase font-bold text-[#EF4444] hover:text-red-400 px-2 py-1 transition-colors flex items-center gap-1"
+          },
+          /* @__PURE__ */ React8.createElement(Trash2, { size: 10 }),
+          " Delete"
+        )))))), activeTab === "account" && /* @__PURE__ */ React8.createElement("div", { className: "space-y-6" }, /* @__PURE__ */ React8.createElement("h3", { className: "text-xs uppercase font-extrabold tracking-widest text-white border-b border-[#252525] pb-2" }, "Profile Details"), /* @__PURE__ */ React8.createElement("form", { onSubmit: handleUpdateProfile, className: "border border-[#252525] p-5 rounded-2xl bg-[#151515] space-y-4" }, /* @__PURE__ */ React8.createElement("div", { className: "text-[9px] text-[#8A8A8A] uppercase font-bold tracking-wider" }, "Personal details"), /* @__PURE__ */ React8.createElement("div", { className: "grid grid-cols-2 gap-2" }, /* @__PURE__ */ React8.createElement("div", { className: "space-y-1" }, /* @__PURE__ */ React8.createElement("label", { className: "text-[10px] text-[#8A8A8A] uppercase font-bold" }, "First Name"), /* @__PURE__ */ React8.createElement(
+          "input",
+          {
+            type: "text",
+            value: firstName,
+            onChange: (e) => setFirstName(e.target.value),
+            required: true,
+            className: "w-full h-9 border border-[#252525] bg-[#0E0E0E] rounded-lg px-3 text-xs outline-none focus:border-[#D4A017] text-white"
+          }
+        )), /* @__PURE__ */ React8.createElement("div", { className: "space-y-1" }, /* @__PURE__ */ React8.createElement("label", { className: "text-[10px] text-[#8A8A8A] uppercase font-bold" }, "Last Name"), /* @__PURE__ */ React8.createElement(
+          "input",
+          {
+            type: "text",
+            value: lastName,
+            onChange: (e) => setLastName(e.target.value),
+            className: "w-full h-9 border border-[#252525] bg-[#0E0E0E] rounded-lg px-3 text-xs outline-none focus:border-[#D4A017] text-white"
+          }
+        ))), /* @__PURE__ */ React8.createElement("div", { className: "space-y-1" }, /* @__PURE__ */ React8.createElement("label", { className: "text-[10px] text-[#8A8A8A] uppercase font-bold" }, "Phone Number"), /* @__PURE__ */ React8.createElement(
+          "input",
+          {
+            type: "text",
+            value: phone,
+            placeholder: "+1 (000) 000-0000",
+            onChange: (e) => setPhone(e.target.value),
+            className: "w-full h-9 border border-[#252525] bg-[#0E0E0E] rounded-lg px-3 text-xs outline-none focus:border-[#D4A017] text-white"
+          }
+        )), /* @__PURE__ */ React8.createElement(
+          "button",
+          {
+            type: "submit",
+            disabled: loading,
+            className: "w-full h-9 bg-[#D4A017] text-black font-bold uppercase text-[9px] tracking-wider rounded-lg hover:bg-[#F2B91C] transition-colors"
+          },
+          "Save Details"
+        )), /* @__PURE__ */ React8.createElement("form", { onSubmit: handleUpdatePassword, className: "border border-[#252525] p-5 rounded-2xl bg-[#151515] space-y-4" }, /* @__PURE__ */ React8.createElement("div", { className: "text-[9px] text-[#8A8A8A] uppercase font-bold tracking-wider" }, "Change Password"), /* @__PURE__ */ React8.createElement("div", { className: "space-y-1" }, /* @__PURE__ */ React8.createElement("label", { className: "text-[10px] text-[#8A8A8A] uppercase font-bold" }, "New Password"), /* @__PURE__ */ React8.createElement(
+          "input",
+          {
+            type: "password",
+            value: newPassword,
+            placeholder: "\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022",
+            onChange: (e) => setNewPassword(e.target.value),
+            required: true,
+            className: "w-full h-9 border border-[#252525] bg-[#0E0E0E] rounded-lg px-3 text-xs outline-none focus:border-[#D4A017] text-white"
+          }
+        )), /* @__PURE__ */ React8.createElement(
+          "button",
+          {
+            type: "submit",
+            disabled: loading,
+            className: "w-full h-9 border border-[#252525] hover:border-[#D4A017] text-white hover:text-[#D4A017] bg-transparent font-bold uppercase text-[9px] tracking-wider rounded-lg transition-all"
+          },
+          "Update Password"
+        ))), activeTab === "notifications" && /* @__PURE__ */ React8.createElement("div", { className: "space-y-4" }, /* @__PURE__ */ React8.createElement("h3", { className: "text-xs uppercase font-extrabold tracking-widest text-white border-b border-[#252525] pb-2" }, "System Alerts"), notifications.length === 0 ? /* @__PURE__ */ React8.createElement("div", { className: "text-center py-10 border border-dashed border-[#252525] rounded-2xl" }, /* @__PURE__ */ React8.createElement("p", { className: "text-xs text-[#8A8A8A] uppercase tracking-wider" }, "You're all caught up!")) : /* @__PURE__ */ React8.createElement("div", { className: "space-y-3" }, notifications.map((item) => /* @__PURE__ */ React8.createElement(
+          "div",
+          {
+            key: item.id,
+            onClick: () => handleMarkNotificationRead(item.id),
+            className: cn(
+              "border p-4 rounded-2xl transition-all duration-300 cursor-pointer flex flex-col justify-between gap-1",
+              item.is_read ? "bg-[#151515]/30 border-[#252525] opacity-60" : "bg-[#151515] border-[#D4A017]/20 hover:border-[#D4A017]/40"
+            )
+          },
+          /* @__PURE__ */ React8.createElement("div", { className: "flex justify-between items-start gap-3" }, /* @__PURE__ */ React8.createElement("h4", { className: cn("text-xs font-bold", !item.is_read ? "text-[#D4A017]" : "text-white") }, item.title), !item.is_read && /* @__PURE__ */ React8.createElement("span", { className: "w-1.5 h-1.5 bg-[#D4A017] rounded-full shrink-0" })),
+          /* @__PURE__ */ React8.createElement("p", { className: "text-[11px] text-[#8A8A8A] mt-1" }, item.message),
+          /* @__PURE__ */ React8.createElement("span", { className: "text-[8.5px] text-[#8A8A8A] mt-2 block" }, new Date(item.created_at).toLocaleString())
+        )))), activeTab === "support" && /* @__PURE__ */ React8.createElement("div", { className: "space-y-4 font-sans" }, /* @__PURE__ */ React8.createElement("h3", { className: "text-xs uppercase font-extrabold tracking-widest text-white border-b border-[#252525] pb-2" }, "Support Desk"), /* @__PURE__ */ React8.createElement("form", { onSubmit: handleSendSupportMessage, className: "border border-[#252525] p-5 rounded-2xl bg-[#151515] space-y-4" }, /* @__PURE__ */ React8.createElement("div", { className: "text-[9px] text-[#8A8A8A] uppercase font-bold tracking-wider" }, "Submit Request"), supportSuccess && /* @__PURE__ */ React8.createElement("div", { className: "p-3 bg-[#22C55E]/10 border border-[#22C55E]/30 rounded-xl text-[#22C55E] text-xs font-bold text-center" }, "Your request has been filed. Our team will contact you shortly!"), /* @__PURE__ */ React8.createElement("div", { className: "space-y-1" }, /* @__PURE__ */ React8.createElement("label", { className: "text-[10px] text-[#8A8A8A] uppercase font-bold" }, "Subject"), /* @__PURE__ */ React8.createElement(
+          "input",
+          {
+            type: "text",
+            placeholder: "e.g., Delivery Issue, Order Inquiries",
+            value: supportSubject,
+            onChange: (e) => setSupportSubject(e.target.value),
+            required: true,
+            className: "w-full h-9 border border-[#252525] bg-[#0E0E0E] rounded-lg px-3 text-xs outline-none focus:border-[#D4A017] text-white"
+          }
+        )), /* @__PURE__ */ React8.createElement("div", { className: "space-y-1" }, /* @__PURE__ */ React8.createElement("label", { className: "text-[10px] text-[#8A8A8A] uppercase font-bold" }, "Message Details"), /* @__PURE__ */ React8.createElement(
+          "textarea",
+          {
+            rows: 4,
+            placeholder: "Describe your issue in detail...",
+            value: supportMessage,
+            onChange: (e) => setSupportMessage(e.target.value),
+            required: true,
+            className: "w-full border border-[#252525] bg-[#0E0E0E] rounded-lg p-3 text-xs outline-none focus:border-[#D4A017] text-white resize-none"
+          }
+        )), /* @__PURE__ */ React8.createElement(
+          "button",
+          {
+            type: "submit",
+            disabled: loading,
+            className: "w-full h-9 bg-[#D4A017] text-black font-bold uppercase text-[9px] tracking-wider rounded-lg hover:bg-[#F2B91C] transition-colors"
+          },
+          "Send Request"
+        ))))
+      )))
     )));
   }
   var React8;
@@ -57160,15 +58019,29 @@ lucide-react/dist/esm/shared/src/utils/hasA11yProp.mjs:
 lucide-react/dist/esm/context.mjs:
 lucide-react/dist/esm/Icon.mjs:
 lucide-react/dist/esm/createLucideIcon.mjs:
+lucide-react/dist/esm/icons/activity.mjs:
+lucide-react/dist/esm/icons/arrow-right.mjs:
 lucide-react/dist/esm/icons/arrow-up-right.mjs:
+lucide-react/dist/esm/icons/bell.mjs:
 lucide-react/dist/esm/icons/chevron-down.mjs:
 lucide-react/dist/esm/icons/chevron-left.mjs:
 lucide-react/dist/esm/icons/chevron-right.mjs:
+lucide-react/dist/esm/icons/circle-question-mark.mjs:
+lucide-react/dist/esm/icons/dollar-sign.mjs:
+lucide-react/dist/esm/icons/globe.mjs:
+lucide-react/dist/esm/icons/heart.mjs:
 lucide-react/dist/esm/icons/loader-circle.mjs:
 lucide-react/dist/esm/icons/log-out.mjs:
+lucide-react/dist/esm/icons/mail.mjs:
+lucide-react/dist/esm/icons/map-pin.mjs:
 lucide-react/dist/esm/icons/search.mjs:
+lucide-react/dist/esm/icons/settings.mjs:
 lucide-react/dist/esm/icons/shield.mjs:
+lucide-react/dist/esm/icons/shopping-bag.mjs:
+lucide-react/dist/esm/icons/sparkles.mjs:
+lucide-react/dist/esm/icons/trash-2.mjs:
 lucide-react/dist/esm/icons/trending-up.mjs:
+lucide-react/dist/esm/icons/user.mjs:
 lucide-react/dist/esm/icons/x.mjs:
 lucide-react/dist/esm/lucide-react.mjs:
   (**
