@@ -1541,15 +1541,15 @@
         </a>
       </li>
       <li class="menubar-item">
-        <a href="#experience" class="menubar-btn" data-sec="experience">
+        <a href="#" class="menubar-btn" id="navDashboardBtn">
           <div class="menu-cube">
             <div class="cube-face front">
-              <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-              <span>Reserve</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg>
+              <span>Console</span>
             </div>
             <div class="cube-face back">
-              <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-              <span>Reserve</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg>
+              <span>Dashboard</span>
             </div>
           </div>
           <div class="cube-glow" style="background: radial-gradient(circle, rgba(132,250,176,0.45) 0%, transparent 70%);"></div>
@@ -2051,6 +2051,10 @@
     }
 
     navCartBtn.addEventListener('click', (e) => { e.preventDefault(); openCartDrawer(); });
+    document.getElementById('navDashboardBtn')?.addEventListener('click', (e) => {
+      e.preventDefault();
+      window.dispatchEvent(new CustomEvent('ltk-sidebar-open'));
+    });
     cartCloseBtn.addEventListener('click', closeCartDrawer);
     cartOverlay.addEventListener('click', closeCartDrawer);
 
