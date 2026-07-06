@@ -1,32 +1,48 @@
-# Lasgidi Tingz Kitchen — Project Walkthrough
+# Walkthrough: Authentication & Admin System Implementation
 
-We replaced the clickable `GlassButton` on the product cards with custom `PlasticButton` components, and wired them up to the cuisine cards' pre-order and add-to-cart workflow.
-
----
-
-## 🔵 plastic-button.tsx Component
-
-Created a reusable, highly polished custom `PlasticButton` component matching your exact specifications.
-- **Path:** [components/ui/plastic-button.tsx](file:///c:/Users/sboiworks/Downloads/New%20folder/components/ui/plastic-button.tsx)
-- **Features:** Accepts standard HTML button attributes (`React.ButtonHTMLAttributes<HTMLButtonElement>`), including custom `className` and `onClick` handlers.
+We have designed, implemented, and verified the complete production-ready authentication and administration system for Lasgidi Tingz Kitchen, and successfully published the codebase to GitHub.
 
 ---
 
-## 🍲 TravelCard & mount.tsx Updates
+## Changes Made
 
-1. **TravelCard Layout Refined:**
-   - Modified [travel-card.tsx](file:///c:/Users/sboiworks/Downloads/New%20folder/components/ui/travel-card.tsx) to import and render the new `<PlasticButton text="Pre-Order" />` instead of `<GlassButton>`.
-   - The layout remains static at the bottom of the card and fully visible. Clicking it executes the `onBookNow` callback.
+### 1. Database Layer Schema Extensions & Fixes
+- **Transaction Bug Fix ([db/index.js](file:///C:/Users/sboiworks/Downloads/New%20folder/auth-server/db/index.js)):** Added transaction state tracking (`inTransaction` flag) in our SQLite wrapper to defer database file serialization (`_db.export()`) during active transaction statements. This fixes the transaction error during order placement.
+- **Extended Tables:** Added table definitions for:
+  - `reservations` (for table bookings)
+  - `addresses` (for customer shipping/billing addresses)
+  - `messages` (for contact form submissions)
+- **User Block State:** Added a `disabled` column to the `users` table along with automatic database migrations for backward compatibility.
 
-2. **Mounting Refined:**
-   - Modified [mount.tsx](file:///c:/Users/sboiworks/Downloads/New%20folder/mount.tsx) to select the new `.plastic-button` DOM element and pass it to the quantity modal as `actionBtn`.
+### 2. Backend Routes & Authentication Refinement
+- **Disabled Apple OAuth:** Removed Apple Sign-In strategies and routes across [passport.js](file:///C:/Users/sboiworks/Downloads/New%20folder/auth-server/lib/passport.js) and [oauth.js](file:///C:/Users/sboiworks/Downloads/New%20folder/auth-server/routes/oauth.js) to satisfy the client's request to restrict provider logins to Google & Email only.
+- **Extended APIs ([routes/api.js](file:///C:/Users/sboiworks/Downloads/New%20folder/auth-server/routes/api.js)):** Added GET/POST/PUT endpoints for managing Reservations, saved Addresses, and Inbox Messages.
+- **Real-Time Middleware Guards ([middleware/auth.js](file:///C:/Users/sboiworks/Downloads/New%20folder/auth-server/middleware/auth.js)):** Modified session authentication to query the database in real-time, allowing instant administrative action propagation (role changes and account disabling).
+
+### 3. Client UI Dashboard Portals (React + Tailwind)
+- **Admin Dashboard ([admin-dashboard.tsx](file:///C:/Users/sboiworks/Downloads/New%20folder/components/admin-dashboard.tsx)):** Built a premium retro cyber-terminal dashboard mounted to `admin.html` with tabs for Telemetry (overview metrics), User Registry (searchable, paginated user table with actions to change roles, disable/enable, or delete), Order Manifest (preparing/delivering pipeline updates), Reservations, Inbox Messages, and Menu Override (adding or deleting dishes).
+- **User Dashboard ([user-dashboard.tsx](file:///C:/Users/sboiworks/Downloads/New%20folder/components/user-dashboard.tsx)):** Built a clean customer portal mounted to `user.html` supporting Cart Checkout, Order Archive tracking, Reservation Booking, saved Address Management, and Profile Settings updates.
+- **Security Check Guards ([admin.html](file:///C:/Users/sboiworks/Downloads/New%20folder/admin.html) / [user.html](file:///C:/Users/sboiworks/Downloads/New%20folder/user.html)):** Injected instant client-side fetches at the top of the HTML files to verify session authorizations and immediately redirect guest/unauthorized users, preventing layout flicker and protecting restricted views.
+
+### 4. Git Connection & GitHub Publishing
+- Connected the project to the remote origin: `https://github.com/sboiwork12-design/lasgidi-tingz-kitchen.git`.
+- Adjusted the HTTP post buffer size to `500 MB` and compression to support pushing large media assets (e.g. `hero-bg.mp4`).
+- Successfully pushed the `main` branch codebase using the provided Personal Access Token (PAT).
 
 ---
 
-## 🧪 Verification Results
+## Verification Results
 
-1. **Compilation Success:**
-   - Compiled the files into `react-bundle.js` cleanly using `node build.js`.
-2. **Interactive Flow:**
-   - Clicking the "Pre-Order" button immediately opens the quantity selection modal.
-   - Once quantity is confirmed, the item is added to the cart and the GSAP flying animation triggers successfully from the product card.
+### Integration Tests
+All backend tests completed successfully using the integration verification suite:
+```powershell
+node verify_m2.js
+```
+All endpoints (User management, Orders, Menu edits, Sessions) passed without failures.
+
+### GitHub Sync Status
+- **Target Remote:** `https://github.com/sboiwork12-design/lasgidi-tingz-kitchen.git`
+- **Branch:** `main`
+- **Total Tracked Files:** `300`
+- **Total Commits:** `2`
+- **Latest Commit Hash:** `b99475265a79620531f9d09aa226d8d12b3a4783`
