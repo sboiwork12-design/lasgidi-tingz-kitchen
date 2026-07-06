@@ -1,41 +1,65 @@
-# Walkthrough: Unified Real-Time Slide-Over Sidebar Integration
+# Walkthrough: Premium Luxury Account Dashboard Redesign
 
-We have redesigned the authenticated user experience for **Lasgidi Tingz Kitchen**. Standalone dashboards have been unified into a single, real-time slide-over console drawer on the main pages, eliminating post-auth redirects.
-
----
-
-## 1. Unified Slide-Over Console Drawer ([sidebar-portal.tsx](file:///C:/Users/sboiworks/Downloads/New%20folder/components/sidebar-portal.tsx))
-Created a React portal container sliding in from the right:
-- **Responsive Drawer:** Animated using `framer-motion` (Desktop: 480px, Mobile: full-width).
-- **Session Auto-Restoration:** Uses `supabase.auth` listeners to dynamically retrieve and refresh sessions instantly without reloading pages.
-- **Role-based Views:** Automatically matches user privileges to display the **Customer Dashboard** or the **Admin Console**.
-
-### Customer Dashboard Section
-- **Profile Block:** Displays names (prioritized: Google Display, Apple, Email Sign up), emails, sign-in provider, and creation metadata.
-- **My Orders:** Lists purchase history, order dates, totals, itemizations, and status badges.
-- **Continue Shopping:** Closing button dismisses the overlay and returns focus back to the page.
-
-### Admin Console Section
-- **Dashboard Telemetry:** Live counter cards tracking Today's Sales, Today's Orders, Total Revenue, and AOV. Includes a real-time SVG trendline visualization.
-- **Pipeline Operations:** Lists all orders in the system with customer contacts. Action buttons let admins mark orders as `preparing`, `delivered`, or `cancelled` in one click.
-- **Sales Analytics:** Displays top-selling products, best customers lists, and pipeline indicators.
+We have fully redesigned the user account dashboard within the slide-out console drawer, replacing it with a high-end, luxury fashion brand styled console portal. The layout and styling closely match the premium black-and-gold luxury dark-theme guidelines.
 
 ---
 
-## 2. Real-Time PostgreSQL Synchronization
-- Setup PostgreSQL replication listeners on the `orders` and `order_items` tables.
-- Checks and updates dashboard components automatically whenever a customer slides the checkout button or an admin modifications status. No page refresh is required.
+## 1. Overall Design Language
+- **Background:** Rich carbon black (`#0E0E0E`)
+- **Card Elements:** Deep obsidian (`#151515`)
+- **Borders:** Thin slate carbon (`#252525`)
+- **Typography:** Bold clean white primary text (`#FFFFFF`) with sleek muted gray subtitles (`#8A8A8A`)
+- **Accents:** Gold branding highlights (`#D4A017` / `#F2B91C`) used on hover states, stats values, buttons, and online status components.
+- **Badges:** Multi-colored status borders:
+  - `Delivered` & `Completed`: Success Green (`#22C55E`)
+  - `Preparing` & `Pending`: Processing Orange/Blue (`#F59E0B` / `blue-400`)
+  - `Cancelled`: Red (`#EF4444`)
 
 ---
 
-## 3. Redirection Cleanup & Bridging
-- **Redirection-free Flow:** Updated [auth-widget.js](file:///C:/Users/sboiworks/Downloads/New%20folder/auth-widget.js) to keep users on their current scroll position and page state upon registration/login, instead of redirecting.
-- **Direct Login Integration:** Mapped the inline modal triggers in `index.html` and `menu.html` to target the Supabase modal directly via global hooks.
-- **Fallback Guards:** Added location redirects on [admin.html](file:///C:/Users/sboiworks/Downloads/New%20folder/admin.html) and [user.html](file:///C:/Users/sboiworks/Downloads/New%20folder/user.html) to route users safely to the unified home page experience.
+## 2. Layout & Responsiveness
+- **Left Navigation Sidebar:** A slim vertical navigation bar (`w-[68px] sm:w-[76px]`) is pinned to the left, containing:
+  - **Overview** (with active gold indicator)
+  - **My Orders**
+  - **Wishlist** (with a live count badge showing the number of saved items)
+  - **Addresses**
+  - **Account Details**
+  - **Alerts** (Notifications count badge)
+  - **Support Desk**
+  - *Note: "Payment Methods" was removed completely, reflowing other items naturally.*
+  - **Sign Out:** Pinned to the bottom in logout red.
+- **Scroll Lock & Backdrop:** Body scroll is locked when the drawer is open. The drawer sits over a semi-transparent backdrop (`bg-black/55 backdrop-blur-[8px]`) and is independently scrollable (`scrollbar-thin`).
 
 ---
 
-## 4. Verification & Sync Status
-- Compiled the codebase successfully.
-- Pushed the finalized code to GitHub.
-- **Commit Hash:** `f3dc5b2b2b1ce05c56d7df1bf33a9254f15d18e9`
+## 3. Dynamic Overview Content Tabs
+- **Welcome greeting:** Displays `"Welcome back"` in gray, followed by `"Welcome, {Name} 👋"` dynamically parsed from profile first names (falling back to email initials).
+- **Profile Card:** Implements a three-column layout:
+  - Left: Large gold-bordered avatar with active green online indicator dot.
+  - Center: Display name, email address, and authentication provider logo/label (Google Account, Apple Account, or Email Account).
+  - Right: Member Since date retrieved directly from creation timestamps.
+- **Statistics Grid (2x2 Mobile, 4x1 Desktop):**
+  - **Total Orders:** Count of all customer transactions.
+  - **Total Spent:** Sum of checkout values across all successful orders.
+  - **Spent This Year:** Sum of values spent during the current calendar year.
+  - **Loyalty Points:** Rewards calculated dynamically at `5%` of the customer's total spent.
+- **Purchased Products Section:**
+  - Header: `"Purchased Products"` on left, `"View All →"` on right (navigates to orders list).
+  - List: Dynamically generates cards for bought products, showing: product thumbnail image (mapped from menu data), product name, order ID, purchase date, price, status badge, and chevron icon.
+- **Continue Shopping CTA:** Large transparent button with gold borders and gold shopping bag icon. Dismisses the slide-out panel immediately.
+
+---
+
+## 4. Other Dynamic Tabs
+- **My Orders:** detailed lists of orders with expanding/collapsing accordion items showing order items, subtotal, and notes.
+- **Wishlist:** Saved favourites list with add-to-cart triggers and deletion buttons.
+- **Addresses:** Saved delivery locations with custom delete, set default, and add new address form options.
+- **Account Details:** Profile edit form (first name, last name, phone) and auth password update fields.
+- **Support Desk:** Help desk message composer writing submissions directly to the `messages` table.
+
+---
+
+## 5. Verification & Sync Status
+- Re-built the esbuild bundle successfully.
+- Staged, committed, and pushed changes to main remote branch.
+- **Commit Hash:** `ad69e47d4c2b9a7be8e1a1796d19c0a6b107e32d`
